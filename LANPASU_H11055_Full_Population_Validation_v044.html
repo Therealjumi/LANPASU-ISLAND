@@ -147,6 +147,7 @@ function h35MakePlan(target,player,registered,library,removed){
 window.LANPASU_H35_TESTING=h35Testing;
 // Test-only mode is selected before the first world write; no permanent roster, POV, active-list or clock writes.
 $('h35Mode').onchange=()=>{const test=$('h35Mode').value!=='normal';$('safeStart').disabled=test;if(test)$('safeStart').checked=false;$('h35ModeInfo').textContent=test?'Temporary stress test. Your original saved residents and clock are read-only; extra test NPCs reuse real appearances, with independent movement. Exit returns to normal mode.':'Normal gameplay saves as before.';};
+$('h35Mode').onchange();
 
 // H.1.9: rolling production diagnostics; never overwrite v029 test history.
 const H30_KEY='LANPASU_H11055_LIVE_REPORT_V044';
@@ -165,7 +166,7 @@ function h44Begin(){h30Run.validation=h44New();h44LastSample=null;h44SaveBaselin
 function h44Plan(plan){const v=h30Run?.validation;if(!v)return;v.appearancePlan={target:plan.target,realNPCs:plan.realNPCs,temporaryNPCs:plan.temporaryNPCs,distinctSourceRecords:new Set(plan.records.map(r=>r.h35SourceId||r.id)).size,note:'Source record count is not proof of unique visual appearances.'};}
 function h44Enter(){const v=h30Run?.validation;if(v){v.entered=true;h44LastSample=null;h44Refresh();}}
 function h44CompareSaves(v){if(!h35Testing()||!h44SaveBaseline){v.permanentSavesUnchanged=null;return;}const now=h44SnapshotSaves();if(now){const same=now.every((x,i)=>x===h44SaveBaseline[i]);v.permanentSavesUnchanged=v.permanentSavesUnchanged===false?false:same;}else if(v.permanentSavesUnchanged!==false)v.permanentSavesUnchanged=null;}
-function h44Identity(v){try{const state=activeAPI()?.snapshotWorld?.();if(!state||!Array.isArray(state.residents))return;const ids=state.residents.map(x=>x.id);const expected=roster.filter(r=>!isPOV(r.id)).map(r=>String(r.id));const actual=new Set(ids);const valid=ids.length===actual.size&&ids.length===expected.length&&expected.every(id=>actual.has(id))&&state.player?.id===povChoice?.id&&state.residents.every(h23ValidPose)&&h23ValidPose(state.player);v.population.identityCheck=v.population.identityCheck===false?false:valid;}catch(_){/* unavailable is not a pass */}}
+function h44Identity(v){try{const state=activeAPI()?.snapshotWorld?.();if(!state||!Array.isArray(state.residents))return;const ids=state.residents.map(x=>x.id);const expected=roster.filter(r=>!isPOV(r.id)).map(r=>String(r.id));const actual=new Set(ids);const valid=ids.length===actual.size&&ids.length===expected.length&&expected.every(id=>actual.has(id))&&state.residents.every(h23ValidPose);if(!valid){v.population.identityCheck=false;return;}if(!state.player)return;const playerValid=state.player.id===povChoice?.id&&h23ValidPose(state.player);v.population.identityCheck=v.population.identityCheck===false?false:playerValid;}catch(_){/* unavailable is not a pass */}}
 function h44Add(b,m,dt){const fps=m.fps;if(!Number.isFinite(fps))return;b.seconds+=dt;b.samples++;b.fpsSum+=fps;b.minFPS=b.minFPS===null?fps:Math.min(b.minFPS,fps);b.maxFPS=Math.max(b.maxFPS,fps);b.peakTriangles=Math.max(b.peakTriangles,m.triangles||0);b.peakDrawCalls=Math.max(b.peakDrawCalls,m.drawCalls||0);b.peakVisible=Math.max(b.peakVisible,m.streaming?.simulation?.rendered||0);const gap=m.renderingArchitecture?.drawGapP95Ms;if(Number.isFinite(gap))b.peakDrawGapP95Ms=Math.max(b.peakDrawGapP95Ms??0,gap);}
 function h44Sample(m){
  const v=h30Run?.validation;if(!v||!v.entered||!h11Running||document.hidden||!h35Testing()||v.ended)return;
@@ -606,7 +607,7 @@ function LANPASU_G27_PATCH_E3(html){
  return html;
 }
 async function launch(){
- if(started)return;h35Mode=$('h35Mode').value;try{povChoice=selectedPOV();}catch(e){$('povInfo').textContent=e.message;return;}h30Begin();h44Begin();$('h35Mode').disabled=true;$('h37Quality').disabled=true;$('h42Mode').disabled=true;$('h42FPS').disabled=true;$('h43Mode').disabled=true;$('safeStart').disabled=true;$('povSelect').disabled=true;bootMark('Downloading island game');started=true;$('enter').disabled=true;$('enter').textContent='Loading…';$('loadStatus').textContent='Checking the original E.3 Solavren game…';LANPASU_G27_SET(2,'Starting the game load…','Downloading the original island game source.',true);
+ if(started)return;h35Mode=$('h35Mode').value;if(h35Testing())$('safeStart').checked=false;try{povChoice=selectedPOV();}catch(e){$('povInfo').textContent=e.message;return;}h30Begin();h44Begin();$('h35Mode').disabled=true;$('h37Quality').disabled=true;$('h42Mode').disabled=true;$('h42FPS').disabled=true;$('h43Mode').disabled=true;$('safeStart').disabled=true;$('povSelect').disabled=true;bootMark('Downloading island game');started=true;$('enter').disabled=true;$('enter').textContent='Loading…';$('loadStatus').textContent='Checking the original E.3 Solavren game…';LANPASU_G27_SET(2,'Starting the game load…','Downloading the original island game source.',true);
  try{
   const a=$('islandFile').files?.[0],b=$('collisionFile').files?.[0];
   if(!!a!==!!b)throw Error('For exact v014C2 please choose BOTH matching island and collision files, or leave both blank.');
