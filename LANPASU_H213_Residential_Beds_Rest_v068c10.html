@@ -5630,7 +5630,7 @@ function h135FindSite(h,kind){
 }
 const H135_APPROVED=[["double",-31.3,15.014590614318848,34.73097644805908,-29.816765027046205,14.999590614318848,34.73097644805908],["double",129.3,13.610913627624512,86.73097644805908,130.7832349729538,13.595913627624512,86.73097644805908],["single",-48.64676504135132,15.107057922363282,32.5,-47.52353008270264,15.092057922363281,32.5],["double",14,15.5020145111084,0.870976448059082,15.483234972953797,15.487014511108399,0.870976448059082],["double",42,14.719200485229493,11.470976448059082,43.483234972953795,14.704200485229492,11.470976448059082],["double",-65,4.088975303649902,64.37097644805908,-63.516765027046205,4.073975303649902,64.37097644805908],["single",119.5,14.02012574005127,65.82143349647522,120.62323495864868,14.00512574005127,65.82143349647522]];
 function h135ApprovedSite(h,kind){
- const index=H135_FOOTPRINTS.findIndex(q=>q.name===h.name);const row=H135_APPROVED[index],a=h135Models.get(kind);if(!row||row[0]!==kind||!a)return null;
+ const index=H135_FOOTPRINTS.findIndex(q=>q[0]===h.name);const row=H135_APPROVED[index],a=h135Models.get(kind);if(!row||row[0]!==kind||!a)return null;
  const xyz=row.slice(1,4),access=row.slice(4,7);
  // Position and access are approved v068c9 values. Resolve orientation once with the original wall test, at this exact position only.
  for(const rot of [0,Math.PI/2,Math.PI,-Math.PI/2]){
