@@ -1,0 +1,1793 @@
+{
+  "version": "v067.3d",
+  "baseline": "LANPASU_H213_Resource_Hygiene_Optimization_v067_3c.html",
+  "baselineTree": "a965825b77fcc347dc7fde8af7f88403b72dc99c",
+  "scope": "Complete tracked-file inventory and selected active/legacy loader static audit; no binary decode, browser run, or exhaustive historical-loader audit",
+  "counts": {
+    "trackedFiles": 229,
+    "htmlFiles": 133,
+    "trackedBytes": 770407045,
+    "uniqueBlobBytes": 708605845,
+    "duplicatePathBytes": 61801200,
+    "customizationPackBytes": 463827272,
+    "legacyCharacterPartBytes": 113137440,
+    "protectedPaths": 83,
+    "missingProtectedPaths": 0
+  },
+  "pack": {
+    "parts": 37,
+    "assets": 39,
+    "declaredCompressedBytes": 463827272,
+    "actualPartBytes": 463827272,
+    "partSizeCheck": [
+      {
+        "entry": {
+          "name": "LANPASU_F_FullCustomization.part001",
+          "bytes": 12582912,
+          "sha256": "0be07e4d4a7b4b558ea837d1c01409af85e8409a1ccc94f98def53c511079d8a"
+        },
+        "actualBytes": 12582912
+      },
+      {
+        "entry": {
+          "name": "LANPASU_F_FullCustomization.part002",
+          "bytes": 12582912,
+          "sha256": "c0f650ba5cf4b22bdedf6e3acc81a5578145c54b741e51798fcac5b382596d2d"
+        },
+        "actualBytes": 12582912
+      },
+      {
+        "entry": {
+          "name": "LANPASU_F_FullCustomization.part003",
+          "bytes": 12582912,
+          "sha256": "89f4386247deb43689cf7fc855919a82032b44f3dbaf7113e397dd1e01b4dbb1"
+        },
+        "actualBytes": 12582912
+      },
+      {
+        "entry": {
+          "name": "LANPASU_F_FullCustomization.part004",
+          "bytes": 12582912,
+          "sha256": "3cf8a311486b48af658c1adcdc4ffcefde89c4716a9bf48eacf03d5be3275c89"
+        },
+        "actualBytes": 12582912
+      },
+      {
+        "entry": {
+          "name": "LANPASU_F_FullCustomization.part005",
+          "bytes": 12582912,
+          "sha256": "ace54dcb4a05e285942d89dcb610d1c77ee6f45ba8845e01d206ee7ff27906ba"
+        },
+        "actualBytes": 12582912
+      },
+      {
+        "entry": {
+          "name": "LANPASU_F_FullCustomization.part006",
+          "bytes": 12582912,
+          "sha256": "56aa594d4c7a48adc290c14041a1b5aa0af6436e6949e8fde19936c6627175aa"
+        },
+        "actualBytes": 12582912
+      },
+      {
+        "entry": {
+          "name": "LANPASU_F_FullCustomization.part007",
+          "bytes": 12582912,
+          "sha256": "5317de9615d5f9498b845b8e36b4c9232b948829a571596d178ea26c40e059a0"
+        },
+        "actualBytes": 12582912
+      },
+      {
+        "entry": {
+          "name": "LANPASU_F_FullCustomization.part008",
+          "bytes": 12582912,
+          "sha256": "534020abfb3cd2a89c774b324b524643fdca4fd11f2398b6ad4a23d9c9089d95"
+        },
+        "actualBytes": 12582912
+      },
+      {
+        "entry": {
+          "name": "LANPASU_F_FullCustomization.part009",
+          "bytes": 12582912,
+          "sha256": "b305efc5bf224a0880cd55c3291871f382a5fafdb55d5fc95341cfa446e5ee49"
+        },
+        "actualBytes": 12582912
+      },
+      {
+        "entry": {
+          "name": "LANPASU_F_FullCustomization.part010",
+          "bytes": 12582912,
+          "sha256": "ce3affed6f22a60ee8e9272ce22e7894d9761750c4f8ddd8fef370406fdc1eb5"
+        },
+        "actualBytes": 12582912
+      },
+      {
+        "entry": {
+          "name": "LANPASU_F_FullCustomization.part011",
+          "bytes": 12582912,
+          "sha256": "55bba597d796bde291f9f7df8ce91e9a7a11efac50e02b98574978a28bde6993"
+        },
+        "actualBytes": 12582912
+      },
+      {
+        "entry": {
+          "name": "LANPASU_F_FullCustomization.part012",
+          "bytes": 12582912,
+          "sha256": "bdedc7f357e960773264190b08fc35e4f3e0beab13c89fef3536098587ad58f0"
+        },
+        "actualBytes": 12582912
+      },
+      {
+        "entry": {
+          "name": "LANPASU_F_FullCustomization.part013",
+          "bytes": 12582912,
+          "sha256": "8075e3b296f89e8cfb6c5af7de5bb8992e74585f81261cc301376f7be8f592a3"
+        },
+        "actualBytes": 12582912
+      },
+      {
+        "entry": {
+          "name": "LANPASU_F_FullCustomization.part014",
+          "bytes": 12582912,
+          "sha256": "2ef9a32b1c990786a46aaa62aa8f63874eb3ad67a4b65acba1da44aa3951dcec"
+        },
+        "actualBytes": 12582912
+      },
+      {
+        "entry": {
+          "name": "LANPASU_F_FullCustomization.part015",
+          "bytes": 12582912,
+          "sha256": "700a83bae66f3a71f306db099181c34d62fc16a87da62f28d3e439e82e1c46c1"
+        },
+        "actualBytes": 12582912
+      },
+      {
+        "entry": {
+          "name": "LANPASU_F_FullCustomization.part016",
+          "bytes": 12582912,
+          "sha256": "e50445b6654af872eb06bebca46426f4252699a81bea1c105d7af83b898814bf"
+        },
+        "actualBytes": 12582912
+      },
+      {
+        "entry": {
+          "name": "LANPASU_F_FullCustomization.part017",
+          "bytes": 12582912,
+          "sha256": "f95fe30e3575d6d8da0a1a8f93871ae07179349d36ca42493bb4792863d53419"
+        },
+        "actualBytes": 12582912
+      },
+      {
+        "entry": {
+          "name": "LANPASU_F_FullCustomization.part018",
+          "bytes": 12582912,
+          "sha256": "75a08e79557fcf587d84350503bf9d92c44426f400f50223faf4861a49de73fb"
+        },
+        "actualBytes": 12582912
+      },
+      {
+        "entry": {
+          "name": "LANPASU_F_FullCustomization.part019",
+          "bytes": 12582912,
+          "sha256": "7ab95794102de50d95c342d56ec8d5eb4a15184cd7f11da0704f45a409718801"
+        },
+        "actualBytes": 12582912
+      },
+      {
+        "entry": {
+          "name": "LANPASU_F_FullCustomization.part020",
+          "bytes": 12582912,
+          "sha256": "cf71a92b3af8d10f3184d03263a0aa2f12946d0ceb3cf7ad4a6d0625777371ac"
+        },
+        "actualBytes": 12582912
+      },
+      {
+        "entry": {
+          "name": "LANPASU_F_FullCustomization.part021",
+          "bytes": 12582912,
+          "sha256": "87accf39fef4d53dc40b9be1b9a9ffd74668b1101d72d5d0ae82483cbee2a439"
+        },
+        "actualBytes": 12582912
+      },
+      {
+        "entry": {
+          "name": "LANPASU_F_FullCustomization.part022",
+          "bytes": 12582912,
+          "sha256": "da404ca913d559966375edc3fc21d738300ec045826af814d5b5f4d4cc985adb"
+        },
+        "actualBytes": 12582912
+      },
+      {
+        "entry": {
+          "name": "LANPASU_F_FullCustomization.part023",
+          "bytes": 12582912,
+          "sha256": "932c0eadef1819bdcbb2c33f2d3001ea7d5d686deebaae08a5f85398941fd8c0"
+        },
+        "actualBytes": 12582912
+      },
+      {
+        "entry": {
+          "name": "LANPASU_F_FullCustomization.part024",
+          "bytes": 12582912,
+          "sha256": "2d05615662c12bf54ff0501d656a8eb41d28cd4683ffb2c62fe0d28e1a791c79"
+        },
+        "actualBytes": 12582912
+      },
+      {
+        "entry": {
+          "name": "LANPASU_F_FullCustomization.part025",
+          "bytes": 12582912,
+          "sha256": "f1ec01b1847309981afd50a320ad48c86b20716316532c115be0aebdcd73577d"
+        },
+        "actualBytes": 12582912
+      },
+      {
+        "entry": {
+          "name": "LANPASU_F_FullCustomization.part026",
+          "bytes": 12582912,
+          "sha256": "00edaca4af68d189cb3e78d761000dde297005d7e0ab169f432bccf84089bac8"
+        },
+        "actualBytes": 12582912
+      },
+      {
+        "entry": {
+          "name": "LANPASU_F_FullCustomization.part027",
+          "bytes": 12582912,
+          "sha256": "8a34a92ea02666050848c4c7c25f90713407da57154e521d6a5b0ff880d24006"
+        },
+        "actualBytes": 12582912
+      },
+      {
+        "entry": {
+          "name": "LANPASU_F_FullCustomization.part028",
+          "bytes": 12582912,
+          "sha256": "9a24fe203ebce84532a7799a6ba002746ccb4482f3c299db50173844561ff3e9"
+        },
+        "actualBytes": 12582912
+      },
+      {
+        "entry": {
+          "name": "LANPASU_F_FullCustomization.part029",
+          "bytes": 12582912,
+          "sha256": "c7588b737e592cbf3e08af8dcc76f96f653e472699d96c6862c043b1239d847c"
+        },
+        "actualBytes": 12582912
+      },
+      {
+        "entry": {
+          "name": "LANPASU_F_FullCustomization.part030",
+          "bytes": 12582912,
+          "sha256": "372e9a728b9cdc6d6abae3aa14148b0de0817bec17873ace741c1073c68183ce"
+        },
+        "actualBytes": 12582912
+      },
+      {
+        "entry": {
+          "name": "LANPASU_F_FullCustomization.part031",
+          "bytes": 12582912,
+          "sha256": "eba88b77656a4dc1e5b9bafdb3b54e0a14facfce55856136baaff91bc7e588c3"
+        },
+        "actualBytes": 12582912
+      },
+      {
+        "entry": {
+          "name": "LANPASU_F_FullCustomization.part032",
+          "bytes": 12582912,
+          "sha256": "078c5b908ef92dbc5cc28d7cbc7a76b150fc3b2fc5d0ac13abc52c14e444ef21"
+        },
+        "actualBytes": 12582912
+      },
+      {
+        "entry": {
+          "name": "LANPASU_F_FullCustomization.part033",
+          "bytes": 12582912,
+          "sha256": "fe9d0e79c7d313f77651e0e0014c19a577fa57ebd7dd9f51658ff5161e632408"
+        },
+        "actualBytes": 12582912
+      },
+      {
+        "entry": {
+          "name": "LANPASU_F_FullCustomization.part034",
+          "bytes": 12582912,
+          "sha256": "1761705260583a4193f7470bb76be086922c4d2b4c46fbf116f37aff0f122136"
+        },
+        "actualBytes": 12582912
+      },
+      {
+        "entry": {
+          "name": "LANPASU_F_FullCustomization.part035",
+          "bytes": 12582912,
+          "sha256": "a28b1beb193c574fb657426addc271ab4b95766dfc79fffc5cbd163eee808453"
+        },
+        "actualBytes": 12582912
+      },
+      {
+        "entry": {
+          "name": "LANPASU_F_FullCustomization.part036",
+          "bytes": 12582912,
+          "sha256": "47a2fbe19bea395fe31532b7a3df52793041613a8c28b817fe4224ee66a1777c"
+        },
+        "actualBytes": 12582912
+      },
+      {
+        "entry": {
+          "name": "LANPASU_F_FullCustomization.part037",
+          "bytes": 10842440,
+          "sha256": "0615e6cc3a1f6059dc953e2161f0e9655a37c851368dbe47f7e72089316cdf84"
+        },
+        "actualBytes": 10842440
+      }
+    ],
+    "packedSourceNames": [
+      "LANPASU_EC_Chin_Length_Shape_v001.glb",
+      "LANPASU_F_Preview_All32.glb.gz",
+      "LANPASU_Hair_1A_Long_Straight_v002.glb",
+      "LANPASU_Hair_1A_Boy_Bowl_Cut_v001.glb",
+      "LANPASU_Hair_1B_Long_Straight_Layered_v002.glb",
+      "LANPASU_Hair_1B_Boy_Layered_v001.glb",
+      "LANPASU_Hair_1C_Long_Voluminous_Straight_v009.glb",
+      "LANPASU_Hair_1C_Boy_Textured_Fringe_v002.glb",
+      "LANPASU_Hair_2A_Long_Beach_Waves_v004.glb",
+      "LANPASU_Hair_2A_Boy_Wavy_Surfer_v001.glb",
+      "LANPASU_Hair_2B_Long_Defined_S_Waves_v002.glb",
+      "LANPASU_Hair_2B_Boy_Defined_Wavy_Fringe_v003.glb",
+      "LANPASU_Hair_2C_Long_Voluminous_Waves_v003.glb",
+      "LANPASU_Hair_2C_Boy_Voluminous_Wavy_Shag_v002.glb",
+      "LANPASU_Hair_3A_Long_Bouncy_Ringlets_v001.glb",
+      "LANPASU_Hair_3A_Boy_Loose_Curly_Mop_v001.glb",
+      "LANPASU_Hair_3B_Long_Defined_Ringlets_v001.glb",
+      "LANPASU_Hair_3B_Boy_Short_Springy_Curls_v001.glb",
+      "LANPASU_Hair_3C_Long_Dense_Corkscrew_Curls_v001.glb",
+      "LANPASU_Hair_3C_Boy_Dense_Curly_Crop_v001.glb",
+      "LANPASU_Hair_4A_Long_Defined_Coils_v001.glb",
+      "LANPASU_Hair_4A_Boy_Defined_Coil_Afro_v001.glb",
+      "LANPASU_Hair_4B_Girl_Voluminous_Twist_Out_v003.glb",
+      "LANPASU_Hair_4B_Boy_Textured_Afro_v004.glb",
+      "LANPASU_Hair_4C_Girl_Full_Natural_Afro_v001.glb",
+      "LANPASU_Hair_4C_Boy_Compact_Natural_Afro_v001.glb",
+      "LANPASU_Hair_Baby_Soft_Scalp_v002.glb",
+      "LANPASU_Hair_Toddler_Straight_Soft_Crop_v001.glb",
+      "LANPASU_Hair_Toddler_Soft_Wavy_Crop_v001.glb",
+      "LANPASU_Hair_Toddler_Soft_Bouncy_Curls_v001.glb",
+      "LANPASU_Hair_Toddler_Soft_Coily_Afro_v001.glb",
+      "LANPASU_Hair_Child_Girl_Soft_Straight_Locks_v001.glb",
+      "LANPASU_Hair_Child_Boy_Soft_Layered_Straight_v001.glb",
+      "LANPASU_Hair_Child_Girl_Soft_Wavy_Locks_v001.glb",
+      "LANPASU_Hair_Child_Boy_Playful_Wavy_Fringe_v001.glb",
+      "LANPASU_Hair_Child_Girl_Soft_Curly_Ringlets_v001.glb",
+      "LANPASU_Hair_Child_Boy_Soft_Springy_Curls_v001.glb",
+      "LANPASU_Hair_Child_Girl_Soft_Coily_Crown_v001.glb",
+      "LANPASU_Hair_Child_Boy_Soft_Coily_Crop_v001.glb"
+    ]
+  },
+  "missingProtectedPaths": [],
+  "duplicateGroups": [
+    {
+      "sha": "d581bc42ba3c1dfc20a2f6c3931b2ac8f517f904",
+      "bytes": 11469552,
+      "paths": [
+        "LANPASU_E3_Character_All32.glb.gz",
+        "LANPASU_F_Preview_All32.glb.gz"
+      ],
+      "decision": "retain; legacy loaders use separate paths"
+    },
+    {
+      "sha": "f5f070413cab6fcf59e3062f092f21b58bdebf65",
+      "bytes": 12582912,
+      "paths": [
+        "LANPASU_F_ChinTest_EC.part01",
+        "LANPASU_F_FullCustomization.part001"
+      ],
+      "decision": "retain; legacy loaders use separate paths"
+    },
+    {
+      "sha": "98708cff06cc651afa274b882fb33814bc68cfcd",
+      "bytes": 12582912,
+      "paths": [
+        "LANPASU_F_ChinTest_EC.part02",
+        "LANPASU_F_FullCustomization.part002"
+      ],
+      "decision": "retain; legacy loaders use separate paths"
+    },
+    {
+      "sha": "dc7e1af9be44f5c32150283d040c7fb3392a1fab",
+      "bytes": 12582912,
+      "paths": [
+        "LANPASU_F_ChinTest_EC.part03",
+        "LANPASU_F_FullCustomization.part003"
+      ],
+      "decision": "retain; legacy loaders use separate paths"
+    },
+    {
+      "sha": "9d3679dd900c85ed9a79bd623e3d80a7368e9fc1",
+      "bytes": 12582912,
+      "paths": [
+        "LANPASU_F_ChinTest_EC.part04",
+        "LANPASU_F_FullCustomization.part004"
+      ],
+      "decision": "retain; legacy loaders use separate paths"
+    }
+  ],
+  "notes": [
+    "Protected paths include current required assets and conservative possible dependencies (legacy creator interface, infant outfit, WebGPU probe).",
+    "RealModel_Core and ChinTest_Core load their own character parts and F_Preview_All32 by filename. FullCustomization_Core reads manifest-indexed pack slices; original raw names in manifest are provenance, not necessarily missing files.",
+    "Older age morph v003 and standalone hair are review candidates, not proven unused; legacy builds and creator fallback routes must be checked before removal.",
+    "Identical Git blob SHAs already deduplicate content in Git object storage. Removing duplicate paths may shrink deployment but is not equivalent to reclaiming Git history.",
+    "No tracked asset deleted. No embedded texture-level duplication or iPhone FPS claim."
+  ],
+  "files": [
+    {
+      "path": "LANPASU_E3_Character_All32.glb.gz",
+      "bytes": 11469552,
+      "sha": "d581bc42ba3c1dfc20a2f6c3931b2ac8f517f904",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "LANPASU_E3_Collision.glb.gz",
+      "bytes": 12249742,
+      "sha": "646a54ebf98b03ff49212d5d5f39a5404432a777",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "LANPASU_E3_Island.glb.gz",
+      "bytes": 19962509,
+      "sha": "5cc4034bc61a1435826ca029ee5cd65b98dca2ce",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "LANPASU_E3_Routes.json",
+      "bytes": 44221,
+      "sha": "f04fb266841ae0012e9c8fe4e0cc00910bb57bee",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "LANPASU_E3_Solavren_Game.html",
+      "bytes": 101075,
+      "sha": "59d621a7de65012afbad49412a4e8f1c6ba76a3b",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "LANPASU_E3_Solavren_Genetics_Integrated_Game.html",
+      "bytes": 24531,
+      "sha": "8a0c62d99921f5ab916ade8ea4acf2f3f4b33d9b",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_E3_Water.glb.gz",
+      "bytes": 22247,
+      "sha": "ab5073c12a81e4f411a304f458860e5ae1d0ab7f",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "LANPASU_F_AgeBridge_MorphData_v003.bin.gz",
+      "bytes": 7552038,
+      "sha": "8851533629c25898d08c702c57f4b4fc9415fc9c",
+      "classification": "retain_pending_reference_review"
+    },
+    {
+      "path": "LANPASU_F_AgeBridge_MorphData_v005.bin.gz",
+      "bytes": 7770393,
+      "sha": "8a06ff978c84c9ff0cb1cb812306540029a82b91",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "LANPASU_F_AgeClothes_OriginalE1A_v010.bin.gz",
+      "bytes": 10091281,
+      "sha": "fc64d3983a06b736c4232e520033cce563e02af1",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "LANPASU_F_ChinTest_Core.html",
+      "bytes": 11108017,
+      "sha": "698d786c616702d7c6d765db2c705bede144e985",
+      "classification": "legacy_loader_dependency"
+    },
+    {
+      "path": "LANPASU_F_ChinTest_EC.part01",
+      "bytes": 12582912,
+      "sha": "f5f070413cab6fcf59e3062f092f21b58bdebf65",
+      "classification": "legacy_loader_dependency"
+    },
+    {
+      "path": "LANPASU_F_ChinTest_EC.part02",
+      "bytes": 12582912,
+      "sha": "98708cff06cc651afa274b882fb33814bc68cfcd",
+      "classification": "legacy_loader_dependency"
+    },
+    {
+      "path": "LANPASU_F_ChinTest_EC.part03",
+      "bytes": 12582912,
+      "sha": "dc7e1af9be44f5c32150283d040c7fb3392a1fab",
+      "classification": "legacy_loader_dependency"
+    },
+    {
+      "path": "LANPASU_F_ChinTest_EC.part04",
+      "bytes": 12582912,
+      "sha": "9d3679dd900c85ed9a79bd623e3d80a7368e9fc1",
+      "classification": "legacy_loader_dependency"
+    },
+    {
+      "path": "LANPASU_F_ChinTest_EC.part05",
+      "bytes": 6265414,
+      "sha": "ddbbda773eb4a40ad0303c445748c33e1a9ae9e1",
+      "classification": "legacy_loader_dependency"
+    },
+    {
+      "path": "LANPASU_F_ChinTest_Viewer.html",
+      "bytes": 4024,
+      "sha": "45ccdb0d63704fb5180bdd6b5cd0bb2e8515712a",
+      "classification": "legacy_loader_dependency"
+    },
+    {
+      "path": "LANPASU_F_EC_RealCharacter.part01",
+      "bytes": 12582912,
+      "sha": "b4b45388b2025b5fc9245416e641a5a956ef4b7a",
+      "classification": "legacy_loader_dependency"
+    },
+    {
+      "path": "LANPASU_F_EC_RealCharacter.part02",
+      "bytes": 12582912,
+      "sha": "c3ffbc7e43c209101cc35727986ec3435df6b5f0",
+      "classification": "legacy_loader_dependency"
+    },
+    {
+      "path": "LANPASU_F_EC_RealCharacter.part03",
+      "bytes": 12582912,
+      "sha": "dcf3978b81027b32960613e060053bf4018f16e8",
+      "classification": "legacy_loader_dependency"
+    },
+    {
+      "path": "LANPASU_F_EC_RealCharacter.part04",
+      "bytes": 12582912,
+      "sha": "f1d086c368e29452891c9b0a86117f5efd184980",
+      "classification": "legacy_loader_dependency"
+    },
+    {
+      "path": "LANPASU_F_EC_RealCharacter.part05",
+      "bytes": 6208730,
+      "sha": "b2107db2b3e76decbcdb6bc27303f8145b382cf7",
+      "classification": "legacy_loader_dependency"
+    },
+    {
+      "path": "LANPASU_F_FullCustomization.part001",
+      "bytes": 12582912,
+      "sha": "f5f070413cab6fcf59e3062f092f21b58bdebf65",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "LANPASU_F_FullCustomization.part002",
+      "bytes": 12582912,
+      "sha": "98708cff06cc651afa274b882fb33814bc68cfcd",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "LANPASU_F_FullCustomization.part003",
+      "bytes": 12582912,
+      "sha": "dc7e1af9be44f5c32150283d040c7fb3392a1fab",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "LANPASU_F_FullCustomization.part004",
+      "bytes": 12582912,
+      "sha": "9d3679dd900c85ed9a79bd623e3d80a7368e9fc1",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "LANPASU_F_FullCustomization.part005",
+      "bytes": 12582912,
+      "sha": "e3825b9b8c7412a4e4e99449726785c9b3217eec",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "LANPASU_F_FullCustomization.part006",
+      "bytes": 12582912,
+      "sha": "2cbeab61bd38f7f550ac4ec8de64ba98f06fcf86",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "LANPASU_F_FullCustomization.part007",
+      "bytes": 12582912,
+      "sha": "2e0552230378351f65c938c7113ab8e830a66ebc",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "LANPASU_F_FullCustomization.part008",
+      "bytes": 12582912,
+      "sha": "c4d89708bf6b343ce497aa3590f0f36bf30a77e4",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "LANPASU_F_FullCustomization.part009",
+      "bytes": 12582912,
+      "sha": "39fed18165b7b5edea770e92a650d11793bb046d",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "LANPASU_F_FullCustomization.part010",
+      "bytes": 12582912,
+      "sha": "81b6010ee1268e3fa8a2be4942459b4505ce1b5e",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "LANPASU_F_FullCustomization.part011",
+      "bytes": 12582912,
+      "sha": "34ede4f8ed4bc983f6a4ac814c1ad71b50afb4d1",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "LANPASU_F_FullCustomization.part012",
+      "bytes": 12582912,
+      "sha": "92bf018c681ad2235cdd53231261a869a35bd478",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "LANPASU_F_FullCustomization.part013",
+      "bytes": 12582912,
+      "sha": "f9b50e479c13d1183910cf737400a453f4dd8ddc",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "LANPASU_F_FullCustomization.part014",
+      "bytes": 12582912,
+      "sha": "63cfaeb4e870811a9d492aa4a6a395e9f17a63c4",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "LANPASU_F_FullCustomization.part015",
+      "bytes": 12582912,
+      "sha": "8b3df94ec3773c8e308bb737160df787c7bfb697",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "LANPASU_F_FullCustomization.part016",
+      "bytes": 12582912,
+      "sha": "6f869a3be3dcb099669e783d4abcefaca09696ef",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "LANPASU_F_FullCustomization.part017",
+      "bytes": 12582912,
+      "sha": "e9f6788ebf2a04c2c7a91fa03bc237aa5de7b58d",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "LANPASU_F_FullCustomization.part018",
+      "bytes": 12582912,
+      "sha": "1bcb60b14541d305a9b4e43e787b3d075d412000",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "LANPASU_F_FullCustomization.part019",
+      "bytes": 12582912,
+      "sha": "cda3241f81109e498164b298d64abf19d258520d",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "LANPASU_F_FullCustomization.part020",
+      "bytes": 12582912,
+      "sha": "1aaeefb5d531b2bbf6ab088c505becd7c6508040",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "LANPASU_F_FullCustomization.part021",
+      "bytes": 12582912,
+      "sha": "786ecc5aa002a8857fb534febf04cbf2dbe5980f",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "LANPASU_F_FullCustomization.part022",
+      "bytes": 12582912,
+      "sha": "340dd2326ba11a6976b96dfea157b92253ed7b43",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "LANPASU_F_FullCustomization.part023",
+      "bytes": 12582912,
+      "sha": "ce2e9803573fa45384b77c5b04603e1a47941e3b",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "LANPASU_F_FullCustomization.part024",
+      "bytes": 12582912,
+      "sha": "e79b234d13ea73ec8f993974d63826db35d388f7",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "LANPASU_F_FullCustomization.part025",
+      "bytes": 12582912,
+      "sha": "f520a7c9b34238efb094ecfe8ed4b2c67797a236",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "LANPASU_F_FullCustomization.part026",
+      "bytes": 12582912,
+      "sha": "2737f665f3812b0c4542ce442eeea34ab64e635f",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "LANPASU_F_FullCustomization.part027",
+      "bytes": 12582912,
+      "sha": "f651502aca3343134c28970735865a688b2f8a3a",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "LANPASU_F_FullCustomization.part028",
+      "bytes": 12582912,
+      "sha": "91d071152e82cdf3ad57dc7211e5596fb6233242",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "LANPASU_F_FullCustomization.part029",
+      "bytes": 12582912,
+      "sha": "c068552fc6e80b69a318a2068d7183b42fa21236",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "LANPASU_F_FullCustomization.part030",
+      "bytes": 12582912,
+      "sha": "0f8deae593978b930e8d69258538aeb102e30f22",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "LANPASU_F_FullCustomization.part031",
+      "bytes": 12582912,
+      "sha": "b2360148ec72550d50f2eb2735ce8070858c3ad0",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "LANPASU_F_FullCustomization.part032",
+      "bytes": 12582912,
+      "sha": "db1c867983bd8258916199347694e1c2b37fb7e4",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "LANPASU_F_FullCustomization.part033",
+      "bytes": 12582912,
+      "sha": "54305e5f309372598ea43727812bdaabe9580f95",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "LANPASU_F_FullCustomization.part034",
+      "bytes": 12582912,
+      "sha": "946a2f61bca2e03817bea8bbb347eae6610a9d20",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "LANPASU_F_FullCustomization.part035",
+      "bytes": 12582912,
+      "sha": "79f8c98c7b0e4d20fc2b7951c80af2e20d5dd2a7",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "LANPASU_F_FullCustomization.part036",
+      "bytes": 12582912,
+      "sha": "49c58481168d1806a0ad2f0fc1c535d249fd228f",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "LANPASU_F_FullCustomization.part037",
+      "bytes": 10842440,
+      "sha": "696f3047993854a57b2dd3ad561b6dbaf43f8fd2",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "LANPASU_F_FullCustomization_Core.html",
+      "bytes": 11217077,
+      "sha": "cb5ff7680d3a2ac07cc6dad337005fcec68d6033",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "LANPASU_F_FullCustomization_Manifest.json",
+      "bytes": 19732,
+      "sha": "20506423b069fffae363066c8f9675ba62b4ffdf",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "LANPASU_F_FullCustomization_QA.json",
+      "bytes": 10745,
+      "sha": "8fa7aad80ee1b2b07cc33c6abeab4fd1346091a1",
+      "classification": "retain_pending_reference_review"
+    },
+    {
+      "path": "LANPASU_F_FullCustomization_Viewer.html",
+      "bytes": 151559,
+      "sha": "1f87fdf4add8b7d0b165916164cf2197b0ef56d1",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_F_InfantOutfit_v006.glb.gz",
+      "bytes": 1305539,
+      "sha": "412bb8e5e774be99f18e543c6789248c10d4e42a",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "LANPASU_F_Preview_All32.glb.gz",
+      "bytes": 11469552,
+      "sha": "d581bc42ba3c1dfc20a2f6c3931b2ac8f517f904",
+      "classification": "legacy_loader_dependency"
+    },
+    {
+      "path": "LANPASU_F_RealModel_Core.html",
+      "bytes": 10600216,
+      "sha": "716724e24d4d9e99fe6d1843209148838751376a",
+      "classification": "legacy_loader_dependency"
+    },
+    {
+      "path": "LANPASU_G1_Genetics_Inheritance_Tester.html",
+      "bytes": 46298,
+      "sha": "d5649b656a584bfa9d77f087859a8178f1c41d59",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_G20_Playable_Test_Town.html",
+      "bytes": 29834,
+      "sha": "76dfbfe142d4c6c197398b293949670a84cf5149",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_G210_Memory_Safe_NPC_Playback_v020.html",
+      "bytes": 93799,
+      "sha": "3b6992fc12e40009d7a7221618b4b551a7f84841",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_G21_Automatic_NPC_Integration_v007.html",
+      "bytes": 58692,
+      "sha": "c12c5b2c7cd5cf331a97416ce6b836caeba085fd",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_G21_Automatic_NPC_Integration_v008.html",
+      "bytes": 62708,
+      "sha": "ea212b4029ed919262e9f211ad8d57c2ed4e01be",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_G21_Full_Detail_95_Resident_Slots_v011.html",
+      "bytes": 71800,
+      "sha": "8fd2661bc919eabe63b0bd2939e328e6cc2dba2c",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_G21_Multi_NPC_Skeleton_Isolation_v009.html",
+      "bytes": 66635,
+      "sha": "4b3efaa4cbc89337512dd02bfeb9f202620c0ea1",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_G21_NPC_CrossFrame_BufferFix_v006.html",
+      "bytes": 55511,
+      "sha": "90875cdd842cc0d8e83a34d36fa383dd2e239222",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_G21_NPC_Freeze_Diagnostic_v004.html",
+      "bytes": 48057,
+      "sha": "37da653fc6a40fffe061f0075a4bb9200d5ea3f0",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_G21_NPC_Render_Error_Probe_v005.html",
+      "bytes": 51206,
+      "sha": "d404ca35c0f9bf594796b5be7d5c08cbefccfc06",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_G21_Population_Integration_v010.html",
+      "bytes": 71506,
+      "sha": "f7b09a7f61adc4d9f482f94facbfb0bdc304c34d",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_G21_Test_Town_Exact_Character_Meshes.html",
+      "bytes": 38857,
+      "sha": "0e54cfd432ec6603e8e8622f1e15e10949eb69a7",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_G22_Performance_Optimization_v012.html",
+      "bytes": 12805,
+      "sha": "d989c5067b76e5f50d73128d32e9724165a072e7",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_G23_Complete_NPC_Movement_Styles_v013.html",
+      "bytes": 19868,
+      "sha": "c42c12dc5f674d953f8e95f1710e9ac43b821731",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_G25_Bilateral_NPC_Animation_Fix_v015.html",
+      "bytes": 26544,
+      "sha": "9eaadce1c9dc9f816b30dbb1f134794494d27ed9",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_G26_Full_Body_Animation_Fidelity_v016.html",
+      "bytes": 9766,
+      "sha": "ad13b1cbaa5dd5e288845a2f5c46fc4c7c167a4c",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_G27_True_Game_Load_Progress_v017.html",
+      "bytes": 31381,
+      "sha": "901f921c9f04569d0ba41cbd156d63830aee1181",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_G28_World_Startup_Fix_v018.html",
+      "bytes": 91502,
+      "sha": "d47beefc98ef44ad9eb08fa8823e789993d582f4",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_G29_Direct_Full_Body_NPC_Playback_v019.html",
+      "bytes": 90853,
+      "sha": "e7bc48a1d8c86594e4a19a7d48af4c5277d899c3",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_G3_Player_POV_Integration_v021.html",
+      "bytes": 101816,
+      "sha": "6305c8e3374acf941c9311be20bd0cbd9e9c5a63",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_G_Character_Library.html",
+      "bytes": 25357,
+      "sha": "7ad3b68a8888a10f8a438a55f82d68c81873f899",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H11022_Rendering_Processing_v037.html",
+      "bytes": 195627,
+      "sha": "1448c5b9358e0c1e4732183f2453af828c2484eb",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H1102_Shared_Graphics_v036.html",
+      "bytes": 189697,
+      "sha": "a9093b7b50bfef813a7946ef7ed7173c1cc41430",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H1103_Dedicated_Simulation_Physics_v038.html",
+      "bytes": 200547,
+      "sha": "60ea266d7c89e6772c6dd2014a748681845e4598",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H11052_Advanced_Geometry_GPU_v041.html",
+      "bytes": 208278,
+      "sha": "8a735fe35eafe4a6e25453c9fd900ca0a0cc9706",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H11053_Advanced_Rendering_v042.html",
+      "bytes": 217866,
+      "sha": "5bd3b8d3351f11daa933a9e6094ec7cab16f1604",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H11054_Advanced_Simulation_v043.html",
+      "bytes": 222212,
+      "sha": "31831f526d244db8dc2459ef6ff88c9ac7b09c3e",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H11055_Full_Population_Validation_v044.html",
+      "bytes": 232289,
+      "sha": "30b4c6741a400f1e4715ff5ffdd29ff6ae4bd2e5",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H11_Shared_World_Clock_v022.html",
+      "bytes": 111906,
+      "sha": "1a972a0028247f202489696e033c7aedd5bc8708",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H12_World_Permanence_Stability_v023.html",
+      "bytes": 116790,
+      "sha": "8bb43b0a6255194766f67d1a1544b69aae9ccf45",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H13_Collision_Performance_Stability_v024.html",
+      "bytes": 120367,
+      "sha": "31061ac900b53d3602f7b254be4cd0d3c2afcdc4",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H14_Calendar_Interface_v025.html",
+      "bytes": 135478,
+      "sha": "07afd43a232f10a4a26cb0108a8a7e4e33c5a679",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H15_Mobile_Stability_v026.html",
+      "bytes": 137506,
+      "sha": "a094583e2e32a42d3aa77b7a0fce6ef9c01c2fa7",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H16_Resident_Streaming_Engine_v027.html",
+      "bytes": 146586,
+      "sha": "e27107e48e0a2288082e4d8ac67257e72ea069e9",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H17_Exact_Resident_Rendering_v028.html",
+      "bytes": 147605,
+      "sha": "9a8ba1806f3b91c49f548f8fed5a13b27163b04b",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H18_Root_Cause_Diagnostics_v029.html",
+      "bytes": 150283,
+      "sha": "3451924a35b0eaf955a94a6a55a9715e8d3d1d6e",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H19_Background_Simulation_v034.html",
+      "bytes": 177296,
+      "sha": "8394aa77c6c04f609eb6e3b3ccbe3e4b4517ad68",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H19_Living_World_Stability_v030.html",
+      "bytes": 151163,
+      "sha": "c9858bb0c730149081c7f55ebda2dd63da13b788",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H19_Lossless_Mesh_Optimization_v033.html",
+      "bytes": 171835,
+      "sha": "9677bd68b9e1d7d0519d96bc507f9212fb030cfd",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H19_Population_Scalability_v035.html",
+      "bytes": 183666,
+      "sha": "9f7e6900bee7a65d0446905b4f97121dfcdad736",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H19_Resource_Lifecycle_v032.html",
+      "bytes": 164853,
+      "sha": "5355c2f062dd093bdf1fd25585e12c0503ab4144",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H19_Reusable_Character_Models_v031.html",
+      "bytes": 162350,
+      "sha": "7dbeee1b3e0306dc76950ca6462b93bf66b577d8",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H211_Needs_Communication_v046.html",
+      "bytes": 241665,
+      "sha": "147b8c89721e08280de791bea7e77b63bf3a673d",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H21210_Merchant_Economy_v065.html",
+      "bytes": 449479,
+      "sha": "713234ad68f6f01d3beaf3260929781d5e5340de",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H21211_Wholesale_Ingredient_Prices_v066.html",
+      "bytes": 454401,
+      "sha": "f6a1d32e388251dbf1591d9388a43c894827b679",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H21212_Adaptive_Worker_Navigation_v067_2s9.html",
+      "bytes": 613932,
+      "sha": "ebf4dd1518728915fe187036d56d8a42c07cc2d3",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H21212_Automatic_Resource_Map_v067_1a.html",
+      "bytes": 474912,
+      "sha": "25508c15b5545915849fd76f3428a4daf10e0c20",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H21212_Automatic_Wading_Swimming_v067_2u.html",
+      "bytes": 657176,
+      "sha": "b7854e78c76d3d8d4fafb2174a1584dda2499cb3",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H21212_Community_Resource_Foundations_v067_1.html",
+      "bytes": 463100,
+      "sha": "0b4bb4248691f5d80f09dd86b9157a4fcd0f862c",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H21212_Controlled_Descents_v067_2s13.html",
+      "bytes": 631599,
+      "sha": "9e0305bd334161fdb26a5ac58e8395055414f2d9",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H21212_Crandowz_Actual_Surface_Contact_v067_2s7.html",
+      "bytes": 610960,
+      "sha": "36262c86b700e36e96e19d82d70ef69c43c4f081",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H21212_Crandowz_Foliage_Colors_World_Save_v067_2b.html",
+      "bytes": 495639,
+      "sha": "3721871b5ea30f2741e4b01938556c9d0c1d13c7",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H21212_Crandowz_Lifecycle_v067_2i.html",
+      "bytes": 541128,
+      "sha": "715610893c73c1b51057e0411783f25c87c6321e",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H21212_Crandowz_Matte_Foliage_Material_v067_2c.html",
+      "bytes": 496480,
+      "sha": "7a8d89adde14e7354749d6d1afff7d64365fd3c2",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H21212_Crandowz_Mesh_Hitboxes_v067_2s5.html",
+      "bytes": 604018,
+      "sha": "82b18aead043e515305768b0e194bf3b12b4759b",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H21212_Crandowz_Reachable_Spawns_v067_2i1.html",
+      "bytes": 546801,
+      "sha": "89a9bf122f82bee87a477ae131921eb439c51194",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H21212_Crandowz_Whole_Body_Contact_v067_2s7.html",
+      "bytes": 609138,
+      "sha": "7b62b70f46bcee51656ac6d2584bcc4581d0ffd5",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H21212_Dynamic_Aim_Threat_Indicators_v067_2s3.html",
+      "bytes": 596154,
+      "sha": "d204f090faba23fdb4cda6ed00816634f6aa9c93",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H21212_Embravael_Natural_Spring_Access_v067_2u17.html",
+      "bytes": 745797,
+      "sha": "3ab735bceb960bf32bfb507d0c461c5a16c63567",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H21212_Environmental_Awareness_v067_2s11.html",
+      "bytes": 623370,
+      "sha": "c9eb327f4081530d9b5ff0cc319d8243c399c50b",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H21212_First_Person_Camera_v067_2r.html",
+      "bytes": 585288,
+      "sha": "8c9815d766e2972334c308a930571c84fa531889",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H21212_First_Person_Dialogue_v067_2s17.html",
+      "bytes": 640199,
+      "sha": "ae9233efdf676b9e8fa74e66c92cf22073ea655e",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H21212_First_Person_Directional_Interactions_v067_2s.html",
+      "bytes": 588858,
+      "sha": "a19184af5af15b5ccaae065bf4c5cf212ca55532",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H21212_First_Person_Directional_Interactions_v067_2s1.html",
+      "bytes": 589733,
+      "sha": "3ff9c48149110deffb052e52ad95f439b85a83c4",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H21212_First_Person_Directional_Interactions_v067_2s2.html",
+      "bytes": 593528,
+      "sha": "4d081e5d6ddc9cdb58bcc1b8a3c77c9c40cc9895",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H21212_Free_Swing_Universal_Melee_v067_2f1.html",
+      "bytes": 518940,
+      "sha": "5b8d9f0015f59aaf0d14ae8602fdbf9e0663cb5c",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H21212_Full_Body_Melee_Reach_v067_2s4.html",
+      "bytes": 601627,
+      "sha": "781fba5f9b95843b73aa02af9fa71d9b1b8377bf",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H21212_Functional_UI_v067_2k.html",
+      "bytes": 566665,
+      "sha": "43dff7fd28d0eed094f8eaffe66b21f0bda9d316",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H21212_Goal_Preserving_Recovery_v067_2s14.html",
+      "bytes": 635726,
+      "sha": "666ffec04ae0af9316fc130ad4e7338da1d847e8",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H21212_Hop_Landing_Completion_v067_2s16.html",
+      "bytes": 639937,
+      "sha": "96c13f9ac90fa76d6d4c2206f7fe7fb6a33eebf2",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H21212_Knock_RIP_Attack_Animations_v067_2g.html",
+      "bytes": 522549,
+      "sha": "ed3ac57160e2dd86ac9fdd0c74b56ad2b798ef66",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H21212_Live_Navigation_Execution_v067_2s15.html",
+      "bytes": 638115,
+      "sha": "957e1b6cc8fe98f62e5b3b462def133d0c700730",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H21212_Living_Crandowz_v067_2.html",
+      "bytes": 483165,
+      "sha": "6b3d8f095c504801250c40e8341bc26bf8698ca6",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H21212_Melee_Surface_Reach_v067_2s6.html",
+      "bytes": 606090,
+      "sha": "90be8853e49a312e7c79b5d1d06a9b6f6e5a9f78",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H21212_Mobile_UI_Refinement_v067_2l.html",
+      "bytes": 576572,
+      "sha": "68196e8b30335465f319b9bb971d17ace58a701f",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H21212_Mobile_UI_Refinement_v067_2l1.html",
+      "bytes": 578210,
+      "sha": "72641bb7da952a97569683e7187ad3bb9d6c4a8e",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H21212_Original_Crandowz_Rig_Smooth_Locomotion_v067_2a.html",
+      "bytes": 489554,
+      "sha": "bb7fee3e5363b167b9a58e150cb88344c3ea83bc",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H21212_Physical_Staff_Route_Recovery_v067_2s10.html",
+      "bytes": 616859,
+      "sha": "a31417a2c81d7ff5b41265885f3076ee02d996ff",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H21212_Reachable_Crandowz_Spawns_v067_2i1.html",
+      "bytes": 546808,
+      "sha": "f247761cc22c571d8be2953f44c9a16ab1cb6101",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H21212_Terrain_Aware_NPC_Hops_v067_2s12.html",
+      "bytes": 628119,
+      "sha": "8c17dd228b444732666dac6cd626faff45317d95",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H21212_Universal_Entity_Collision_v067_2d.html",
+      "bytes": 499197,
+      "sha": "19274161027fb315ee21dff9207016332f3ab70f",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H21212_Universal_Health_v067_2e.html",
+      "bytes": 505495,
+      "sha": "6a96a9ce2a844a9fc4de404b1ca5ceb68bbed263",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H21212_Universal_Item_Transfer_v067_2h.html",
+      "bytes": 536483,
+      "sha": "da8e12121f4abb0291b9af4b2b23962459e879b2",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H21212_Universal_Melee_v067_2f.html",
+      "bytes": 519572,
+      "sha": "2f18a0b9b92039682fdbe156c79f43ec30cdd93a",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H21212_Universal_Recovery_v067_2g1.html",
+      "bytes": 529085,
+      "sha": "32bfb3015a24f2296c1f17014d0809aa7dfb4620",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H21212_Water_Depth_Detection_v067_2t.html",
+      "bytes": 645800,
+      "sha": "7ffc2d90463ff1cc25887e05cd4296b398e19f4b",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H21212_Water_Entry_Test_v067_2t1.html",
+      "bytes": 648656,
+      "sha": "13bc5cea567690750941db0a5700b2b5936914a8",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H21212_World_Permanence_v067_2s8.html",
+      "bytes": 610667,
+      "sha": "05b49f152489fda3d6d97f3cc2c09f12f40893c9",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H2121_Live_Market_Dialogue_v048.html",
+      "bytes": 264296,
+      "sha": "8542f56085eff0c7509bae58afccbe79925eb008",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H2121_Melayn_Food_Market_v047.html",
+      "bytes": 253383,
+      "sha": "80a5ab3db2ad173996047c6458059589d617a1d1",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H2121_Staff_Side_Tap_Interaction_v049.html",
+      "bytes": 276575,
+      "sha": "ed3c3954d189742dea2a4e34649bc2367012c3fa",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H2121_Universal_Step_Access_v050.html",
+      "bytes": 283317,
+      "sha": "7e70c81632c131e2456a21b659a27c697d0477d4",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H2122_Authored_Market_Ramps_v054.html",
+      "bytes": 322181,
+      "sha": "ec634c5a9659dabbbbdcc4265c7705d842ff77fc",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H2122_Live_Market_Dialogue_v048.html",
+      "bytes": 262412,
+      "sha": "d89eded120edad2e0301884b96aeabb3a3163fa1",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H2122_Ramp_Collision_Recovery_v052.html",
+      "bytes": 308223,
+      "sha": "da3ab209cc5a85e9f6dc013c58c538a83b006d8d",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H2122_Station_Save_Recovery_v053.html",
+      "bytes": 311814,
+      "sha": "c267683e1ccd3bac8543dbc28c33845e6dca2dce",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H2122_Workplace_Access_Ramps_v051.html",
+      "bytes": 298748,
+      "sha": "71ea5ac34a569c22c229f6ae8b6858e6b024b01c",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H2123_Physical_Food_Catalogue_v055.html",
+      "bytes": 336022,
+      "sha": "c39ba1520b8a66cd90453a5fa8c4682af1f57f45",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H2124_Coin_Database_Recovery_v057.html",
+      "bytes": 352751,
+      "sha": "09a0f7e444aa7dfef64e7a6dfafdd9c10724c360",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H2124_Individual_Coin_Economy_v056.html",
+      "bytes": 350021,
+      "sha": "6e93f093ee48192fc2e475b7b0660d0d17506884",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H2124_Island_Mesh_Integrity_v058.html",
+      "bytes": 363133,
+      "sha": "eaa802a1165377854d69d0dd1c93fa2374e5d7bf",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H2124_Universal_Adaptive_Stepping_v059.html",
+      "bytes": 370288,
+      "sha": "c0866cf2760cde40c5ea00e91c0227ae912111ba",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H2125_Purchasing_Inventory_v060.html",
+      "bytes": 386150,
+      "sha": "4707ad6bbd7d195c92263c03b6e3d6d9dc66142c",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H2126_Shared_Eating_Consumption_v061.html",
+      "bytes": 400485,
+      "sha": "d2e865ed1d0f0f7dffdfb72369ea7b303d49538e",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H2127_Functional_Hunger_Protection_v062.html",
+      "bytes": 404861,
+      "sha": "e7405de7000a3bb402e7b92ec60920dcb27f7339",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H2128_Autonomous_NPC_Hunger_v063.html",
+      "bytes": 418550,
+      "sha": "eaa5fd2a5375ffc5c31f31745f3ee282de9594b5",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H2129_Active_NPC_Obstacle_Recovery_v064d.html",
+      "bytes": 439511,
+      "sha": "93c733f19ad6f84a433fabe2029a20a5869012ab",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H2129_Finite_Market_Inventory_v064.html",
+      "bytes": 421637,
+      "sha": "3cac1413ce451db0f814a408231242dc9785a727",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H2129_NPC_Obstacle_Recovery_v064a.html",
+      "bytes": 426025,
+      "sha": "5b6fb32b2502ced87e07fa077c21f1f267244cf2",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H2129_NPC_Route_Recovery_v064b.html",
+      "bytes": 429267,
+      "sha": "8b0eba6386828f25349153ab3a149033bb9dfb06",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H2129_Physical_Staff_Navigation_v064c.html",
+      "bytes": 437831,
+      "sha": "ce3908f592724c4ebf2c00971c8ac96163546c5f",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H2129_Resident_Collision_Recovery_and_Location_v064e.html",
+      "bytes": 444784,
+      "sha": "7af851538938eee8b8693b9dc13daf8ed1da0cf2",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H213_Fishing_Thumb_Controls_v067_3b.html",
+      "bytes": 759332,
+      "sha": "ba6271e8c5bf16b01d39ea26f1af1879cfbcbde8",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_H213_Resource_Hygiene_Optimization_v067_3c.html",
+      "bytes": 760998,
+      "sha": "aebf195d78b00624e833e804d79d6aa58e91165d",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "LANPASU_H21_Needs_Autonomy_v045.html",
+      "bytes": 250011,
+      "sha": "1abaa29ed2024442f11610e8ff72adf3be099c91",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_Hair_1A_Boy_Bowl_Cut_v001.glb",
+      "bytes": 2821736,
+      "sha": "64c62d5790532022382f214cf3ac4fc5f0c260cc",
+      "classification": "packed_source_or_legacy_review"
+    },
+    {
+      "path": "LANPASU_Hair_1A_Long_Straight_v002.glb",
+      "bytes": 1908584,
+      "sha": "2fa6df665e43c6014ed200efa5a9187c0519f480",
+      "classification": "packed_source_or_legacy_review"
+    },
+    {
+      "path": "LANPASU_Hair_2A_Long_Beach_Waves_v004.glb",
+      "bytes": 5515444,
+      "sha": "65a790ae208abc2accb64965a653c72f1aa70604",
+      "classification": "packed_source_or_legacy_review"
+    },
+    {
+      "path": "LANPASU_MASTER_README_StairFix_v008.txt",
+      "bytes": 32391,
+      "sha": "574b3e5c861aad58f7b0d1a9dd718a46f629fc6d",
+      "classification": "retain_pending_reference_review"
+    },
+    {
+      "path": "LANPASU_Phase_F_Character_Creator_Interface.html",
+      "bytes": 142762,
+      "sha": "67882f35bb5d0b4b27845ea1fc9ca3803d2afcd8",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "LANPASU_Phase_F_Chin_Expansion_Test.html",
+      "bytes": 143098,
+      "sha": "743aaad7644ccc854592a197b1b7b39118838746",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_UI_Visual_Prototype_v067_2j.html",
+      "bytes": 31745,
+      "sha": "a2ceed7e957c7429376e63006121b6c68680654a",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_UI_Visual_Prototype_v067_2j1.html",
+      "bytes": 32930,
+      "sha": "d5a9765e597661a69efd1dc8aaddec610df4db8f",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_UI_Visual_Prototype_v067_2j2.html",
+      "bytes": 36645,
+      "sha": "09f6b6616b900c6a0dd95105d3972bce8ce63731",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "LANPASU_v042_WebGPU_Probe.html",
+      "bytes": 7627,
+      "sha": "83269a17ff32da70d011d1fd4f2a0e306682c5bd",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "README_FIRST.txt",
+      "bytes": 5406,
+      "sha": "0460be879de8491c08f13f120ab170ffba449282",
+      "classification": "retain_pending_reference_review"
+    },
+    {
+      "path": "animals/Crandowz_v002.part00.b64",
+      "bytes": 600000,
+      "sha": "0042e8c64b11252d03719c00652a2b22af149bc3",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "animals/Crandowz_v002.part01.b64",
+      "bytes": 600000,
+      "sha": "ee00606e957742a9e758fe0bdb4a1e86bab2d4ff",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "animals/Crandowz_v002.part02.b64",
+      "bytes": 600000,
+      "sha": "f736aa94fdf96b202594b560b9d8ab4f0ab63ea9",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "animals/Crandowz_v002.part03.b64",
+      "bytes": 600000,
+      "sha": "2a1327e276ea885f0ebbeaaa4b20aee81a7c79e2",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "animals/Crandowz_v002.part04.b64",
+      "bytes": 600000,
+      "sha": "b16f3f11de88b13b647167e5ce6de2e3f830ba0c",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "animals/Crandowz_v002.part05.b64",
+      "bytes": 600000,
+      "sha": "a2f76fefadb06993e29ca822e3fa4ababe83f550",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "animals/Crandowz_v002.part06.b64",
+      "bytes": 600000,
+      "sha": "9267f60175b1f39da7fb364f552bcd6524e66ed8",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "animals/Crandowz_v002.part07.b64",
+      "bytes": 600000,
+      "sha": "eb9a78b6de31c81344197b4f69dedbcea1ecceae",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "animals/Crandowz_v002.part08.b64",
+      "bytes": 600000,
+      "sha": "a4e90df868e61def2234de9c857682249dbbda39",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "animals/Crandowz_v002.part09.b64",
+      "bytes": 600000,
+      "sha": "702e2e5d7c77d4b5c9248abecdf4c926bd61bb47",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "animals/Crandowz_v002.part10.b64",
+      "bytes": 600000,
+      "sha": "21137f6b8197bc44419bd883f0735cb8e20e4cb3",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "animals/Crandowz_v002.part11.b64",
+      "bytes": 600000,
+      "sha": "1b30aa19d9c8098b86289ae781dedd7b1d431d90",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "animals/Crandowz_v002.part12.b64",
+      "bytes": 600000,
+      "sha": "7aa3d6ce6af86da9b0a5c11f6ab224dd3608bf41",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "animals/Crandowz_v002.part13.b64",
+      "bytes": 600000,
+      "sha": "73f0958688e998edc8fdc1da2f38476ee3e43b7e",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "animals/Crandowz_v002.part14.b64",
+      "bytes": 600000,
+      "sha": "1d3c1bc8b02d9d2367f7c556943cc3c1f079fcca",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "animals/Crandowz_v002.part15.b64",
+      "bytes": 478604,
+      "sha": "13a1069808d3295c4304bc644fe34a86969a1acd",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "animals/Geenaz_v003.part00.b64",
+      "bytes": 400000,
+      "sha": "d526acfbc37dd959da49cc5a3956d8b70723386e",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "animals/Geenaz_v003.part01.b64",
+      "bytes": 400000,
+      "sha": "0932ab3d41931fb833b2dfe9bd963f912b494f57",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "animals/Geenaz_v003.part02.b64",
+      "bytes": 400000,
+      "sha": "f65d95f049f83d0ce49c52135465026df78fd27a",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "animals/Geenaz_v003.part03.b64",
+      "bytes": 400000,
+      "sha": "7a3dbb61d2b8438bab638368903e3d484ea867ac",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "animals/Geenaz_v003.part04.b64",
+      "bytes": 400000,
+      "sha": "953460ebdd21378fc1e7f0a62879ba48d4dc2c7d",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "animals/Geenaz_v003.part05.b64",
+      "bytes": 400000,
+      "sha": "ebcbc8ba090f18fe7c5f5d4d4f5112b76f93d1d6",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "animals/Geenaz_v003.part06.b64",
+      "bytes": 400000,
+      "sha": "ac4fdb99490f3aa02e9d747ea04e8411d977ae50",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "animals/Geenaz_v003.part07.b64",
+      "bytes": 400000,
+      "sha": "82c723133efeb8119f0d55c7e46ebcb5c0075a22",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "animals/Geenaz_v003.part08.b64",
+      "bytes": 400000,
+      "sha": "f5a37cad80582fa94e18265241969b5f2de6903d",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "animals/Geenaz_v003.part09.b64",
+      "bytes": 400000,
+      "sha": "3e6ce3a62afa11af5dfe0058512e9d8d7b83d43d",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "animals/Geenaz_v003.part10.b64",
+      "bytes": 400000,
+      "sha": "3cdb0f6666688a805f8556a6e0e5720409fbcfb7",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "animals/Geenaz_v003.part11.b64",
+      "bytes": 400000,
+      "sha": "b33ab7f9259b339ce08ae3e1bc7dafb79e3017c4",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "animals/Geenaz_v003.part12.b64",
+      "bytes": 400000,
+      "sha": "bc5b3e261ce4eb0de1816ba68105b19e69351ba0",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "animals/Geenaz_v003.part13.b64",
+      "bytes": 400000,
+      "sha": "c83e1d665fce29379f47b6888372efc11f83fc96",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "animals/Geenaz_v003.part14.b64",
+      "bytes": 400000,
+      "sha": "4b55f17c3db4bba513cc58c5e5ea9c81464a5223",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "animals/Geenaz_v003.part15.b64",
+      "bytes": 131216,
+      "sha": "db516c969d82cb46ee53cb930d3fbe41f788c750",
+      "classification": "protected_current_or_optional"
+    },
+    {
+      "path": "body-e0-world-live-v001.html",
+      "bytes": 135322,
+      "sha": "66cd0bcef4584b972cfe839ce19bdd97359c5912",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "body-e1a-age-0-to-18-v031.html",
+      "bytes": 86963,
+      "sha": "a3f0a660438f955379807a202cd907e69b57b6c4",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "body-e1a-age-18-to-100-v037.html",
+      "bytes": 91786,
+      "sha": "d1c8d4e4d59e8dce4e150cc785f974576f8eb024",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "body-ec-live-v001.html",
+      "bytes": 10591873,
+      "sha": "290d835f3aeb7310d3cfc799f4096dd7b0a844af",
+      "classification": "historical_or_alternate_entrypoint"
+    },
+    {
+      "path": "index.html",
+      "bytes": 95304,
+      "sha": "a1a81dd83a38e7a38be0b584db6d8600917213e4",
+      "classification": "historical_or_alternate_entrypoint"
+    }
+  ]
+}
