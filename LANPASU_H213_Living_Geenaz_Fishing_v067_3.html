@@ -6767,7 +6767,7 @@ async function h121Press(){
   return;
  }
  if(h121Cast){h121Reset('Cast cancelled');return;}
- if(h106Mode==='swim'||h106Mode==='deep'||h108Exit){h121Text('Stand on the shore to fish');return;}
+ if(['swimming','treading','deep-wading','climbing-in','climbing-out'].includes(h106Mode)||h108Exit){h121Text('Stand on the shore to fish');return;}
  const aim=h121Aim();if(!aim){h121Text('Face accessible ocean water — not a spring');return;}
  h121Cast={phase:'waiting',at:performance.now(),spot:new V(aim.x,aim.w.y+.025,aim.z),from:foot.clone(),dir:aim.dir,fish:null};
  h121Button.textContent='Cancel';h121Text('Waiting for a Geenaz…');h121Rod.visible=h121Float.visible=h121Line.visible=true;
@@ -6799,7 +6799,7 @@ function h121Tick(dt,now){
   else if(now>f.next){f.next=now+2000+Math.random()*3000;f.turn=f.angle+(Math.random()-.5)*1.8;h121Action(f,Math.random()<.2?'Hover':'Swim');}
   const delta=Math.atan2(Math.sin(f.turn-f.angle),Math.cos(f.turn-f.angle));f.angle+=THREE.MathUtils.clamp(delta,-dt*2,dt*2);
   const speed=follow?1.35:f.clip==='Hover'?.16:.45;
-  const x=f.p.x+Math.cos(f.angle)*speed*dt,z=f.p.z+Math.sin(f.angle)*speed*dt,w=h121Water(x,z,.45);
+  const x=f.p.x+Math.cos(f.angle)*speed*dt,z=f.p.z+Math.sin(f.angle)*speed*dt;const w=h121Water(x,z,.45);
   if(w){f.p.set(x,w.y-Math.min(.65,w.depth*.43)+Math.sin(now*.0018+f.turn)*.035,z);f.g.rotation.y=Math.PI-f.angle;}
   else{f.turn=f.angle+Math.PI;if(follow){f.claimed=false;q.fish=null;}}
  }
