@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#dbeadf">
-<title>LANPASU · H.2.1.2.12 Embravael Natural Banks · v067.2u9</title>
+<title>LANPASU · H.2.1.3 Resource Hygiene & Optimization · v067.3c</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#dae9e0;color:#153e38;font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
 button,input{font:inherit}button{cursor:pointer}button:disabled{opacity:.45;cursor:default}
@@ -65,7 +65,7 @@ button,input{font:inherit}button{cursor:pointer}button:disabled{opacity:.45;curs
 @media(max-width:600px){#h11Cal{max-height:none;border-radius:18px}.calHead{padding:12px}.calHead h2{font-size:25px}.calLeaf{width:43px;height:34px}.calLayout{display:block;padding:8px}.calNav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;margin-bottom:9px}#h11Cal .calNav button{justify-content:center;flex-direction:column;gap:3px;padding:6px 1px!important;font-size:9px!important;min-height:42px!important;line-height:1.1}.calNav svg{width:15px;height:15px}.calGrid{gap:3px}#h11Cal .calGrid button.calDay{min-height:43px;aspect-ratio:1; padding:4px}.calDay .calNum{top:4px;left:4px}.calDetail{grid-template-columns:minmax(88px,.75fr) minmax(0,1.5fr)}.calInfo{padding:9px}.calSeasonArt{padding:6px}.calSeasonArt svg{height:54px}.calControls strong{font-size:16px}.calControls small{font-size:10px}.calControls{grid-template-columns:34px 1fr 34px auto}.calControls button{padding:5px!important}.calFoot{font-size:11px!important}.calYear{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 
-/* v067.2u9 — actual-world coastal HUD; old controls remain as authoritative handlers. */
+/* v067.3c — actual-world coastal HUD; old controls remain as authoritative handlers. */
 :root{--lan-teal:#244b49;--lan-ivory:#f4ead7;--lan-gold:#c9a46d;--lan-sage:#789783}
 #h85Hud{position:fixed;inset:0;z-index:11;pointer-events:none;font:12px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--l:max(13px,env(safe-area-inset-left));--r:max(13px,env(safe-area-inset-right));--t:max(9px,env(safe-area-inset-top));--b:max(9px,env(safe-area-inset-bottom))}
 #h85Hud[hidden],#h85Menu[hidden]{display:none!important}
@@ -116,7 +116,7 @@ body.h48Talking #h85Hud,body.h61Eating #h85Hud{visibility:hidden}
 <div id="splash">
  <div class="hero">
   <div class="sun">🌴</div>
-  <div class="eyebrow">Lanpasu · Non-canon RPG · H.2.1.2.12 v067.2u9 · Living world</div>
+  <div class="eyebrow">Lanpasu · Non-canon RPG · H.2.1.3 v067.3c · Living world</div>
   <h1>Who will you be<br>in Solavren?</h1>
   <span class="pill">🎮 One identity · One POV</span> <span class="pill">🌺 95 total full-detail resident slots</span>
   <p>Choose your saved character to control. Everyone else joins the island as an independent resident. Your character occupies one of the 95 slots, never an additional NPC.</p>
@@ -133,10 +133,10 @@ body.h48Talking #h85Hud,body.h61Eating #h85Hud{visibility:hidden}
   <div class="option"><label for="h37Quality" style="font-size:13px;font-weight:850">Graphics policy</label><select id="h37Quality" style="width:100%;margin:8px 0;padding:12px;border:1px solid #a4cdb6;border-radius:10px;background:#fffefa;color:#153e38;font:inherit"><option value="legacy">Original v036 adaptive policy (comparison)</option><option value="fixed">Lock original starting graphics (no further adaptive reductions)</option></select><p style="font-size:12px;margin:4px 0">Both preserve exact meshes and textures. Adaptive mode is unchanged from v036; locked mode retains the original starting framebuffer and shadows. No new quality reductions.</p></div>
   <div class="option"><label for="h42Mode">Rendering architecture</label><select id="h42Mode" style="width:100%;padding:12px;margin:8px 0;border-radius:10px"><option value="exact">v042 — conservative mesh bounds &amp; frame pacing</option><option value="baseline">v041 — comparison rendering</option></select><label for="h42FPS">Frame target</label><select id="h42FPS" style="width:100%;padding:12px;margin:8px 0;border-radius:10px"><option value="30">Original mobile target (30 FPS)</option><option value="60">60 FPS experiment</option></select><small>Original assets, shaders, controls and population are unchanged. WebGPU is evaluated separately: <a href="./LANPASU_v042_WebGPU_Probe.html" target="_blank" rel="noopener">open isolated graphics benchmark</a> before entering the island.</small></div>
   <div class="option"><label for="h43Mode">Simulation architecture</label><select id="h43Mode" style="width:100%;padding:12px;margin:8px 0;border-radius:10px"><option value="bounded">v043 — bounded worker and physics commits</option><option value="baseline">v042 — comparison simulation</option></select><small>Same movement rules and collision authority. Temporary tests preserve permanent saves.</small></div>
-  <p style="font-size:12px;background:#eef5e9;padding:10px;border-radius:9px"><strong>v067.2u9 — First-Person Directional Interactions:</strong> Aim the center dot at a nearby body and swing, or aim at the merchant and tap the world or Talk. Vertical aim, intervening bodies and world collision matter; no target lock. Third-person controls and contact are unchanged. Camera drags are not interaction taps; the market menu remains accessible when looking away. Player melee uses the restored .80 m reach allowance beyond the player body plus .08 m tolerance. Crandowz uses whole-triangle mesh coverage and any visible aimed body part can register when its nearest unobstructed body surface is within reach. Cooldown and range indicators remain distinct. Crandowz contact volumes are derived from every original mesh part and follow its existing skin weights, including beak, crest, wings, feet and the full tail fan. Aim colors: ivory empty, green passive, gold neutral, red hostile, slate off limits. Bright solid means reachable and ready; dim solid means cooldown; hollow means out of reach or blocked. A white ring flashes only after actual damage. A short landing buffer accepts jump presses just before contact.</p><p style="font-size:12px;background:#eef5e9;padding:10px;border-radius:9px">v067.2u9: Saved NPC positions and new spawn floors are collision checked. Already embedded residents receive bounded local clearance correction; the population panel lists actual NPC locations, movement and streaming state. Existing escape planning, staff validation and collisions remain enabled. Island Food starts with 30 Grilled Geenaz and 30 Crandowz Roast, allocated once to the saved market. Player and NPC purchases deduct the same persistent stock. Sold-out items cannot be bought. No automatic restock. Starvation protection stays ON. Sales pay the assigned merchant; completed merchant stock meals deduct one serving without a Coin charge. No retroactive earnings or wages. Altak's Community occupation, provisional work schedule, personal raw inventory and persistent resource-site reservations are now available. The loaded island and collision meshes now determine automatic cultivation plots and wild spawn eligibility. Wabigan grows on existing island trees, never plots. Original Crandowz v002 geometry is shared across independent skinned rigs. Continuous ground-validated movement, gradual turning, blended gait and foot articulation replace the placeholder model and position jumps. Geenaz spawning, damage, harvesting, planting, wholesale trades and cooking remain inactive.</p><div style="margin:8px 0"><button id="h44Prior" type="button" class="ghost">Copy last validation summary</button></div><button class="primary" id="enter">🏝️ Start loading Solavren</button>
+  <p style="font-size:12px;background:#eef5e9;padding:10px;border-radius:9px"><strong>v067.3c — First-Person Directional Interactions:</strong> Aim the center dot at a nearby body and swing, or aim at the merchant and tap the world or Talk. Vertical aim, intervening bodies and world collision matter; no target lock. Third-person controls and contact are unchanged. Camera drags are not interaction taps; the market menu remains accessible when looking away. Player melee uses the restored .80 m reach allowance beyond the player body plus .08 m tolerance. Crandowz uses whole-triangle mesh coverage and any visible aimed body part can register when its nearest unobstructed body surface is within reach. Cooldown and range indicators remain distinct. Crandowz contact volumes are derived from every original mesh part and follow its existing skin weights, including beak, crest, wings, feet and the full tail fan. Aim colors: ivory empty, green passive, gold neutral, red hostile, slate off limits. Bright solid means reachable and ready; dim solid means cooldown; hollow means out of reach or blocked. A white ring flashes only after actual damage. A short landing buffer accepts jump presses just before contact.</p><p style="font-size:12px;background:#eef5e9;padding:10px;border-radius:9px">v067.3c: Saved NPC positions and new spawn floors are collision checked. Already embedded residents receive bounded local clearance correction; the population panel lists actual NPC locations, movement and streaming state. Existing escape planning, staff validation and collisions remain enabled. Island Food starts with 30 Grilled Geenaz and 30 Crandowz Roast, allocated once to the saved market. Player and NPC purchases deduct the same persistent stock. Sold-out items cannot be bought. No automatic restock. Starvation protection stays ON. Sales pay the assigned merchant; completed merchant stock meals deduct one serving without a Coin charge. No retroactive earnings or wages. Altak's Community occupation, provisional work schedule, personal raw inventory and persistent resource-site reservations are now available. The loaded island and collision meshes now determine automatic cultivation plots and wild spawn eligibility. Wabigan grows on existing island trees, never plots. Original Crandowz v002 geometry is shared across independent skinned rigs. Continuous ground-validated movement, gradual turning, blended gait and foot articulation replace the placeholder model and position jumps. Geenaz spawning, damage, harvesting, planting, wholesale trades and cooking remain inactive.</p><div style="margin:8px 0"><button id="h44Prior" type="button" class="ghost">Copy last validation summary</button></div><button class="primary" id="enter">🏝️ Start loading Solavren</button>
   <div class="option"><label for="h56Grant" style="font-weight:850;font-size:13px">Coin · initial citizen grant</label><div style="display:flex;align-items:center;gap:8px;margin:8px 0"><input type="number" id="h56Grant" min="0" max="1000000" step="0.01" value="100" inputmode="decimal" style="width:130px;padding:9px;border:1px solid #a4cdb6;border-radius:9px"><span>Coin</span></div><small id="h56GrantInfo">Provisional 100 Coin test default. Change before entering for the first time; the common grant locks once the first wallet is saved. Naturally born offspring receive 0 Coin.</small></div><label style="display:block;font-size:13px;margin:9px 0"><input id="safeStart" type="checkbox"> Recovery mode: load your player and island first, then add other residents manually.</label>
   <div style="margin:8px 0"><button id="h30Previous" type="button" class="ghost">Copy previous session report</button><button id="h30TestReport" type="button" class="ghost">Copy v029 test history</button></div><p id="lastBoot" style="font-size:12px;color:#795822;overflow-wrap:anywhere" hidden></p>
-  <details style="margin:8px 0"><summary style="font-weight:700">Wholesale ingredient catalogue · v067.2u9</summary><div id="h71StartCatalogue"></div></details><div id="loadStatus">Ready to load the real Solavren island, collision world, original movement clips, and saved residents.</div>
+  <details style="margin:8px 0"><summary style="font-weight:700">Wholesale ingredient catalogue · v067.3c</summary><div id="h71StartCatalogue"></div></details><div id="loadStatus">Ready to load the real Solavren island, collision world, original movement clips, and saved residents.</div>
   <div id="g27Loading" role="status" aria-live="polite"><div id="g27Track"><div id="g27Fill"></div></div><div id="g27Copy"><div id="g27Percent">0%</div><div id="g27Title">Ready to load Solavren</div><div id="g27Detail">Tap the button to begin. The bar only advances when a real loading step completes.</div><div id="g27Complete"></div></div></div>
   <small>Your POV is saved after the selected model loads. Other eligible residents are loaded one at a time. Offspring succession and death rules are reserved for a future update. No Character Creator data is edited.</small><div style="margin-top:14px"><button id="h48Preview" class="ghost" type="button">Preview food catalogue &amp; dialogue</button><small style="display:block;margin-top:4px">Interactive catalogue art preview; enter the world to see the physical 3D plated food and actual merchant.</small></div>
  </div>
@@ -164,14 +164,14 @@ body.h48Talking #h85Hud,body.h61Eating #h85Hud{visibility:hidden}
 
 <button id="diagOpen" type="button" style="display:none;position:fixed;right:10px;top:calc(max(9px,env(safe-area-inset-top)) + 70px);z-index:24;background:#315b4b;color:white;border:1px solid #d0e8c6;border-radius:11px;padding:10px;font-size:12px;font-weight:850">🛠️ Logs</button>
 <section id="diagBox" style="display:none;position:fixed;right:8px;top:calc(max(9px,env(safe-area-inset-top)) + 116px);z-index:24;width:min(95vw,430px);max-height:60vh;overflow:auto;background:#fffef4;color:#204437;border-radius:14px;border:1px solid #a9bfaf;padding:12px;box-shadow:0 12px 48px #142b2577;font-size:12px">
- <div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><strong>🛠️ H.2.1.2.12 v067.2u9 · World & Performance</strong><button id="diagClose" type="button" style="border:0;background:#e4ece0;padding:7px;border-radius:8px">×</button></div>
+ <div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><strong>🛠️ H.2.1.3 v067.3c · World & Performance</strong><button id="diagClose" type="button" style="border:0;background:#e4ece0;padding:7px;border-radius:8px">×</button></div>
  <div id="diagLast" style="padding:8px 0;font-weight:750;overflow-wrap:anywhere">No test recorded yet</div>
  <div style="font-size:11px;line-height:1.45;color:#5c776d;margin:7px 0">Performance is measured in real time. Offscreen culling does not delete residents or reduce their saved character detail. Use this only if you need to share an error report.</div>
  <div style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0">
   <button id="diagCopy" type="button" class="ghost" style="font-size:11px">Copy report</button>
   <button id="h30Download" type="button" class="ghost" style="font-size:11px">Save report file</button><button id="diagClear" type="button" class="ghost" style="font-size:11px">Clear log</button>
  </div>
- <section id="h104Panel" style="border:1px solid #98bdb7;border-radius:10px;padding:10px;margin:10px 0;background:#eef7f4"><strong>💧 v067.2u9 · Water depth detection</strong><p style="margin:6px 0">Physical dry walkways built from surveyed original collision triangles: upper junction to bank and lower deck to west bank. Both are real visible meshes and capsule colliders. No ramps into bathing water.</p><div id="h104Readout" style="white-space:pre-line;line-height:1.5">Enter the island to inspect the water.</div><button id="h104Refresh" type="button" class="ghost">Refresh water check</button> <button id="h104Copy" type="button" class="ghost">Copy water report</button><textarea id="h104Export" readonly hidden style="width:100%;min-height:100px"></textarea></section>
+ <section id="h104Panel" style="border:1px solid #98bdb7;border-radius:10px;padding:10px;margin:10px 0;background:#eef7f4"><strong>💧 v067.3c · Water depth detection</strong><p style="margin:6px 0">Physical dry walkways built from surveyed original collision triangles: upper junction to bank and lower deck to west bank. Both are real visible meshes and capsule colliders. No ramps into bathing water.</p><div id="h104Readout" style="white-space:pre-line;line-height:1.5">Enter the island to inspect the water.</div><button id="h104Refresh" type="button" class="ghost">Refresh water check</button> <button id="h104Copy" type="button" class="ghost">Copy water report</button><textarea id="h104Export" readonly hidden style="width:100%;min-height:100px"></textarea></section>
  <section id="h44Panel" style="border:1px solid #a4cdb6;border-radius:10px;padding:10px;margin:10px 0;background:#f3f8ee"><strong>v044 · Validation checklist</strong><p id="h44Status" style="white-space:pre-line;line-height:1.5">Select Test D before entering.</p><div style="display:flex;flex-wrap:wrap;gap:5px"><button class="ghost" type="button" data-h44="quiet">Quiet area</button><button class="ghost" type="button" data-h44="crowd">Crowd</button><button class="ghost" type="button" data-h44="traversal">Traversal</button></div><p style="font-size:11px">Select a scenario, close Logs and play for at least 45 seconds per scenario. Mark observations only after testing.</p><div style="display:grid;gap:5px"><label><input type="checkbox" data-h44-check="visual"> No visible character or graphics regressions observed</label><label><input type="checkbox" data-h44-check="motion"> Independent movement looks correct</label><label><input type="checkbox" data-h44-check="collision"> Player and resident collisions checked</label><label><input type="checkbox" data-h44-check="returning"> Returned residents retain appearance and expected position</label></div><button id="h44Copy" type="button" class="ghost" style="margin-top:8px">Copy compact validation summary</button></section><div id="h37Readout" style="padding:8px;border:1px solid #c7d9c8;border-radius:9px;margin:8px 0;line-height:1.5">Frame timings appear during gameplay.</div><div id="h34Readout" style="padding:8px;border:1px solid #c7d9c8;border-radius:9px;margin:8px 0;line-height:1.5">Resident simulation starts when you enter the world.</div><pre id="diagLog" style="font:10px/1.5 ui-monospace,SFMono-Regular,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#e5eee6;border-radius:9px;padding:9px;max-height:26vh;overflow:auto"></pre>
 </section>
 <section id="h60Bag" hidden role="dialog" aria-label="Personal inventory"><header><div><small>LANPASU · PERSONAL POSSESSIONS</small><h2>Inventory</h2><div id="h60Owner"></div></div><div class="h60HeaderRight"><span id="h60Balance">— Coin</span><button id="h60Close" aria-label="Close inventory">×</button></div></header><div class="h60Body"><div class="h60Filters"><select id="h60Category" aria-label="Item category"><option value="All">All items</option><option value="Daaimoce">Food · Daaimoce</option><option value="Drinks">Drinks</option><option value="Ingredients">Ingredients</option><option value="Outfits">Outfits</option><option value="Tools">Tools</option><option value="Materials">Materials</option><option value="Special">Special</option></select><select id="h60Sort" aria-label="Sort inventory"><option value="name">Name A–Z</option><option value="quantity">Quantity</option></select></div><input id="h60Search" type="search" placeholder="Find an item" aria-label="Search inventory"><div id="h60Detail"><div id="h60DetailIcon"></div><div><strong id="h60DetailName">Your inventory is empty</strong><p id="h60DetailText">Items appear here when you acquire them.</p><small id="h60DetailQty"></small><button id="h61Eat" type="button" hidden>Eat</button></div></div><div id="h60Grid" aria-label="Owned item slots"></div><div class="h60Footer"><button id="h60Prev" aria-label="Previous page">‹</button><span id="h60Page">1 / 1</span><button id="h60Next" aria-label="Next page">›</button></div><div id="h60Status" role="status"></div><details style="margin:12px 0;background:#edf3e9;padding:10px;border:1px solid #c6d5c2;border-radius:9px"><summary style="font-weight:700">Wholesale ingredient catalogue</summary><div id="h71InventoryCatalogue"></div></details><div class="h60Equipped"><b>Equipped</b><p>Worn outfit is separate from stored items.</p></div><small>Only your current citizen’s items are shown. Completing an owned meal restores Hunger to 100%.</small></div></section><style>
@@ -202,7 +202,7 @@ body.h48Talking #h11Clock,body.h48Talking #floating,body.h48Talking #topbar,body
 </style>
 <iframe id="avatarCore" title="Phase F v036 exact mesh source" aria-hidden="true" tabindex="-1" style="position:fixed;left:-500px;top:-500px;width:4px;height:4px;opacity:0;pointer-events:none;border:0"></iframe>
 <style>
-/* v067.2u9: readable, thumb-sized gameplay HUD. Keep the centre clear. */
+/* v067.3c: readable, thumb-sized gameplay HUD. Keep the centre clear. */
 #h85Hud{font-size:15px;--l:max(12px,env(safe-area-inset-left));--r:max(12px,env(safe-area-inset-right))}
 .h85Left,.h85Right{gap:9px}
 #h85Clock{min-width:190px;padding:11px 13px}
@@ -355,7 +355,7 @@ $('h46Close').onclick=()=>{$('h46Panel').hidden=true;restoreTownInput();};
 
 let h47Conversation=false,h47Selected=null,h48Previewing=false,h48WorkerSignature='';
 const H55_ITEMS=Object.freeze(Object.fromEntries(Object.entries({"crandowz":{"id":"food.crandowz_roast","name":"Crandowz Roast","category":"Daaimoce","model":"CrandowzRoast","summary":"Roasted island bird · bluegrain rice","ingredients":"Roasted Crandowz, island herbs, cream glaze, root vegetables and bluegrain rice.","dialogue":"Crandowz Roast is served with island herbs, cream glaze, root vegetables and bluegrain rice.","price":12,"hungerRestore":100,"purchasable":true,"priceMinor":1200,"stackable":true,"marketId":"solavren.islandFood.merchant"},"geenaz":{"id":"food.grilled_geenaz","name":"Grilled Geenaz","category":"Daaimoce","model":"GrilledGeenaz","summary":"Grilled whole fish · island greens","ingredients":"Grilled Geenaz, island herbs, rice, grilled roots, leafy greens and citrus.","dialogue":"Grilled Geenaz is a whole grilled fish, served with rice, grilled roots, island greens and citrus.","price":10,"hungerRestore":100,"purchasable":true,"priceMinor":1000,"stackable":true,"marketId":"solavren.islandFood.merchant"}}).map(([k,v])=>[k,Object.freeze(v)])));
-// v067.2u9: fixed item identities; wholesale is exactly half the established
+// v067.3c: fixed item identities; wholesale is exactly half the established
 // retail price. No gathering, purchase or cooking producer is connected.
 function h71BuildCatalogue(meals){
  const defs=[['rawGeenaz','resource.raw_geenaz','Raw Geenaz','geenaz','fish'],['rawCrandowz','resource.raw_crandowz','Raw Crandowz','crandowz','bird']];
@@ -370,7 +370,7 @@ function h71BuildCatalogue(meals){
 }
 const H71_RAW=h71BuildCatalogue(H55_ITEMS);
 const H71_RECIPES=Object.freeze(Object.fromEntries(Object.values(H71_RAW).map(r=>[r.mealKey,Object.freeze({inputId:r.id,inputQuantity:r.inputQuantity,outputId:r.mealId,outputQuantity:r.outputQuantity})])));
-function h71Summary(){return {version:'v067.2u9',currency:'Coin',wholesaleFraction:.5,retailMultiplier:2,grossMargin:.5,resources:Object.values(H71_RAW),recipes:H71_RECIPES,gathering:true,wholesaleTransfers:false,cooking:false,restocking:false};}
+function h71Summary(){return {version:'v067.3c',currency:'Coin',wholesaleFraction:.5,retailMultiplier:2,grossMargin:.5,resources:Object.values(H71_RAW),recipes:H71_RECIPES,gathering:true,wholesaleTransfers:false,cooking:false,restocking:false};}
 function h71PaintCatalogues(){
  for(const id of ['h71InventoryCatalogue','h71MarketCatalogue','h71StartCatalogue']){
   const target=$(id);if(!target)continue;target.replaceChildren();
@@ -415,7 +415,7 @@ $('h48Overlay').addEventListener('click',e=>{const b=e.target.closest('[data-h48
 $('h48Preview').onclick=()=>{if(started)return;h48Previewing=true;$('h48PreviewBack').hidden=false;h48Show('Melayn Siasi',H48_PREVIEW_TEXT.greeting);};
 $('h47Shift').onclick=()=>{$('h47Message').textContent=activeAPI()?.marketTestShift?.()?'Test shift started. The merchant will head to the station.':'A current worker must be loaded.';h47Refresh();};
 $('h47Mark').onclick=()=>{const api=activeAPI(),ok=api?.marketMarkStation?.(),mode=api?.marketStatus?.()?.stationSaveMode;$('h47Message').textContent=ok?'Staff station assigned. '+(mode==='persistent'?'Saved permanently.':mode==='tab'?'Saved for this tab.':'Session only; storage unavailable.')+' Move aside for the worker.':'Stand on clear, walkable ground behind the food counter in Solavren.';h47Refresh();};
-$('h67Export').onclick=async()=>{const q=activeAPI()?.marketStatus?.();if(!q)return;const area=$('h53ExportText');area.value=JSON.stringify({version:'v067.2u9',station:q.stationXYZ,source:q.stationSource,atStation:q.atStation,onDuty:q.onDuty,workerNavigation:q.workerNavigation},null,2);area.hidden=false;try{await navigator.clipboard.writeText(area.value);$('h47Message').textContent='Merchant navigation report copied.';}catch(e){area.focus();area.select();}};
+$('h67Export').onclick=async()=>{const q=activeAPI()?.marketStatus?.();if(!q)return;const area=$('h53ExportText');area.value=JSON.stringify({version:'v067.3c',station:q.stationXYZ,source:q.stationSource,atStation:q.atStation,onDuty:q.onDuty,workerNavigation:q.workerNavigation},null,2);area.hidden=false;try{await navigator.clipboard.writeText(area.value);$('h47Message').textContent='Merchant navigation report copied.';}catch(e){area.focus();area.select();}};
 $('h53Export').onclick=async()=>{const q=activeAPI()?.marketGeometryReport?.();if(!q)return;const area=$('h53ExportText');area.value=JSON.stringify(q,null,2);area.hidden=false;try{await navigator.clipboard.writeText(area.value);$('h47Message').textContent='Geometry report copied. Paste it into our chat.';}catch(e){area.focus();area.select();$('h47Message').textContent='Select and copy the report text below.';}};
 $('h50SelectFloor').onclick=()=>{if(activeAPI()?.marketSelectStaffFloor?.()){ $('h47Panel').hidden=true;restoreTownInput();}else $('h47Message').textContent='Enter the island near the food market first.';};
 $('h50CancelFloor').onclick=()=>{activeAPI()?.marketCancelStaffFloor?.();activeAPI()?.workplaceCancel?.();$('h47Message').textContent='Floor selection canceled.';};
@@ -425,8 +425,8 @@ $('h49Auto').onclick=()=>{$('h47Message').textContent=activeAPI()?.marketAutoSta
 $('h48Assign').onclick=()=>{$('h47Message').textContent=activeAPI()?.marketAssignWorker?.($('h48WorkerSelect').value)?'Session worker assigned. The same dialogue follows the job.':'Select a loaded existing resident.';h48WorkerSignature='';h47Refresh();};
 $('h48Vacate').onclick=()=>{$('h47Message').textContent=activeAPI()?.marketVacate?.()?'Job vacant for this session. No resident was deleted.':'Job already vacant.';h48WorkerSignature='';h47Refresh();};
 
-function h30Begin(){h30Run={version:'v067.2u9',simulationMode:$('h43Mode').value,graphicsPolicy:$('h37Quality').value,renderingMode:$('h42Mode').value,frameTarget:$('h42FPS').value,mode:h35Mode,targetPopulation:h35Testing()?Number(h35Mode):null,started:new Date().toISOString(),status:'running',stage:'launch',events:[],samples:[],models:[],device:{ua:navigator.userAgent,dpr:devicePixelRatio,width:innerWidth,height:innerHeight}};h30Record('launch',h35Testing()?'Temporary population test '+h35Mode:'Normal gameplay',true);}
-function h30Report(){return JSON.stringify({version:'H.2.1.2.12 v067.2u9',coin:h56Summary(),market:h30Run?.lastMetrics?.streaming?.simulation?.foodMarket??null,needsCommunication:h30Run?.lastMetrics?.streaming?.simulation?.needsCommunication??null,validation:h30Run?.validation??h30Prior?.validation??null,note:'Last-known checkpoints are not proof of OS crashes. Model bytes and GPU counters are estimates. v033 optimization counts include only proven lossless topology changes. Temporary population tests reuse existing appearance templates; separate NPCs have independent bones, palettes, materials, identities and motion; exact immutable geometry and textures may share resource ownership. Streaming byte counts are estimates, not measured OS or GPU memory. Results do not prove 95 unique appearance assets fit in memory.',previous:h30Prior,current:h30Run,previousRuntime:h15Prior,currentRuntime:h15Runtime,trace,renderError:window.LANPASU_G21_RENDER_ERROR||null},null,2);}
+function h30Begin(){h30Run={version:'v067.3c',simulationMode:$('h43Mode').value,graphicsPolicy:$('h37Quality').value,renderingMode:$('h42Mode').value,frameTarget:$('h42FPS').value,mode:h35Mode,targetPopulation:h35Testing()?Number(h35Mode):null,started:new Date().toISOString(),status:'running',stage:'launch',events:[],samples:[],models:[],device:{ua:navigator.userAgent,dpr:devicePixelRatio,width:innerWidth,height:innerHeight}};h30Record('launch',h35Testing()?'Temporary population test '+h35Mode:'Normal gameplay',true);}
+function h30Report(){return JSON.stringify({version:'H.2.1.3 v067.3c',coin:h56Summary(),market:h30Run?.lastMetrics?.streaming?.simulation?.foodMarket??null,needsCommunication:h30Run?.lastMetrics?.streaming?.simulation?.needsCommunication??null,validation:h30Run?.validation??h30Prior?.validation??null,note:'Last-known checkpoints are not proof of OS crashes. Model bytes and GPU counters are estimates. v033 optimization counts include only proven lossless topology changes. Temporary population tests reuse existing appearance templates; separate NPCs have independent bones, palettes, materials, identities and motion; exact immutable geometry and textures may share resource ownership. Streaming byte counts are estimates, not measured OS or GPU memory. Results do not prove 95 unique appearance assets fit in memory.',previous:h30Prior,current:h30Run,previousRuntime:h15Prior,currentRuntime:h15Runtime,trace,renderError:window.LANPASU_G21_RENDER_ERROR||null},null,2);}
 async function h30Copy(report){try{await navigator.clipboard.writeText(report);notify('Report copied. Paste it into ChatGPT.');}catch(_){prompt('Copy this report',report);}}
 function h30Download(){const a=document.createElement('a'),u=URL.createObjectURL(new Blob([h30Report()],{type:'application/json'}));a.href=u;a.download='LANPASU_v055_Session_Report.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),10000);}
 window.LANPASU_H18_MODEL=data=>{if(!h30Run)return;h30Run.models.push({...data,at:new Date().toISOString()});h30Run.models=h30Run.models.slice(-100);h30Record('model measurement',JSON.stringify(data),true);};
@@ -639,7 +639,7 @@ function render(){
  $('tabSaved').classList.toggle('active',tab==='saved');$('tabActive').classList.toggle('active',tab==='active');
  saved.hidden=tab!=='saved';active.hidden=tab!=='active';$('h69Locator').hidden=tab!=='active';if(tab==='active')h69RefreshLocator();
 }
-// v067.2u9 foundation. This is a persistent occupation, not a new character.
+// v067.3c foundation. This is a persistent occupation, not a new character.
 // The initial schedule and four future cultivation slots are provisional.
 const H72_ROLE=Object.freeze({id:'solavren.community',occupation:'Community',workerName:'Altak Bakstee',preferredId:'6bbadfcb-4963-4375-af8d-c0faaf1a5524',start:480,end:960,responsibilities:Object.freeze(['Planting','Harvesting','Fishing','Gathering','Supply raw resources to merchants'])});
 const H72_SITES=Object.freeze({bird:{name:'Legacy bird anchor',kind:'bird-anchor'},fish:{name:'Legacy shore anchor',kind:'shore-anchor'},plot1:{name:'Cultivation plot 1',kind:'plot'},plot2:{name:'Cultivation plot 2',kind:'plot'},plot3:{name:'Cultivation plot 3',kind:'plot'},plot4:{name:'Cultivation plot 4',kind:'plot'}});
@@ -671,7 +671,7 @@ function h72Report(live=null){
  const s=h72Read(),worker=s?.workerId?roster.find(r=>r.id===s.workerId&&!r.demo):null;
  const player=worker&&isPOV(worker.id),npc=worker&&live?.residents?.find(q=>q.id===worker.id);
  const wallet=worker&&h56State&&!h56Error&&h56Own(h56State.wallets,worker.id)?h56State.wallets[worker.id]:null;
- return {version:'v067.2u9',roleId:H72_ROLE.id,occupation:H72_ROLE.occupation,workerId:worker?.id??null,workerName:worker?names(worker):null,assignmentStatus:!s?'Unavailable or not initialized':!worker?'Vacant or assigned citizen absent':player?'Player-controlled':npc?'NPC simulated':'Registered, not currently active',scheduledDuty:!!worker&&h72Scheduled(h11World.elapsedMinutes),shift:'08:00–16:00 (provisional)',responsibilities:[...H72_ROLE.responsibilities],inventory:wallet?{rawGeenaz:wallet.inventory?.[H71_RAW.rawGeenaz.id]??0,rawCrandowz:wallet.inventory?.[H71_RAW.rawCrandowz.id]??0}:null,inventorySource:'Existing persistent personal inventory',resourceMap:activeAPI()?.resourceMap?.()??null,legacyManualReservationsIgnored:true,wabiganSource:'Existing island trees, never cultivation plots',animalsActive:!!activeAPI()?.resourceMap?.()?.crandowz?.population,gatheringActive:true,itemTransfers:h82Summary(),plantingActive:false,wholesaleTransfersActive:false,cookingActive:false};
+ return {version:'v067.3c',roleId:H72_ROLE.id,occupation:H72_ROLE.occupation,workerId:worker?.id??null,workerName:worker?names(worker):null,assignmentStatus:!s?'Unavailable or not initialized':!worker?'Vacant or assigned citizen absent':player?'Player-controlled':npc?'NPC simulated':'Registered, not currently active',scheduledDuty:!!worker&&h72Scheduled(h11World.elapsedMinutes),shift:'08:00–16:00 (provisional)',responsibilities:[...H72_ROLE.responsibilities],inventory:wallet?{rawGeenaz:wallet.inventory?.[H71_RAW.rawGeenaz.id]??0,rawCrandowz:wallet.inventory?.[H71_RAW.rawCrandowz.id]??0}:null,inventorySource:'Existing persistent personal inventory',resourceMap:activeAPI()?.resourceMap?.()??null,legacyManualReservationsIgnored:true,wabiganSource:'Existing island trees, never cultivation plots',animalsActive:!!activeAPI()?.resourceMap?.()?.crandowz?.population,gatheringActive:true,itemTransfers:h82Summary(),plantingActive:false,wholesaleTransfersActive:false,cookingActive:false};
 }
 function h72Paint(live){
  const q=h72Report(live);
@@ -909,7 +909,7 @@ function LANPASU_G27_PATCH_E3(html){
  html=replace(html,"function clearInput(){keys.clear();","function clearInput(){h89JumpUntil=0;keys.clear();",'clear pending jump on reset');
  html=replace(html,"function centerCamera(){if(!active)return;yaw=player.rotation.y+Math.PI;pitch=.22;}","function centerCamera(){if(!active)return;yaw=player.rotation.y+Math.PI;pitch=h87Effective()?0:.22;}","first person level recenter");
  html=replace(html,"multiplyScalar(b3Enabled&&b3StairNear?(running?Math.min(RUN_SPEED,2.1):Math.min(WALK_SPEED,1.35)):(running?RUN_SPEED:WALK_SPEED));","multiplyScalar(b3Enabled&&b3StairNear?(running?Math.min(RUN_SPEED,2.1):Math.min(WALK_SPEED,1.35)):(running?RUN_SPEED:WALK_SPEED)).multiplyScalar(h106Speed());",'depth-based movement speed');
- html=replace(html,"  actualSpeed=Math.hypot(foot.x-beforeStep.x,foot.z-beforeStep.z)/dt;","  const h105Water=h106WaterEntrySupport(dt);\n  actualSpeed=Math.hypot(foot.x-beforeStep.x,foot.z-beforeStep.z)/dt;","temporary water contact before fall accounting");
+ html=replace(html,"  actualSpeed=Math.hypot(foot.x-beforeStep.x,foot.z-beforeStep.z)/dt;","  const h105Water=h106WaterEntrySupport(dt);\n  h118Recover();\n  actualSpeed=Math.hypot(foot.x-beforeStep.x,foot.z-beforeStep.z)/dt;","temporary water contact before fall accounting");
  html=replace(html,"if(grounded&&foot.y>.55&&dryAge>.50)","if(!h105Water&&grounded&&foot.y>.55&&dryAge>.50)","keep submerged positions out of dry recovery anchors");
  html=replace(html,"if(foot.y<-.08||!Number.isFinite(foot.y)||fallTime>9){","if(h107ShouldRecover(foot,grounded,fallTime,h105Water,dt)){",'water-independent world recovery guard');
  html=replace(html,"clearInput();try{spawn=safe;reset();}finally{spawn=home;}recoveryCount++;","h107RecordRecovery(foot,safe);clearInput();try{spawn=safe;reset();}finally{spawn=home;}recoveryCount++;",'capture actual auto-recovery reason');
@@ -988,7 +988,7 @@ function h78Migrate(w){
 const h11Fresh=()=>({schema:'LANPASU_H11_SHARED_WORLD_V1',elapsedMinutes:0,mode:'Normal',ages:{},positions:{},playerPose:null,removedIds:[],entityHealth:{version:1,records:{}}});
 let h11World=h11Fresh(),h11Error='',h11Running=false,h11Last=0,h11SavedAt=0,h11Browse=1;
 function h11Valid(w){return !!w&&w.schema===H11_KEY&&Number.isFinite(w.elapsedMinutes)&&w.elapsedMinutes>=0&&Object.hasOwn(H11_SPEED,w.mode)&&w.ages&&typeof w.ages==='object'&&!Array.isArray(w.ages)&&Object.values(w.ages).every(a=>a&&Number.isFinite(a.ageAlz)&&a.ageAlz>=0&&Number.isFinite(a.joinedMinute)&&a.joinedMinute>=0&&a.joinedMinute<=w.elapsedMinutes);}
-// v067.2u9: preserve the original world key and add an independent IndexedDB mirror.
+// v067.3c: preserve the original world key and add an independent IndexedDB mirror.
 const H75_DB='LANPASU_WORLD_BACKUP_V1',H75_STORE='world',H75_RECORD=H11_KEY;
 let h75Local=null,h75LocalUnreadable=false,h75LocalCorrupt=false,h75DBPromise=null,h75SaveQueue=Promise.resolve(),h75SaveSerial=0,h75ExitPending=false;
 function h75Normalize(w){w.positions=(w.positions&&typeof w.positions==='object'&&!Array.isArray(w.positions))?w.positions:{};w.playerPose=w.playerPose||null;w.removedIds=Array.isArray(w.removedIds)?w.removedIds.filter(x=>typeof x==='string'):[];return h78Migrate(w);}
@@ -1023,7 +1023,7 @@ const h75Restore=(async()=>{
  if(!h75Local&&!backup&&h75LocalUnreadable&&!backupReadable)h11Error='Existing world storage could not be read. Saving disabled to protect it.';
 })().catch(e=>{h11Error='World recovery failed. Saving disabled to protect existing records.';console.warn(e);});
 
-// H.2.1.2.12 v067.2u9: account ledger belongs to the persistent citizen ID,
+// H.2.1.3 v067.3c: account ledger belongs to the persistent citizen ID,
 // not the rendered rig, player slot, age, job, session, or current location.
 // Integer hundredths of Coin avoid floating point currency drift.
 // No gameplay transaction producers are connected in this phase.
@@ -1360,6 +1360,14 @@ async function h82Pump(){
  }catch(e){h82Error=String(e?.message||e);h82RetryAt=performance.now()+5000;console.warn('Item transfer pending',e);}
  finally{h82Busy=false;}
 }
+
+// H121 fishing credit uses the existing saved inventory transaction and receipt.
+window.LANPASU_H121_CATCH=async(id)=>{
+ const w=h56PlayerWallet();if(!w||!h11Running||h35Testing()||!/^Geenaz-[0-9a-f-]{36}$/.test(id))return {ok:false,reason:'Personal inventory unavailable'};
+ const source='fish:'+id,event={id:'harvest:'+source,source,from:null,to:w.id,itemId:H71_RAW.rawGeenaz.id,quantity:1};
+ try{return await h57Enqueue(async()=>{const r=await h57Transaction(state=>{if(!state)throw Error('Inventory unavailable');const next=h56Clone(state),q=h82ReduceTransfer(next,event,h82Catalogue());return {state:q.ok&&q.changed?next:state,changed:!!(q.ok&&q.changed),result:q};});h57Adopt(r);return r.result;});}catch(e){return {ok:false,reason:String(e?.message||e)};}
+};
+
 function h82Summary(){const records=Object.values(h11World.entityHealth.records);return {active:true,pending:records.filter(q=>q.harvestState==='pending').length,committed:records.filter(q=>q.harvestState==='committed').length,error:h82Error||null,recentChanges:h82Recent.slice(),futureProducers:['fishing','plantHarvest','wholesale','cooking']};}
 function h60Entries(){
  const w=h56PlayerWallet();if(!w)return [];
@@ -1714,7 +1722,7 @@ function h83AllocateBird(){
  return id;
 }
 window.LANPASU_H78_HEALTH={allocateWildlife:h83AllocateBird,read:(kind,id)=>h78Read(kind,id),registerWildlife:id=>/^Crandowz-\d{2,12}$/.test(id)?h78Ensure('crandowz',id):null,applyMelee:h79ApplyHealth,canMelee:h90HealthContactAllowed};
-// v067.2u9: use world time, not wall clock. No offline healing, no needs damage.
+// v067.3c: use world time, not wall clock. No offline healing, no needs damage.
 const H81_RULES=Object.freeze({peaceMinutes:30,knockMinutes:60,healEveryMinutes:10,wakeHP:2});
 function h81Recover(q,minute,conflict,nutritionBlocked){
  if(!q||q.currentHealth===0||q.currentHealth>=q.maxHealth||!Number.isFinite(minute)||minute<0)return {record:q,event:null};
@@ -1799,13 +1807,13 @@ $('h30Download').onclick=h30Download;
 $('h30Previous').onclick=()=>h30Copy(h30Report());
 $('h30TestReport').onclick=()=>{try{h30Copy(JSON.stringify({version:'v029',last:JSON.parse(localStorage.getItem('LANPASU_H18_DIAG_RUN_V1')||'null'),history:JSON.parse(localStorage.getItem('LANPASU_H18_DIAG_HISTORY_V1')||'[]')},null,2));}catch(e){notify('Could not read the v029 report.');}};
 $('diagClear').onclick=()=>{trace=[];try{localStorage.removeItem(TRACE_KEY)}catch(e){}updateTraceUI();notify('Diagnostic events cleared; saved characters unchanged.')};
-TRACE('PAGE: H.2.1.2.12 v067.2u9 live market dialogue loaded');
+TRACE('PAGE: H.2.1.3 v067.3c live market dialogue loaded');
 refreshLibrary();
 </script>
 <script type="text/plain" id="townExtension">// LANPASU G.2.1 v011 — 95 full-detail resident slots injected into the ORIGINAL E.3 module.
 // Uses the existing scene, ground collision and all 32 E.3 animations, plus Phase F exact NPC meshes.
 import { clone as townSkeletonClone } from 'three/addons/utils/SkeletonUtils.js';
-const TOWN_API_VERSION='H.2.1.2.12-v067.2u9-coin-wallet-foundation';
+const TOWN_API_VERSION='H.2.1.3-v067.3c-coin-wallet-foundation';
 const TOWN_MAX_ACTIVE_NPC=94;
 const TOWN_MOVEMENT_STYLES=['Casual','Confident','Reserved','Athletic','Elegant','Playful','Grounded','Mysterious'];
 const TOWN_STYLE_MOTION={Casual:{walk:.72,run:1.28,idle:.25,runChance:.10,jumpChance:.045,jumpHeight:.30},Confident:{walk:.82,run:1.52,idle:.18,runChance:.16,jumpChance:.06,jumpHeight:.34},Reserved:{walk:.56,run:1.05,idle:.43,runChance:.05,jumpChance:.025,jumpHeight:.24},Athletic:{walk:.86,run:1.82,idle:.13,runChance:.25,jumpChance:.11,jumpHeight:.42},Elegant:{walk:.64,run:1.22,idle:.31,runChance:.07,jumpChance:.03,jumpHeight:.25},Playful:{walk:.78,run:1.62,idle:.17,runChance:.23,jumpChance:.18,jumpHeight:.38},Grounded:{walk:.66,run:1.18,idle:.29,runChance:.08,jumpChance:.03,jumpHeight:.23},Mysterious:{walk:.60,run:1.34,idle:.36,runChance:.12,jumpChance:.05,jumpHeight:.29}};
@@ -2401,7 +2409,7 @@ function h37ResidentMatrixUpdate(force){if(!this.visible){h37Window.hiddenMatrix
 // v024: horizontal swept circles with vertical body overlap. Never depend on visibility.
 const H24_RADIUS=.62,H24_HEIGHT=1.68,H24_NPC_STEP=.11;
 const h24OldFoot=new V(),h24Trial=new V(),h24SavedFoot=new V(),h24NPCNext=new V();
-// v067.2u9: shared body profiles; feather fan is cosmetic, not a rigid wall.
+// v067.3c: shared body profiles; feather fan is cosmetic, not a rigid wall.
 const H77_BODY=Object.freeze({human:Object.freeze({radius:H24_RADIUS/2,height:H24_HEIGHT}),crandowz:Object.freeze({radius:.40,height:1.10})});
 const h77Stats={humanWildlifeBlocks:0,wildlifeHumanBlocks:0,wildlifeWildlifeBlocks:0,spawnRejects:0,plansRejected:0,livePlansInterrupted:0,restoredLocal:0};
 function h77Overlap(a,b,r,ha,hb){
@@ -3436,7 +3444,7 @@ function h53Remove(key){try{const bridge=window.parent.LANPASU_H53_CALIBRATION;i
 function h53SaveMessage(mode){return mode==='persistent'?'Staff post assigned and saved.':mode==='tab'?'Staff post assigned. Saved for this browser tab only.':'Staff post assigned for this play session. Permanent storage unavailable.';}
 function h53AssignStation(p,face){h49SetStation(p,face,'manual staff floor calibration');const mode=h53Write(H49_STATION_KEY,{xyz:p.toArray(),face});h47Source=mode==='persistent'?'saved staff-side calibration':mode==='tab'?'tab staff-side calibration':'session staff-side calibration';return mode;}
 function h53CollectGeometry(groups){const markets={};for(const [id,matches] of groups){const bounds=new THREE.Box3();for(const a of matches)bounds.union(a.b);const rec={matches:matches.slice(0,60).map(a=>({name:a.o.name,min:a.b.min.toArray(),max:a.b.max.toArray()})),bounds:bounds.isEmpty()?null:{min:bounds.min.toArray(),max:bounds.max.toArray()},counters:[]};if(!bounds.isEmpty())try{rec.counters=h49CounterOptions({bounds,matches}).slice(0,12).map(c=>({name:c.name,min:c.b.min.toArray(),max:c.b.max.toArray(),center:c.c.toArray(),customerFacing:[c.fx,c.fz]}));}catch(e){rec.error=String(e?.message||e);}markets[id]=rec;}h53Geometry=markets;}
-function h53Report(){return {version:'v067.2u9',obstacleRecovery:{...h65Stats,active:[...townNPCs.values()].filter(n=>n.h65Avoid?.active).length},workerNavigation:h66WorkerReport(h47Worker()),staffClearance:h67StationAudit,physicalNavigation:{...h67Stats},npcFood:h63Report(),hunger:window.parent.LANPASU_H62_HUNGER?.summary()||null,eating:h61Report(),meshIntegrity:h58Report(),adaptiveStepping:h59Report(),units:'meters, Y up',ramps:h52Report(),markets:h53Geometry,workplaces:h51Report(),staffStation:h47Station,stationSource:h47Source,saveMode:h53SaveMode,authoredAccess:h54Report(),physicalFood:h55FoodReport()};}
+function h53Report(){return {version:'v067.3c',obstacleRecovery:{...h65Stats,active:[...townNPCs.values()].filter(n=>n.h65Avoid?.active).length},workerNavigation:h66WorkerReport(h47Worker()),staffClearance:h67StationAudit,physicalNavigation:{...h67Stats},npcFood:h63Report(),hunger:window.parent.LANPASU_H62_HUNGER?.summary()||null,eating:h61Report(),meshIntegrity:h58Report(),adaptiveStepping:h59Report(),units:'meters, Y up',ramps:h52Report(),markets:h53Geometry,workplaces:h51Report(),staffStation:h47Station,stationSource:h47Source,saveMode:h53SaveMode,authoredAccess:h54Report(),physicalFood:h55FoodReport()};}
 
 
 // Fixed coordinates from the actual v053 geometry report, not automatic placement.
@@ -3685,11 +3693,11 @@ function h58DedupCollisionFaces(root){
  });
 }
 function h58PrepareVisual(world){
- h58DedupMeshes(world,false);h111TrimRail(world,false);h112CutLowerRail(world,false);h111CollectApproaches(world);
+ h58DedupMeshes(world,false);h114CollectWood(world);h115CutRails(world,false);h111CollectApproaches(world);h116Capture(world);try{h120RestyleWorld(world);}catch(e){console.warn('Spring finish:',e);}
  world.traverse(o=>{if(h58IsStatic(o)&&/^Market[_\s-]*Access[_\s-]*Ramps?(?:_\d+)?$/i.test(o.name||''))h58OriginalFrontMeshes.push(o);});
  h58Stats.frontSourceMeshes=h58OriginalFrontMeshes.length;
 }
-function h58PrepareCollision(root){h58DedupMeshes(root,true);h58DedupCollisionFaces(root);h111TrimRail(root,true);h112CutLowerRail(root,true);return root;}
+function h58PrepareCollision(root){h58DedupMeshes(root,true);h58DedupCollisionFaces(root);h115CutRails(root,true);return root;}
 function h58Local(r,x,z){
  const dx=x-r.bottom.x,dz=z-r.bottom.z;
  return {along:dx*r.dx+dz*r.dz,across:-dx*r.dz+dz*r.dx};
@@ -4105,7 +4113,7 @@ function h54AdvanceSearch(a){const until=performance.now()+1.5;let batch=0;
  if(!a.open.length||a.expanded>=4800){h54Geometry.navigation.failed++;return {state:'failed'};}return {state:'pending'};}
 function h54MoveToward(p,t){const dx=t.x-p.x,dz=t.z-p.z;return {mood:'walk',distance:Math.max(0,Math.hypot(dx,dz)),angle:Math.atan2(dz,dx)};}
 function h54Idle(){return {mood:'idle',distance:0,angle:0};}
-// v067.2u9: validate a specific staff-side floor, not the whole stall footprint.
+// v067.3c: validate a specific staff-side floor, not the whole stall footprint.
 let h67StationAudit={candidates:[],counter:null,selected:null,reason:null};
 const h67Stats={overlapsDetected:0,overlapsResolved:0,overlapsUnresolved:0,physicalEdges:0,edgeRejected:0,searches:0,expanded:0,paths:0,failed:0,stationAlternates:0,bodyBlocks:0,localRelocations:0,restoredInvalidPositions:0,periodicAudits:0};
 function h67StaffSide(p,geo){
@@ -4888,7 +4896,7 @@ function townUpdate(dt){
  if(!h34Playing()){h34ResetMotion();return;}
  h16StreamTick(now);if(!h34Playing()){h34ResetMotion();return;}h38Drain(now);
  for(const n of townNPCs.values()){if(h34Near(n)){const at=performance.now();h34Logic(n,now,false);h37Window.logicMs+=performance.now()-at;}const at=performance.now();h34Visual(n,now);h37Window.animationMs+=performance.now()-at;}
- h79Tick(now);h74Tick(elapsed,now);h82AimPaint();h79Paint(now);h109Paint();h111Paint();h38Dispatch();townLastSend+=elapsed;townPulse+=elapsed;townFrameCount++;
+ h79Tick(now);h74Tick(elapsed,now);h121Tick(elapsed,now);h82AimPaint();h79Paint(now);h109Paint();h111Paint();h38Dispatch();townLastSend+=elapsed;townPulse+=elapsed;townFrameCount++;
  if(townPulse>4){townDiag('GAME: frames alive',townFrameCount+' frames / last '+townPulse.toFixed(1)+'s');townPulse=0;townFrameCount=0;}
  if(townLastSend>6){townLastSend=0;townEmit('pulse',{count:townNPCs.size});}
 }
@@ -5047,7 +5055,7 @@ function h69ResidentLocations(){
  const residents=[...townNPCs.values()].map(n=>{const q=n.root.position,dx=q.x-foot.x,dz=q.z-foot.z,d=Math.hypot(dx,dz),bearing=Math.atan2(dx,dz),relative=((heading-bearing)%(2*Math.PI)+2*Math.PI)%(2*Math.PI),dir=d<.75?'beside you':directions[Math.round(relative/(Math.PI/4))%8],st=h34State(n);
   return {id:n.data.id,name:n.name,xyz:q.toArray(),distance:d,direction:dir,loaded:!!n.rig,visible:!!n.rig&&n.root.visible,mood:n.mood,steps:st.steps,backgroundSteps:st.unloadedSteps||0,gameMinutes:st.gameMinutes,overlap:!!n.h67Overlap&&!n.h67Overlap.resolved,collisionRecovery:n.h67Overlap||null,streamRetryMs:Math.max(0,(n.streamRetry||0)-performance.now())};
  }).sort((a,b)=>a.distance-b.distance);
- return {version:'v067.2u9',playerPosition:foot.toArray(),cameraHeading:heading,simulationRunning:h34Playing()&&townMotionEnabled,residents,collisionRecovery:{...h67Stats}};
+ return {version:'v067.3c',playerPosition:foot.toArray(),cameraHeading:heading,simulationRunning:h34Playing()&&townMotionEnabled,residents,collisionRecovery:{...h67Stats}};
 }
 function h23SnapshotWorld(){
  const residents=[];for(const n of townNPCs.values())residents.push({id:n.data.id,xyz:[n.root.position.x,n.groundY??n.root.position.y,n.root.position.z],rotation:n.root.rotation.y,mood:n.mood==='jump'?'idle':n.mood,angle:n.angle,think:Number.isFinite(n.think)?n.think:1,speed:n.speed,reaction:h95ReactionSave(n,performance.now()),hop:h99SaveHop(n)});
@@ -5094,7 +5102,7 @@ function h73CaptureWorld(world){
 }
 function h73CaptureWater(root){h73Water=[];root.traverse(o=>{if(o.isMesh){const b=new THREE.Box3().setFromObject(o);if(!b.isEmpty())h73Water.push(b);}});h73WaterReady=h73Water.length>0;}
 
- // v067.2u9: read-only water measurement; no simulation, movement, collider or save changes.
+ // v067.3c: read-only water measurement; no simulation, movement, collider or save changes.
  let h104Surfaces=[],h104Falls=0;
  const h104Ray=new THREE.Raycaster(),h104Down=new V(0,-1,0);
  function h104Capture(root){
@@ -5134,9 +5142,9 @@ function h73CaptureWater(root){h73Water=[];root.traverse(o=>{if(o.isMesh){const 
 }
  function h104Probe(x,y,z){
   if(![x,y,z].every(Number.isFinite)||!active||!collider||!oceanMesh)
-   return {version:'v067.2u9',state:'not-ready',reason:'Waiting for collision, ocean and authored water assets'};
+   return {version:'v067.3c',state:'not-ready',reason:'Waiting for collision, ocean and authored water assets'};
   const surface=h104SurfaceAt(x,z);
-  if(!surface)return {version:'v067.2u9',position:[x,y,z],...h104Classify(null,null,y,null),waterKind:null,surfaceY:null,floorY:null,fishWater:false};
+  if(!surface)return {version:'v067.3c',position:[x,y,z],...h104Classify(null,null,y,null),waterKind:null,surfaceY:null,floorY:null,fishWater:false};
   const support=cast(new V(x,y+.08,z),h104Down,.16);
   const limit=Math.max(40,surface.y-Math.min(-40,(h73Bounds?.min.y??-40)-2));
   const hit=cast(new V(x,surface.y+.025,z),h104Down,limit);
@@ -5144,7 +5152,7 @@ function h73CaptureWater(root){h73Water=[];root.traverse(o=>{if(o.isMesh){const 
   const supportY=support?.point.y??null;
   const c=h104Classify(surface,floor,y,supportY);
   const round=n=>Number.isFinite(n)?Number(n.toFixed(3)):null;
-  return {version:'v067.2u9',position:[x,y,z].map(round),...c,depthMeters:round(c.depthMeters),immersionMeters:round(c.immersionMeters),waterKind:c.state==='dry-land'?null:surface.kind,waterMesh:surface.name,surfaceSource:surface.source,surfaceY:round(surface.y),floorY:round(floor),supportY:round(supportY),bottomMeasured:floor!==null,fishWater:surface.kind==='ocean'&&c.state!=='dry-land'&&c.state!=='above-water'&&c.depthBand!=='none'&&h73OceanEligible(x,z),depthThresholdMeters:.60,probeRangeMeters:round(limit),authoredSurfaces:h104Surfaces.length,excludedWaterfalls:h104Falls};
+  return {version:'v067.3c',position:[x,y,z].map(round),...c,depthMeters:round(c.depthMeters),immersionMeters:round(c.immersionMeters),waterKind:c.state==='dry-land'?null:surface.kind,waterMesh:surface.name,surfaceSource:surface.source,surfaceY:round(surface.y),floorY:round(floor),supportY:round(supportY),bottomMeasured:floor!==null,fishWater:surface.kind==='ocean'&&c.state!=='dry-land'&&c.state!=='above-water'&&c.depthBand!=='none'&&h73OceanEligible(x,z),depthThresholdMeters:.60,probeRangeMeters:round(limit),authoredSurfaces:h104Surfaces.length,excludedWaterfalls:h104Falls};
  }
 
 
@@ -5441,7 +5449,7 @@ function h73CaptureWater(root){h73Water=[];root.traverse(o=>{if(o.isMesh){const 
   return {anchor,landing,edge,ux,uz,out,length};
  }
  function h111ValidateAccess(q,spec,candidate,rec){
-  const e=h52AddTriangles(candidate.out,'Embravael_DryApproach_'+spec.name);if(!e)return false;
+  const {landing:target}=candidate;const existing=h115RouteHit(target.x,target.z,target.y,.12,.18);const e=existing?null:h52AddTriangles(candidate.out,'Embravael_DryApproach_'+spec.name);if(!existing&&!e)return false;if(existing)target.y=existing.point.y;
   const {anchor,landing,edge,ux,uz}=candidate,sy=q.box.max.y,dir=new V(ux,0,uz);
   const saved=foot.clone();let access=null;
   try{
@@ -5463,10 +5471,10 @@ function h73CaptureWater(root){h73Water=[];root.traverse(o=>{if(o.isMesh){const 
      if(access)break;
    }
    if(!access)return false;
-   h111Access.push(access);h111Visual(candidate.out,'Embravael_DryApproach_'+spec.name,0x80776b);
+   h111Access.push(access);if(e)h111Visual(candidate.out,'Embravael_DryApproach_'+spec.name,0x80776b);
    rec.access={anchor:anchor.toArray(),rim:edge.toArray(),dry:access.dry.toArray(),wet:access.wet.toArray(),length:candidate.length};
    return true;
-  }finally{foot.copy(saved);if(!access)h52RemoveExtra(e);}
+  }finally{foot.copy(saved);if(!access&&e)h52RemoveExtra(e);}
  }
 
 // H112: explicitly built paths, not a conditional bank search.
@@ -5480,21 +5488,110 @@ function h112CutLowerRail(root,collision){
  root.traverse(o=>{
   if(!o.isMesh||!o.geometry)return;
   if(collision?o.name!=='COL_Veluross_to_Embravael_Springs_RailBarrier':o.name!=='Veluross_to_Embravael_Springs_Rails')return;
-  const g=o.geometry,pos=g.getAttribute('position'),idx=g.index,keep=[];let removed=0;
+  const g=o.geometry,pos=g.getAttribute('position'),idx=g.index,keep=[],sourceOffsets=[];let removed=0;
   for(let i=0;i<(idx?idx.count:pos.count);i+=3){
    const ids=[0,1,2].map(k=>idx?idx.getX(i+k):i+k);
    const p=ids.map(k=>new V().fromBufferAttribute(pos,k).applyMatrix4(o.matrixWorld));
    const minX=Math.min(...p.map(v=>v.x)),maxX=Math.max(...p.map(v=>v.x)),minZ=Math.min(...p.map(v=>v.z)),maxZ=Math.max(...p.map(v=>v.z));
    // Leave the west rail, and every other route, untouched.
    if(minX>=102.55&&maxX<=104.85&&minZ<51.15&&maxZ>46.85&&p.every(v=>v.y>10.05&&v.y<13.6)){removed++;continue;}
-   keep.push(...ids);
+   keep.push(...ids);sourceOffsets.push(i);
   }
-  if(removed){const copy=g.clone();copy.setIndex(keep);copy.clearGroups();copy.setDrawRange(0,keep.length);o.geometry=copy;h111ReportData[collision?'lowerCollisionRailTriangles':'lowerVisualRailTriangles']=removed;}
+  if(removed){const copy=g.clone();copy.setIndex(keep);copy.clearGroups();if(Array.isArray(o.material)){let offset=0,last=-1;for(let i=0;i<keep.length;i+=3){const original=sourceOffsets[i/3],group=g.groups.find(q=>original>=q.start&&original<q.start+q.count),mat=group?.materialIndex||0;if(mat!==last){if(i>offset)copy.addGroup(offset,i-offset,last);offset=i;last=mat;}}if(keep.length>offset)copy.addGroup(offset,keep.length-offset,last);}copy.setDrawRange(0,keep.length);o.geometry=copy;h111ReportData[collision?'lowerCollisionRailTriangles':'lowerVisualRailTriangles']=removed;}
  });
 }
 // H113: continuous stone banks and terrain infill, replacing suspended timber strips.
 // The actual loaded water triangles define the perimeter; the original surveyed
 // route coordinates define the approach grade. No spring water surface is moved.
+// H114: preserve original authored route corridors and match local bridge timber.
+const h114RouteNames=['Veluross_to_Embravael_Springs','Solavren_to_Embravael_Springs'];
+const h114WoodSources=[],h114GuardBatches=[];
+let h114Wood=null;
+function h114RouteClearance(x,z){
+ let d=Infinity;
+ for(const r of H73_ROUTES)if(h114RouteNames.includes(r.id))for(let i=1;i<r.points.length;i++)d=Math.min(d,h73SegmentDistance(x,z,r.points[i-1],r.points[i])-r.width*.5);
+ return d;
+}
+function h114CollectWood(world){
+ world.traverse(o=>{
+  if(!o.isMesh||!o.visible||!o.geometry)return;
+  const name=o.name||'';
+  if(!/embravael/i.test(name)||!/rail|fence|bridge|boardwalk|deck|timber/i.test(name))return;
+  const b=new THREE.Box3().setFromObject(o);
+  if(b.max.x<86||b.min.x>121||b.max.z<27||b.min.z>62)return;
+  const mats=Array.isArray(o.material)?o.material:[o.material];
+  for(const m of mats)if(m?.color){
+   const attr=m.vertexColors?o.geometry.attributes.color:null,c=m.color.clone();
+   if(attr?.count){const colors=[];for(let i=0;i<attr.count;i+=Math.max(1,Math.floor(attr.count/40))){colors.push(new THREE.Color().setRGB(attr.getX(i),attr.getY(i),attr.getZ(i)));}colors.sort((a,b)=>h76Luma(a)-h76Luma(b));c.multiply(colors[Math.floor(colors.length*.5)]);}
+   const score=(/Veluross_to_Embravael_Springs_Rails|Solavren_to_Embravael_Springs_Rails/i.test(name)?100:0)+(/rail|fence/i.test(name)?20:0);
+   h114WoodSources.push({name,m,c,score});
+  }
+ });
+ h114WoodSources.sort((a,b)=>b.score-a.score);
+ h114Wood=h114WoodSources[0]||null;
+ h111ReportData.woodSource=h114Wood?{mesh:h114Wood.name,material:h114Wood.m.name,color:'#'+h114Wood.c.getHexString()}:null;
+}
+function h114Timber(vertices,name){
+ const mesh=h111Visual(vertices,name,h114Wood?h114Wood.c:0x80613e);
+ if(h114Wood){
+  const source=h114Wood.m,m=source.clone();m.vertexColors=false;m.color.copy(h114Wood.c);m.side=THREE.DoubleSide;
+  // Use the authored material lighting, and project UVs along each face if textured.
+  if(m.map||m.normalMap||m.roughnessMap||m.aoMap){
+   const uv=[],p=mesh.geometry.attributes.position;
+   for(let i=0;i<p.count;i+=3){
+    const a=new V().fromBufferAttribute(p,i),b=new V().fromBufferAttribute(p,i+1),c=new V().fromBufferAttribute(p,i+2),n=b.clone().sub(a).cross(c.clone().sub(a));
+    for(const q of [a,b,c]){if(Math.abs(n.y)>Math.max(Math.abs(n.x),Math.abs(n.z)))uv.push(q.x,q.z);else if(Math.abs(n.x)>Math.abs(n.z))uv.push(q.z,q.y);else uv.push(q.x,q.y);}
+   }
+   mesh.geometry.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+   mesh.geometry.setAttribute('uv2',new THREE.Float32BufferAttribute(uv,2));
+  }
+  mesh.material.dispose();mesh.material=m;
+ }
+ return mesh;
+}
+// A route probe is based on original collision, not a guessed new shelf height.
+function h114RouteSnapshot(){
+ const list=[],saved=foot.clone();
+ try{
+  for(const r of H73_ROUTES)if(h114RouteNames.includes(r.id)){
+   for(let i=1;i<r.points.length;i++){
+    const a=r.points[i-1],b=r.points[i],dx=b[0]-a[0],dz=b[1]-a[1],len=Math.hypot(dx,dz),count=Math.max(1,Math.ceil(len/.45));
+    for(let j=0;j<count;j++){
+     const t=j/count,x=a[0]+dx*t,z=a[1]+dz*t;
+     if(x<88||x>108||z<32||z>58)continue;
+     for(const d of [-.75,0,.75]){
+      const X=x-dz/len*d,Z=z+dx/len*d,hit=cast(new V(X,23,Z),h104Down,19);
+      if(!hit||hit.face?.normal.y<MIN_GROUND)continue;
+      const p=new V(X,hit.point.y+SKIN+R*(1/Math.max(MIN_GROUND,hit.face?.normal.y||1)-1),Z);
+      if(h50CapsuleOK(p,true))list.push(p);
+     }
+    }
+   }
+  }
+ }finally{foot.copy(saved);}
+ return list;
+}
+function h114RouteRegressions(baseline){
+ const bad=[],saved=foot.clone();
+ try{for(const p of baseline){
+  const hit=cast(p.clone().add(new V(0,.16,0)),h104Down,.35);
+  if(!hit||Math.abs(hit.point.y+SKIN+R*(1/Math.max(MIN_GROUND,hit.face?.normal.y||1)-1)-p.y)>.09||!h50CapsuleOK(p,true))bad.push(p.toArray());
+ }}finally{foot.copy(saved);}
+ return bad;
+}
+function h114AuditRoute(baseline){
+ const bad=h114RouteRegressions(baseline);
+ // If a new guard obstructs a formerly clear route, remove only the offending
+ // guard batch, with visuals and physics removed together.
+ const removed=[];
+ if(bad.length)for(const batch of h114GuardBatches){
+  if(!bad.some(p=>batch.entry.box.distanceToPoint(new V(...p))<1.1))continue;
+  h52RemoveExtra(batch.entry);scene.remove(batch.mesh);batch.mesh.geometry.dispose();batch.mesh.material.dispose();
+  removed.push(batch.name);
+ }
+ h111ReportData.originalRouteAudit={baselineClear:baseline.length,initialRegressions:bad,removedGuardBatches:removed,remainingRegressions:h114RouteRegressions(baseline)};
+}
+
 function h113Contour(q,spec){
  const cx=spec.center[0],cz=spec.center[1],out=[];
  if(!h111Wet(q,cx,cz))return [];
@@ -5537,90 +5634,584 @@ function h113BoxStrip(out,a,b,low,high){
  const P=p.clone(),Q=q.clone(),Rr=r.clone(),S=s.clone();for(const v of [P,Q,Rr,S])v.y+=high-low;
  h111Quad(out,p,q,Q,P);h111Quad(out,r,s,S,Rr);h111Quad(out,s,p,P,S);h111Quad(out,q,r,Rr,Q);h111Quad(out,P,Q,Rr,S);
 }
-function h113BuildBank(q,spec,rows){
- const outline=h113Contour(q,spec);if(outline.length!==64){h111ReportData.warnings.push(spec.name+': water contour unavailable');return;}
- const upper=spec.upper,step=.38,apron=upper?2.35:3.9,sy=q.box.max.y,base=sy+.26;
- const minX=Math.floor((Math.min(q.box.min.x-apron,...rows.map(r=>r[0]-2.3)))/step)*step;
- const maxX=Math.max(q.box.max.x+apron,...rows.map(r=>r[0]+2.3));
- const minZ=Math.floor((Math.min(q.box.min.z-apron,...rows.map(r=>r[2]-2.3)))/step)*step;
- const maxZ=Math.max(q.box.max.z+apron,...rows.map(r=>r[2]+2.3));
- const nx=Math.ceil((maxX-minX)/step),nz=Math.ceil((maxZ-minZ)/step);
- const verts=new Map(),cells=new Map(),top=[],skirts=[],rails=[],barriers=[],samples=[];
- const key=(i,j)=>i+','+j;
- function height(x,z){
-  const a=h113Approach(x,z,rows,upper),dist=h113Distance(x,z,outline);
-  const join=upper?THREE.MathUtils.clamp((z-33.0)/3.0,0,1):THREE.MathUtils.clamp((114-x)/4,0,1);
-  const width=upper?1.45:2.05;
-  const weight=join*THREE.MathUtils.clamp(1-(Math.abs(a.across)-width)/2.1,0,1);
-  let y=base+(a.y-base)*weight;
-  // At the original route, use its surveyed grade rather than extending a shelf.
-  if(a.d<.65&&Math.abs(a.across)<width)y=a.y;
-  if(dist<.48)y=base+(y-base)*THREE.MathUtils.clamp(dist/.48,0,1);
-  const existing=h113Existing(x,z,y);
-  if(existing!==null&&existing>y-.08&&existing<y+.18)y=Math.max(y,existing+.018);
-  return y;
+// H115: a proper branch junction, with a smooth annular stone bank.
+// The primary route stays at its existing elevation; the spur is a separate,
+// walkable connection with a shared landing and no guard across either end.
+const H115_BRANCHES=[
+ {upper:true,axis:2,sign:-1,cross:98.70,start:38.65,grade:14.70,width:2.00},
+ {upper:false,axis:0,sign:1,cross:49,start:102.05,grade:10.89,width:2.20}
+];
+function h115XZ(b,t,d=0){return b.upper?[b.cross+d,t]:[t,b.cross+d];}
+function h115RouteHit(x,z,y,up=.65,down=.9){
+ const hit=cast(new V(x,y+up,z),h104Down,up+down);
+ return hit?.face?.normal.y>=MIN_GROUND?hit:null;
+}
+function h115Opening(b,x,z,pad=0){
+ const t=b.upper?z:x,d=b.upper?x-b.cross:z-b.cross;
+ return Math.abs(d)<b.width*.5+pad&&(t-b.start)*b.sign>-.8-pad&&(t-b.start)*b.sign<(b.end-b.start)*b.sign+.65+pad;
+}
+// Remove the actual crossing rail faces from the original asset, not the
+// entire bridge railing. Named local rail geometry is the only target.
+function h115CutRails(root,collision){
+ root.updateMatrixWorld(true);
+ const counts={upper:0,lower:0};
+ root.traverse(o=>{
+  if(!o.isMesh||!o.geometry)return;
+  const name=o.name||'';
+  if(!/embravael/i.test(name)||!/rail|fence|barrier|edgepost/i.test(name))return;
+  const g=o.geometry,p=g.attributes.position,idx=g.index,keep=[],source=[];
+  if(!p)return;
+  for(let i=0;i<(idx?idx.count:p.count);i+=3){
+   const ids=[0,1,2].map(k=>idx?idx.getX(i+k):i+k),v=ids.map(k=>new V().fromBufferAttribute(p,k).applyMatrix4(o.matrixWorld));
+   const mn=[0,1,2].map(k=>Math.min(...v.map(a=>a.getComponent(k)))),mx=[0,1,2].map(k=>Math.max(...v.map(a=>a.getComponent(k))));
+   // Only local branch throat; exclude the opposite rail and longitudinal
+   // route rails except the span actually crossed by the new spur.
+   const upper=mn[0]<99.95&&mx[0]>97.65&&mn[2]<37.65&&mx[2]>35.98&&mn[1]>14.0&&mx[1]<17.25&&mx[2]-mn[2]<1.25;
+   const lower=mn[0]<104.85&&mx[0]>102.75&&mn[2]<50.05&&mx[2]>47.65&&mn[1]>9.85&&mx[1]<13.65&&mx[0]-mn[0]<1.35;
+   if(upper||lower){counts[upper?'upper':'lower']++;continue;}
+   keep.push(...ids);source.push(i);
+  }
+  if(!keep.length){if(collision)o.userData.h58DuplicateCollision=true;else o.visible=false;return;}
+  if(keep.length===(idx?idx.count:p.count))return;
+  const copy=g.clone();copy.setIndex(keep);copy.clearGroups();
+  if(Array.isArray(o.material)){let start=0,last=-1;for(let j=0;j<source.length;j++){const mat=g.groups.find(a=>source[j]>=a.start&&source[j]<a.start+a.count)?.materialIndex||0;if(mat!==last){if(j*3>start)copy.addGroup(start,j*3-start,last);start=j*3;last=mat;}}if(keep.length>start)copy.addGroup(start,keep.length-start,last);}
+  copy.setDrawRange(0,keep.length);o.geometry=copy;
+ });
+ h111ReportData[collision?'branchCollisionRailCuts':'branchVisualRailCuts']=counts;
+}
+// H116: source-matched finishes, continuous tread, and only exposed retaining faces.
+const h116LocalSurfaces=[];
+function h116Capture(world){
+ world.updateMatrixWorld(true);
+ world.traverse(o=>{
+  if(!o.isMesh||!o.visible||!o.geometry||o.isSkinnedMesh)return;
+  const name=o.name||'';
+  if(/water|steam|rail|fence|post|roof|wall|vegetation|^Veg_|leaf|tree|palm/i.test(name))return;
+  if(!/spring|embravael|basin|stone|rock|terrain|ground|path|deck|bridge|boardwalk|route|stair|step|walkway/i.test(name))return;
+  const box=new THREE.Box3().setFromObject(o);
+  if(box.max.x<85||box.min.x>129||box.max.z<23||box.min.z>58||box.max.y<6||box.min.y>19)return;
+  const wood=/deck|bridge|boardwalk|timber|route|path|stair|step|walkway/i.test(name)&&!/stone|rock|terrain|ground|basin/i.test(name);
+  h116LocalSurfaces.push({o,box,wood,name});
+ });
+}
+const h116Ray=new THREE.Raycaster();
+function h116Face(x,z,y,up,down,wood=null){
+ h116Ray.set(new V(x,y+up,z),h104Down);h116Ray.near=0;h116Ray.far=up+down;
+ let best=null;
+ for(const a of h116LocalSurfaces){
+  if(wood!==null&&a.wood!==wood||x<a.box.min.x||x>a.box.max.x||z<a.box.min.z||z>a.box.max.z||a.box.max.y<y-down||a.box.min.y>y+up)continue;
+  const hit=h116Ray.intersectObject(a.o,false)[0];
+  if(!hit||!hit.face||best&&hit.distance>=best.hit.distance)continue;
+  const norm=hit.face.normal.clone().transformDirection(a.o.matrixWorld);
+  if(norm.y<.40)continue;
+  best={hit,a};
  }
- function vertex(i,j){
-  const k=key(i,j);if(!verts.has(k)){const x=minX+i*step,z=minZ+j*step;verts.set(k,new V(x,height(x,z),z));}return verts.get(k);
- }
- function allowed(x,z){
-  if(h111Wet(q,x,z))return false;
-  const a=h113Approach(x,z,rows,upper),d=h113Distance(x,z,outline);
-  const width=upper?1.42:2.05;
-  return d<=apron||(a.d<=.48&&Math.abs(a.across)<=width);
- }
- for(let i=0;i<nx;i++)for(let j=0;j<nz;j++){
-  const x=minX+(i+.5)*step,z=minZ+(j+.5)*step;
-  if(!allowed(x,z))continue;
-  const corners=[[i,j],[i+1,j],[i+1,j+1],[i,j+1]];
-  // Never cover a water triangle, even where the grid intersects the curved rim.
-  if(corners.some(([u,v])=>h111Wet(q,minX+u*step,minZ+v*step)))continue;
-  if([[x-step/2,z],[x+step/2,z],[x,z-step/2],[x,z+step/2]].some(p=>h111Wet(q,p[0],p[1])))continue;
-  const ps=corners.map(([u,v])=>vertex(u,v));
-  cells.set(key(i,j),{i,j,ps});
-  const mid=ps[0].clone().add(ps[1]).add(ps[2]).add(ps[3]).multiplyScalar(.25);
-  const support=h113Existing(mid.x,mid.z,mid.y);
-  // Do not paint over existing higher terrain: leave its physical geometry intact.
-  if(support!==null&&support>=mid.y+.12&&ps.every(p=>{const h=h113Existing(p.x,p.z,p.y);return h!==null&&h>=p.y+.09;}))continue;
-  h111Quad(top,...ps);
-  if((i+j)%3===0)samples.push(mid);
- }
- if(!top.length){h111ReportData.warnings.push(spec.name+': terrain infill empty');return;}
- // Outer boundary only. Leave the water rim and continuous existing ground open.
- for(const cell of cells.values()){
-  const {i,j,ps}=cell;
-  const edges=[[i,j-1,ps[0],ps[1]],[i+1,j,ps[1],ps[2]],[i,j+1,ps[2],ps[3]],[i-1,j,ps[3],ps[0]]];
-  for(const [u,v,a,b] of edges){
-   if(cells.has(key(u,v)))continue;
-   const x=minX+(u+.5)*step,z=minZ+(v+.5)*step,mid=a.clone().lerp(b,.5);
-   if(h111Wet(q,x,z)||h113Distance(x,z,outline)<.64)continue;
-   const route=h113Approach(x,z,rows,upper);
-   const isJoin=upper?z>37.7&&Math.abs(x-98.7)<1.7:x<103.2&&Math.abs(z-49)<2.3;
-   const ground=h113Existing(x,z,mid.y);
-   if(isJoin||(ground!==null&&Math.abs(ground-mid.y)<.24))continue;
-   // Low stone retaining face and open wooden rails. Collision is continuous
-   // from the ground, so a character cannot slip between the visual rails.
-   const A=a.clone(),B=b.clone();A.y-=.65;B.y-=.65;h111Quad(skirts,a,b,B,A);
-   h113BoxStrip(rails,a,b,.42,.53);h113BoxStrip(rails,a,b,.82,.95);
-   const a0=a.clone(),b0=b.clone(),a1=a.clone(),b1=b.clone();a1.y+=1.02;b1.y+=1.02;h111Quad(barriers,a0,b0,b1,a1);
-   if((i+j)%3===0){const p=mid.clone().add(new V(-.06,0,0)),r=mid.clone().add(new V(.06,0,0));h113BoxStrip(rails,p,r,0,1.04);}
+ return best;
+}
+function h116Color(rec){
+ if(!rec)return null;
+ const {hit,a}=rec,m=Array.isArray(a.o.material)?a.o.material[hit.face.materialIndex||0]:a.o.material;
+ if(!m?.color)return null;
+ const c=m.color.clone(),attr=m.vertexColors?a.o.geometry.attributes.color:null;
+ if(attr){const sum=new THREE.Color(0,0,0);for(const i of [hit.face.a,hit.face.b,hit.face.c])sum.add(new THREE.Color().setRGB(attr.getX(i),attr.getY(i),attr.getZ(i)));c.multiply(sum.multiplyScalar(1/3));}
+ return c;
+}
+function h116Palette(spec,b){
+ const stones=[],woods=[];
+ for(let i=0;i<24;i++){
+  const a=i*Math.PI/12,dx=Math.cos(a),dz=Math.sin(a);
+  for(const d of [3.0,5.0,7.0]){
+   const x=spec.center[0]+dx*d,z=spec.center[1]+dz*d;
+   const h=h116Face(x,z,b.sy+.2,1.0,1.0,false),c=h116Color(h);
+   if(c)stones.push(c);
   }
  }
- const name='Embravael_'+(upper?'Upper':'Lower')+'_Natural_Bank';
- const e=h52AddTriangles(top,name);if(!e)throw Error('Could not install '+name);
- h111Visual(top,name,0x80776b);
- if(skirts.length)h111Visual(skirts,name+'_StoneRetaining',0x645d52);
- if(rails.length)h111Visual(rails,name+'_TimberGuards',0x6c5843);
- if(barriers.length&&!h52AddTriangles(barriers,name+'_GuardCollision'))h111ReportData.warnings.push(name+': guard collision installation failed');
- h112Paths.push({name,rows,width:upper?2.84:4.10,triangles:top.length/9,mesh:e.mesh.name,bankCells:cells.size,guardSegments:barriers.length/18,outline,samples});
+ for(const t of [b.start-.2*b.sign,b.start,b.start+.3*b.sign])for(const d of [-.6,0,.6]){
+  const [x,z]=h115XZ(b,t,d),h=h116Face(x,z,b.startY,.24,.30,true),c=h116Color(h);
+  if(c)woods.push(c);
+ }
+ function median(cs,fallback){cs.sort((a,b)=>h76Luma(a)-h76Luma(b));return cs.length?cs[Math.floor(cs.length*.55)].clone():new THREE.Color(fallback);}
+ return {stone:median(stones,0x827664),wood:median(woods,h114Wood?h114Wood.c:0xa08050),stoneSamples:stones.length,woodSamples:woods.length};
+}
+function h116Finish(vertices,name,color,mode='stone'){
+ if(!vertices.length)return null;
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));g.computeVertexNormals();
+ const colors=[];
+ for(let i=0;i<vertices.length;i+=18){
+  const variation=mode==='deck'?[.94,1.03,.98,1.07][(i/18)%4]:mode==='retaining'?[.83,.91,.88,.95][(i/18)%4]:[.98,1.015,1.025,.985][(i/18)%4];
+  const c=color.clone().multiplyScalar(variation);
+  for(let j=i;j<Math.min(i+18,vertices.length);j+=3)colors.push(c.r,c.g,c.b);
+ }
+ g.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
+ const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:0xffffff,vertexColors:true,roughness:.94,metalness:0,side:THREE.DoubleSide}));
+ m.name=name;m.receiveShadow=true;scene.add(m);return m;
+}
+// A thin perimeter seal only where the original stone rim is actually
+// detected. This addresses outer water slivers without reducing the usable pool.
+function h116Seal(q,spec,outline,palette){
+ const cx=spec.center[0],cz=spec.center[1],sy=q.box.max.y,ring=[],top=[];
+ for(const [x,z] of outline){
+  const dx=x-cx,dz=z-cz,len=Math.hypot(dx,dz)||1,ux=dx/len,uz=dz/len;
+  let rim=null;
+  for(let d=.06;d<=1.35;d+=.09){
+   const X=x-ux*d,Z=z-uz*d,h=h116Face(X,Z,sy+.13,.75,.28,false);
+   if(!h||!/rim|basin|spring|stonebank|pool/i.test(h.a.name)||h.hit.point.y<sy+.018)continue;
+   rim={x:X,z:Z,y:h.hit.point.y};break;
+  }
+  ring.push(rim?{a:new V(rim.x,rim.y+.012,rim.z),b:new V(x+ux*.06,Math.max(sy+.035,rim.y-.06),z+uz*.06)}:null);
+ }
+ let sections=0;
+ for(let i=0;i<ring.length;i++){const a=ring[i],b=ring[(i+1)%ring.length];if(!a||!b)continue;h111Quad(top,a.a,b.a,b.b,a.b);sections++;}
+ if(top.length){const e=h52AddTriangles(top,'Embravael_Seal_'+spec.name);if(e)h116Finish(top,'Embravael_Seal_'+spec.name,palette.stone);}
+ return sections;
+}
+
+// H117: protect the three-dimensional stair clearance, not just the route
+// centerline. Keep a separate continuous lower-bath support and emergency guard.
+const h117Route=[],h117RepairStats={removedFaces:0,lowerFillCells:0,lowerFloorChecks:0,lowerMissing:[],recoveries:0,lastRecovery:null};
+let h117Lower=null,h117LastSafe=null,h117Tick=0;
+function h117CaptureRoute(){
+ h117Route.length=0;
+ for(const r of H73_ROUTES)if(h114RouteNames.includes(r.id))for(let i=1;i<r.points.length;i++){
+  const a=r.points[i-1],b=r.points[i],dx=b[0]-a[0],dz=b[1]-a[1],len=Math.hypot(dx,dz);
+  for(let j=0,n=Math.ceil(len/.30);j<=n;j++){
+   const t=j/n,x=a[0]+dx*t,z=a[1]+dz*t;
+   if(x<86||x>110||z<30||z>62)continue;
+   for(const d of [-1.15,-.55,0,.55,1.15]){
+    const X=x-dz/len*d,Z=z+dx/len*d;
+    // Read every original named deck/stair level at this column. A topmost
+    // ray alone can mistake an upper bath for the stairs below.
+    for(const src of h116LocalSurfaces){
+     if(!src.wood||X<src.box.min.x||X>src.box.max.x||Z<src.box.min.z||Z>src.box.max.z)continue;
+     h116Ray.set(new V(X,23,Z),h104Down);h116Ray.near=0;h116Ray.far=19;
+     for(const hit of h116Ray.intersectObject(src.o,false)){
+      if(!hit.face||hit.face.normal.clone().transformDirection(src.o.matrixWorld).y<MIN_GROUND)continue;
+      const Y=hit.point.y;
+      if(!h117Route.some(p=>Math.abs(p.x-X)<.025&&Math.abs(p.z-Z)<.025&&Math.abs(p.y-Y)<.10))h117Route.push(new V(X,Y,Z));
+     }
+    }
+   }
+  }
+ }
+ // Previous survey is a fallback only if the original wood could not be identified.
+ if(!h117Route.length)for(const p of h114RouteSnapshot())h117Route.push(p.clone());
+ h111ReportData.stairClearanceSamples=h117Route.length;
+}
+function h117Conflict(p,pad=.30){
+ return h117Route.some(q=>Math.abs(q.x-p.x)<pad+.24&&Math.abs(q.z-p.z)<pad+.24&&p.y>q.y+.065&&p.y<q.y+H+.35);
+}
+function h117SafeFaces(vertices,extra=false){
+ const out=[];
+ for(let i=0;i<vertices.length;i+=9){
+  const a=new V(...vertices.slice(i,i+3)),b=new V(...vertices.slice(i+3,i+6)),c=new V(...vertices.slice(i+6,i+9));
+  const mid=a.clone().add(b).add(c).multiplyScalar(1/3);
+  const ps=[a,b,c,mid,a.clone().lerp(b,.5),b.clone().lerp(c,.5),c.clone().lerp(a,.5)];
+  // Reject headroom violations and large overhanging new faces directly.
+  if(ps.some(p=>h117Conflict(p,extra?.45:.30))){h117RepairStats.removedFaces++;continue;}
+  out.push(...vertices.slice(i,i+9));
+ }
+ return out;
+}
+function h117LowerSupport(q,spec,path){
+ const outline=h113Contour(q,spec);if(!outline.length)return;
+ const sy=q.box.max.y,step=.30,apron=4.2;
+ const minX=Math.floor((q.box.min.x-apron)/step)*step,maxX=q.box.max.x+apron,minZ=Math.floor((q.box.min.z-apron)/step)*step,maxZ=q.box.max.z+apron;
+ const top=[],visible=[],checks=[],vertices=new Map();
+ function at(x,z){
+  const k=x.toFixed(4)+','+z.toFixed(4);if(vertices.has(k))return vertices.get(k);
+  let y=sy+.13;
+  // Follow existing nearby walking surfaces instead of overlaying the bridge.
+  let best=null,dist=Infinity;
+  for(const p of h117Route){const d=Math.hypot(p.x-x,p.z-z);if(d<dist&&Math.abs(p.y-sy)<2.5){best=p;dist=d;}}
+  if(best&&dist<2.4)y=THREE.MathUtils.lerp(y,best.y-.025,THREE.MathUtils.clamp((2.4-dist)/2.0,0,1));
+  const authored=h116Face(x,z,y,.38,.50);
+  if(authored&&Math.abs(authored.hit.point.y-y)<.42)y=authored.hit.point.y-.016;
+  const v=new V(x,y,z);vertices.set(k,v);return v;
+ }
+ for(let i=0;i<Math.ceil((maxX-minX)/step);i++)for(let j=0;j<Math.ceil((maxZ-minZ)/step);j++){
+  const x=minX+i*step,z=minZ+j*step,cx=x+step/2,cz=z+step/2;
+  if(h113Distance(cx,cz,outline)>apron||h111Wet(q,cx,cz))continue;
+  const ps=[[x,z],[x+step,z],[x+step,z+step],[x,z+step]].map(p=>at(...p));
+  if(ps.some(p=>h111Wet(q,p.x,p.z)))continue;
+  const mid=ps.reduce((v,p)=>v.add(p),new V()).multiplyScalar(.25);
+  const points=[...ps,mid,ps[0].clone().lerp(ps[1],.5),ps[1].clone().lerp(ps[2],.5),ps[2].clone().lerp(ps[3],.5),ps[3].clone().lerp(ps[0],.5)];
+  if(points.some(p=>h117Conflict(p)))continue;
+  // Add support to the entire missing cell if even one test point has no
+  // floor. Never infer that a center hit supports all four corners.
+  const supported=points.every(p=>!!h115RouteHit(p.x,p.z,p.y,.28,.32));
+  if(!supported){h111Quad(top,...ps);h117RepairStats.lowerFillCells++;
+   // A physical support under an already visible surface stays invisible;
+   // genuinely empty cells get a matching stone tread, not a hanging slab.
+   if(!h116Face(mid.x,mid.z,mid.y,.14,.16))h111Quad(visible,...ps);
+  }
+  if((i+j)%2===0)checks.push(mid);
+ }
+ const safe=h117SafeFaces(top),shown=h117SafeFaces(visible);
+ if(safe.length)h52AddTriangles(safe,'Embravael_Lower_Continuous_UnderSupport');
+ if(shown.length)h116Finish(shown,'Embravael_Lower_Missing_Stone',new THREE.Color(path?.finish?.stone||'#827664'));
+ for(const p of checks){h117RepairStats.lowerFloorChecks++;if(!h115RouteHit(p.x,p.z,p.y,.32,.36))h117RepairStats.lowerMissing.push(p.toArray());}
+ h117Lower={q,spec,outline,apron};
+}
+function h117LocalGuard(){
+ if(!h117Lower||h108Exit||h106Mode!=='dry'||!h34Playing())return;
+ const {q,outline,apron}=h117Lower,sy=q.box.max.y;
+ const inside=h113Distance(foot.x,foot.z,outline)<=apron+.9&&!h111Wet(q,foot.x,foot.z);
+ if(!inside){h117LastSafe=null;return;}
+ const now=performance.now();
+ if(grounded&&now-h117Tick>100){
+  h117Tick=now;const hit=h115RouteHit(foot.x,foot.z,foot.y,.12,.26);
+  if(hit&&foot.y>=sy-.75&&foot.y<=sy+3.3)h117LastSafe=foot.clone();
+ }
+ if(grounded||velocityY>=0)return;
+ // No normal small stair descent is affected. A falling character cannot
+ // disappear below this local bath bank: use the last verified local tread.
+ if(foot.y>=sy-.60||foot.y>sy+3.3)return;
+ let target=h117LastSafe;
+ if(!target){
+  const saved=foot.clone();
+  try{for(const d of [.3,.6,1.0,1.5,2.2]){for(let i=0;i<12;i++){
+   const x=saved.x+Math.cos(i*Math.PI/6)*d,z=saved.z+Math.sin(i*Math.PI/6)*d;
+   if(h111Wet(q,x,z))continue;
+   const hit=h115RouteHit(x,z,sy+.20,.65,.65);if(!hit)continue;
+   const p=new V(x,hit.point.y+SKIN+R*(1/hit.face.normal.y-1),z);
+   if(h50CapsuleOK(p,true)){target=p;break;}
+  }if(target)break;}}finally{foot.copy(saved);}
+ }
+ if(!target)return;
+ h117RepairStats.recoveries++;h117RepairStats.lastRecovery={from:foot.toArray(),to:target.toArray()};
+ foot.copy(target);velocityY=0;grounded=true;fallTime=0;b3Transit=null;jumpBuffer=0;moveVelocity.set(0,0,0);actualSpeed=0;h117LastSafe=target.clone();
+}
+
+function h115Deck(q,spec,b){
+ const sy=q.box.max.y,dir=b.sign;
+ // Find the first wet point on the real pool geometry along the approach.
+ let wet=null;
+ for(let d=.10;d<22;d+=.05){const t=b.start+dir*d,[x,z]=h115XZ(b,t);if(h111Wet(q,x,z)){wet=t;break;}}
+ if(wet===null)throw Error(spec.name+': branch did not meet actual water');
+ // A landing is a full dry cross-section, not merely a dry center ray.
+ let end=wet-dir*.48;
+ for(let i=0;i<40;i++){if([-b.width/2,-b.width/4,0,b.width/4,b.width/2].every(d=>{const [x,z]=h115XZ(b,end,d);return !h111Wet(q,x,z);}))break;end-=dir*.075;}
+ b.end=end;b.wet=wet;b.sy=sy;
+ const [sx,sz]=h115XZ(b,b.start),hit=h115RouteHit(sx,sz,b.grade);
+ const startY=hit?hit.point.y:b.grade;
+ const ends=[-b.width/2,b.width/2].map(d=>{const [x,z]=h115XZ(b,b.start,d);return h115RouteHit(x,z,startY)?.point.y??startY;});
+ b.startY=startY;b.crossfall=ends[1]-ends[0];b.endY=sy+.26;
+ const len=(end-b.start)*dir;
+ if(len<1||Math.abs(b.endY-startY)/len>.45)throw Error(spec.name+': junction grade outside safe limit');
+ b.height=(t,d=0)=>{
+  const f=THREE.MathUtils.clamp((t-b.start)*dir/len,0,1);
+  const blend=THREE.MathUtils.clamp(f*3,0,1);
+  return startY+(b.endY-startY)*f+(1-blend)*(d/b.width)*b.crossfall;
+ };
+ const top=[],fascia=[],rows=[],sections=[],n=Math.ceil(len/.27);b.palette=h116Palette(spec,b);
+ for(let i=0;i<=n;i++){
+  const t=b.start+dir*len*i/n,a=[-b.width/2,b.width/2].map(d=>{const [x,z]=h115XZ(b,t,d);return new V(x,b.height(t,d)+.012,z);});
+  sections.push(a);const [x,z]=h115XZ(b,t);rows.push([x,b.height(t)+.012,z]);
+ }
+ for(let i=1;i<sections.length;i++){
+  const [a,c]=sections[i-1],[d,e]=sections[i];h111Quad(top,a,c,e,d);
+  for(const [p,r] of [[a,d],[c,e]]){const p0=p.clone(),r0=r.clone();p0.y-=.14;r0.y-=.14;h111Quad(fascia,p,r,r0,p0);}
+ }
+ const name='Embravael_'+(spec.upper?'Upper':'Lower')+'_Branch_Junction';
+ const e=h52AddTriangles(top,name);if(!e)throw Error(name+': floor collider unavailable');
+ h116Finish(top,name,b.palette.wood,'deck');h116Finish(fascia,name+'_fascia',b.palette.wood,'retaining');
+ b.rows=rows;
+ return {name,rows,width:b.width,triangles:top.length/9,mesh:e.mesh.name,samples:[]};
+}
+function h115Bank(q,spec,b,path){
+ const outline=h113Contour(q,spec);if(outline.length!==64)throw Error(spec.name+': contour unavailable');
+ const cx=spec.center[0],cz=spec.center[1],sy=q.box.max.y,apron=spec.upper?2.35:3.90;
+ const top=[],fascia=[],guards=[],guardCollision=[],rings=[],samples=[],skips=[];const palette=b.palette||h116Palette(spec,b);let retainingSections=0;
+ const n=outline.length;
+ function vertex(i,j){
+  const [x0,z0]=outline[i],dx=x0-cx,dz=z0-cz,len=Math.hypot(dx,dz)||1;
+  const d=.035+apron*j/7,x=x0+dx/len*d,z=z0+dz/len*d,t=b.upper?z:x,cross=b.upper?x-b.cross:z-b.cross;
+  let y=sy+.26;
+  if(h115Opening(b,x,z,1.4)){
+   const w=THREE.MathUtils.clamp(1-(Math.abs(cross)-b.width/2)/1.4,0,1);
+   y+=(b.height(t,cross)-y)*w;
+   // The deck and the stone bank share a continuous seam with the timber
+   // deck slightly proud of the stone, no stacked coplanar faces.
+   if(h115Opening(b,x,z,.06))y=Math.min(y,b.height(t,cross)-.035);
+  }
+  if(h114RouteClearance(x,z)<.35){
+   const h=h115RouteHit(x,z,y,2.3,2.3);
+   if(h)y=Math.min(y,h.point.y-.045);
+  }else{
+   const h=h115RouteHit(x,z,y,.28,.30);
+   if(h)y=Math.max(y,Math.min(y+.09,h.point.y-.025));
+   const visual=h116Face(x,z,y,.45,.55,false);if(visual&&Math.abs(visual.hit.point.y-y)<.26)y=THREE.MathUtils.lerp(y,visual.hit.point.y+.012,j/7*.75);
+  }
+  return new V(x,y,z);
+ }
+ for(let i=0;i<n;i++){const r=[];for(let j=0;j<=7;j++)r.push(vertex(i,j));rings.push(r);}
+ for(let i=0;i<n;i++){
+  const a=rings[i],c=rings[(i+1)%n];
+  for(let j=0;j<7;j++){
+   const ps=[a[j],c[j],c[j+1],a[j+1]],mid=ps.reduce((v,p)=>v.add(p),new V()).multiplyScalar(.25);
+   // Preserve original walking surfaces and the newly built deck, but
+   // fill genuine missing floor rather than leaving a blanket exclusion.
+   const h=h115RouteHit(mid.x,mid.z,mid.y,.20,.24);
+   if(h&&h.point.y>=mid.y-.05&&ps.every(p=>{const k=h115RouteHit(p.x,p.z,p.y,.22,.24);return k&&k.point.y>=p.y-.05;})){skips.push(mid.toArray());continue;}
+   if(ps.some(p=>h111Wet(q,p.x,p.z))||h111Wet(q,mid.x,mid.z))continue;
+   h111Quad(top,...ps);if(j%2===0)samples.push(mid);
+  }
+  const p=a[7],r=c[7],mid=p.clone().lerp(r,.5);
+  // No continuous hanging skirt: only exposed outer segments receive a
+  // short retaining finish, bounded by the adjacent landscape.
+  // No fence on the spring rim, in the branch, or on a primary route.
+  if([p,r,mid].some(v=>h115Opening(b,v.x,v.z,1.15)||h114RouteClearance(v.x,v.z)<.7))continue;
+  const outward=mid.clone().sub(new V(cx,mid.y,cz)).normalize(),outside=mid.clone().addScaledVector(outward,.50);
+  const floor=h115RouteHit(outside.x,outside.z,mid.y,.24,.32);
+  if(floor&&Math.abs(floor.point.y-mid.y)<.25)continue;
+  const p0=p.clone(),r0=r.clone();const support=h115RouteHit(outside.x,outside.z,mid.y,.16,.85);const drop=support?THREE.MathUtils.clamp(mid.y-support.point.y,.10,.38):.24;p0.y-=drop;r0.y-=drop;h111Quad(fascia,p,r,r0,p0);retainingSections++;
+  h113BoxStrip(guards,p,r,.40,.51);h113BoxStrip(guards,p,r,.83,.94);
+  if(i%3===0){const A=p.clone().add(new V(-.065,0,0)),B=p.clone().add(new V(.065,0,0));h113BoxStrip(guards,A,B,0,1.02);}
+  const P=p.clone(),Q=r.clone();P.y+=1.03;Q.y+=1.03;h111Quad(guardCollision,p,r,Q,P);
+ }
+ const name='Embravael_'+(spec.upper?'Upper':'Lower')+'_Smooth_Stone_Bank';
+ const safeTop=h117SafeFaces(top),safeFascia=h117SafeFaces(fascia,true);
+ const e=h52AddTriangles(safeTop,name);
+ if(e){h116Finish(safeTop,name,palette.stone);h116Finish(safeFascia,name+'_retaining',palette.stone,'retaining');}
+ else h111ReportData.warnings.push(name+': no new bank faces installed');
+ const safeGuards=h117SafeFaces(guardCollision,true);if(safeGuards.length===guardCollision.length&&safeGuards.length){const guard=h52AddTriangles(safeGuards,name+'_guards');if(guard){const mesh=h114Timber(guards,name+'_timber');h114GuardBatches.push({name,entry:guard,mesh});}}
+ path.samples=samples;path.bankTriangles=top.length/9;path.preservedFaces=skips.length;path.guards=guardCollision.length/18;path.retainingSections=retainingSections;path.rimSealSections=0; // Retire the speculative outer-water seal; retain the authored rim.path.finish={wood:'#'+palette.wood.getHexString(),stone:'#'+palette.stone.getHexString(),stoneSamples:palette.stoneSamples,woodSamples:palette.woodSamples};
+}
+// H118: use the original GLB stone profiles as the water boundary.
+// Measured profile heights: bank 03: 14.64,15.03,15.38,15.43,15.35,15.23;
+// bank 04: 8.17,8.56,8.91,8.96,8.88,8.76.
+const h118Baths=[],h118Stats={waterRepairs:[],junctions:[],guards:0,localRecoveries:0,lastRecovery:null};
+function h118Ring(src,y,cx,cz){
+ const p=src.o.geometry.attributes.position,unique=new Map();
+ for(let i=0;i<p.count;i++){
+  const v=new V().fromBufferAttribute(p,i).applyMatrix4(src.o.matrixWorld);
+  if(Math.abs(v.y-y)>.012)continue;
+  unique.set(v.x.toFixed(4)+','+v.z.toFixed(4),v);
+ }
+ return [...unique.values()].sort((a,b)=>Math.atan2(a.z-cz,a.x-cx)-Math.atan2(b.z-cz,b.x-cx));
+}
+function h118Radius(ring,cx,cz,dx,dz){
+ let best=Infinity;
+ for(let i=0;i<ring.length;i++){
+  const a=ring[i],b=ring[(i+1)%ring.length],ex=b.x-a.x,ez=b.z-a.z,ax=a.x-cx,az=a.z-cz,den=dx*ez-dz*ex;
+  if(Math.abs(den)<1e-8)continue;
+  const t=(ax*ez-az*ex)/den,u=(ax*dz-az*dx)/den;
+  if(t>=0&&u>=-1e-5&&u<=1.00001)best=Math.min(best,t);
+ }
+ return best;
+}
+function h118Water(q,spec){
+ const id=spec.upper?3:4,src=h116LocalSurfaces.find(a=>a.name==='Embravael_ContinuousStoneBank_'+id+'_bank');
+ if(!src)throw Error('original stone bank not loaded');
+ const cx=spec.center[0],cz=spec.center[1],sy=q.box.max.y,lowY=spec.upper?15.03:8.56,highY=spec.upper?15.38:8.91,outerY=spec.upper?15.23:8.76;
+ const inner=h118Ring(src,lowY,cx,cz),high=h118Ring(src,highY,cx,cz),outer=h118Ring(src,outerY,cx,cz);
+ if(Math.min(inner.length,high.length,outer.length)<24)throw Error('original bank profile incomplete');
+ const points=[],outerPoints=[],pos=[],center=new V(cx,sy,cz),f=(sy-lowY)/(highY-lowY);
+ for(let i=0;i<96;i++){
+  const a=i*Math.PI/48,dx=Math.cos(a),dz=Math.sin(a),r0=h118Radius(inner,cx,cz,dx,dz),r1=h118Radius(high,cx,cz,dx,dz),ro=h118Radius(outer,cx,cz,dx,dz);
+  if(![r0,r1,ro].every(Number.isFinite)||r1<r0||ro<r1)throw Error('invalid original bank section '+i);
+  const r=r0+(r1-r0)*f+.025;
+  points.push(new V(cx+dx*r,sy,cz+dz*r));outerPoints.push(new V(cx+dx*ro,outerY,cz+dz*ro));
+ }
+ for(let i=0;i<points.length;i++)h111Tri(pos,center,points[i],points[(i+1)%points.length]);
+ const inverse=q.mesh.matrixWorld.clone().invert(),local=[];
+ for(let i=0;i<pos.length;i+=3)local.push(...new V(...pos.slice(i,i+3)).applyMatrix4(inverse).toArray());
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(local,3));g.computeVertexNormals();g.computeBoundingBox();g.computeBoundingSphere();
+ const before=q.box.getSize(new V()).toArray();
+ q.mesh.geometry=g;q.mesh.updateMatrixWorld(true);q.box=new THREE.Box3().setFromObject(q.mesh);
+ const bath={q,spec,cx,cz,sy,outerY,outer:outerPoints,wet:points,bank:src,lastSafe:null};
+ h118Baths.push(bath);
+ h118Stats.waterRepairs.push({name:q.name,originalSize:before,correctedSize:q.box.getSize(new V()).toArray(),profileVertices:[inner.length,high.length,outer.length],waterTriangles:96});
+ return bath;
+}
+function h118Inside(b,x,z,margin=0){
+ const dx=x-b.cx,dz=z-b.cz,r=Math.hypot(dx,dz);
+ if(r<1e-6)return true;
+ return r<=h118Radius(b.outer,b.cx,b.cz,dx/r,dz/r)+margin;
+}
+// H119: actual authored GLB triangle survey (visual AND collision).
+// Upper: original junction y14.917 at x98..99,z37.5; bank y15.39..15.42
+// at z33.5. Terrain ridge reaches 15.278 near z35.
+// Lower: original stair ramp x103..103.5, bank x111..111.5; terrain
+// has a discontinuity at x106..109 and a high right-side ridge.
+// Build these real floor surfaces before any water detection or climb search.
+// Runtime checks report defects; they cannot erase the physical connector.
+const H119_PLANS=[
+ {upper:true,name:'Embravael_Upper_Branch_Junction',cross:98.5,width:1.32,sign:-1,
+  stations:[[37.5,14.939,14.950],[37,14.955,14.96],[36.5,15.02,15.03],[36,15.16,15.16],[35.5,15.27,15.27],[35,15.34,15.34],[34.5,15.38,15.39],[34,15.42,15.42],[33.5,15.445,15.445]]},
+ {upper:false,name:'Embravael_Lower_Branch_Junction',cross:48.85,width:1.36,sign:1,
+  stations:[[102.9,11.235,10.61],[103.5,11.235,10.61],[104,11.13,10.72],[104.5,11.12,10.77],[105,11.08,10.78],[105.5,10.94,10.72],[106,10.76,10.60],[106.5,10.58,10.49],[107,10.39,10.39],[107.5,10.22,10.25],[108,10.06,10.10],[108.5,9.91,9.97],[109,9.76,9.84],[109.5,9.63,9.72],[110,9.48,9.59],[110.5,9.32,9.47],[111,9.14,9.29],[111.5,8.99,9.06]]}
+];
+// H120 natural spring finish: same walkable surfaces and safety geometry.
+const h120FinishReport={authoredMeshes:[],connectors:[]};
+function h120RestyleWorld(world){
+ world.updateMatrixWorld(true);
+ const light=new THREE.Color(0xb4a38a),rail=new THREE.Color(0x827258),support=new THREE.Color(0x786851);
+ world.traverse(o=>{
+  if(!o.isMesh||!o.visible||o.isSkinnedMesh||!o.geometry||Array.isArray(o.material))return;
+  const name=o.name||'',m=o.material,g=o.geometry,p=g.attributes.position;
+  if(!p||!m?.color||!/embravael/i.test(name)||!/rail|fence|bridge|boardwalk|deck|timber|route|stair|step|walkway|support|pillar|post|_to_embravael_springs/i.test(name)||/water|basin|stonebank|terrain|rock|foliage|tree|steam/i.test(name))return;
+  const box=new THREE.Box3().setFromObject(o);
+  if(box.max.x<89||box.min.x>122||box.max.z<29||box.min.z>58||box.max.y<2||box.min.y>18)return;
+  const original=m.vertexColors?g.attributes.color:null,colors=new Float32Array(p.count*3);
+  const isSupport=/support|pillar|post/i.test(name),isRail=/rail|fence|barrier/i.test(name),v=new V(),src=new THREE.Color(),temp=new THREE.Color();
+  let changed=0;
+  for(let i=0;i<p.count;i++){
+   v.fromBufferAttribute(p,i).applyMatrix4(o.matrixWorld);src.copy(m.color);
+   if(original)src.multiply(temp.setRGB(original.getX(i),original.getY(i),original.getZ(i)));
+   const f=THREE.MathUtils.clamp(Math.min((v.x-89)/3,(122-v.x)/3,(v.z-29)/3,(58-v.z)/3,(18-v.y)/1.5),0,1);
+   if(f>0){
+    const orange=src.r>src.g*1.7&&src.g>src.b*1.2;
+    const base=isSupport||orange?support:isRail?rail:light;
+    const tone=THREE.MathUtils.clamp(.88+.22*h76Luma(src),.88,1.10);
+    src.lerp(temp.copy(base).multiplyScalar(tone),f*.93);changed++;
+   }
+   colors[i*3]=src.r;colors[i*3+1]=src.g;colors[i*3+2]=src.b;
+  }
+  if(!changed)return;
+  const copy=g.clone();copy.setAttribute('color',new THREE.BufferAttribute(colors,3));
+  const finish=m.clone();finish.color.set(0xffffff);finish.vertexColors=true;
+  o.geometry=copy;o.material=finish;h120FinishReport.authoredMeshes.push({name,vertices:changed});
+ });
+}
+function h120StoneColor(b){
+ const t=b.stations.at(-1)[0],y=b.stations.at(-1)[1],v=h119Point(b,t,0,y);
+ const bank=h116LocalSurfaces.find(a=>a.name==='Embravael_ContinuousStoneBank_'+(b.upper?3:4)+'_bank');
+ const mat=bank?.o.material;
+ const sampled=h116Color(h116Face(v.x,v.z,v.y,.35,.45,false));
+ const stone=sampled||(mat&&!Array.isArray(mat)&&mat.color?mat.color.clone():new THREE.Color(0xb0a18d));
+ return stone.lerp(new THREE.Color(0xb4a591),.24);
+}
+function h120PavedTop(sections,b,color){
+ // Subdivide exactly the existing collider triangles. Flush joints are
+ // surface coloration, not new obstacles, separate steps or gaps.
+ const faces=[],joints=[],wood=!b.upper,interp=(a,c,t)=>a.clone().lerp(c,t);
+ for(let i=1;i<sections.length;i++){
+  const [a,d]=sections[i-1],[c,e]=sections[i];
+  for(let k=0;k<2;k++){
+   const bands=wood?3:2;
+   const x=t=>k===0?interp(a,e,t):interp(a,c,t);
+   const y=t=>k===0?interp(d,e,t):interp(a,e,t);
+   for(let n=0;n<bands;n++){
+    const t0=n/bands,t1=(n+1)/bands,trim=.025/bands;
+    const lo=t0+(n===0?0:trim),hi=t1-trim;
+    h111Quad(faces,x(lo),y(lo),y(hi),x(hi));
+    h111Quad(joints,x(hi),y(hi),y(t1),x(t1));
+    if(lo>t0)h111Quad(joints,x(t0),y(t0),y(lo),x(lo));
+   }
+  }
+ }
+ const clean=arr=>{const result=[];for(let i=0;i<arr.length;i+=9){const a=new V(...arr.slice(i,i+3)),b=new V(...arr.slice(i+3,i+6)),c=new V(...arr.slice(i+6,i+9));if(b.sub(a).cross(c.sub(a)).lengthSq()>1e-12)result.push(...arr.slice(i,i+9));}return result;};
+ const mesh=h116Finish(clean(faces),b.name,color,wood?'deck':'stone');
+ h116Finish(clean(joints),b.name+'_flush_joints',color.clone().multiplyScalar(wood ? .77 : .88),'stone');
+ h120FinishReport.connectors.push({name:b.name,finish:wood?'muted timber boards':'bank-matched stone paving',physicalGeometryUnchanged:true});
+ return mesh;
+}
+function h120Rail(vertices,name){return h116Finish(vertices,name,new THREE.Color(0x827258),'retaining');}
+
+const h119Paths=new Map(),h119Report={built:[],errors:[],finish:h120FinishReport};
+function h119Point(b,t,d,y){return b.upper?new V(b.cross+d,y,t):new V(t,y,b.cross+d);}
+function h119Install(){
+ if(!collider)return;
+ for(const b of H119_PLANS){
+  if(h119Paths.has(b.upper))continue;
+  try{
+   const top=[],fascia=[],rows=[],sections=[],rails=[],walls=[];
+   for(const [t,left,right] of b.stations){
+    const a=h119Point(b,t,-b.width*.5,left),e=h119Point(b,t,b.width*.5,right);
+    sections.push([a,e]);rows.push(a.clone().lerp(e,.5).toArray());
+   }
+   for(let i=1;i<sections.length;i++){
+    const [a,b0]=sections[i-1],[c,d]=sections[i];
+    h111Quad(top,a,b0,d,c);
+    for(const [p,q] of [[a,c],[b0,d]]){
+     const P=p.clone(),Q=q.clone();P.y-=.14;Q.y-=.14;h111Quad(fascia,p,q,Q,P);
+    }
+   }
+   const entry=h52AddTriangles(top,b.name);
+   if(!entry)throw Error('floor registration failed');
+   // A compact upper stone path, a matching timber lower boardwalk.
+   // The visible top and physical top use exactly the same vertices.
+   const color=b.upper?h120StoneColor(b):new THREE.Color(0xb4a38a);
+   let mesh;try{mesh=h120PavedTop(sections,b,color);}catch(e){mesh=h116Finish(top,b.name,color,b.upper?'stone':'deck');console.warn('Spring paving:',e);}
+   h116Finish(fascia,b.name+'_fascia',color.clone().multiplyScalar(.84),'retaining');
+   const path={name:b.name,rows,width:b.width,triangles:top.length/9,mesh:entry.mesh.name,samples:[],source:'original visual and collision GLB triangle survey'};
+   h119Paths.set(b.upper,{path,b});h112Paths.push(path);
+   h119Report.built.push({name:b.name,start:rows[0],end:rows.at(-1),triangles:top.length/9,visible:!!mesh,collider:true});
+   if(!b.upper){
+    // Open entrances, side-only rails over the genuine lower void.
+    // Begin beyond original stair rail; stop before the bathing rim.
+    for(let i=4;i<sections.length-2;i++)for(const j of [0,1]){
+     const p=sections[i-1][j],q=sections[i][j];
+     h113BoxStrip(rails,p,q,.44,.55);h113BoxStrip(rails,p,q,.83,.94);
+     if(i%3===1){const A=p.clone().add(new V(0,0,-.05)),B=p.clone().add(new V(0,0,.05));h113BoxStrip(rails,A,B,0,1.03);}
+     const P=p.clone(),Q=q.clone();P.y+=1.02;Q.y+=1.02;h111Quad(walls,p,q,Q,P);
+    }
+    const guard=h52AddTriangles(walls,b.name+'_guard');
+    if(guard){const m=h120Rail(rails,b.name+'_rail');h114GuardBatches.push({name:b.name,entry:guard,mesh:m});}
+   }
+  }catch(e){h119Report.errors.push(b.name+': '+String(e?.message||e));}
+ }
+}
+function h118Branch(bath){
+ const plan=h119Paths.get(bath.spec.upper);
+ if(!plan)throw Error('measured physical connector failed to install');
+ const {b,path}=plan;
+ bath.branch={...b,start:b.stations[0][0],end:b.stations.at(-1)[0]};
+ bath.rows=path.rows;
+ return path;
+}
+function h118EdgeProtection(bath,path){
+ const {bank,outer,spec,outerY}=bath,p=bank.o.geometry.attributes.position,idx=bank.o.geometry.index,verts=[];
+ for(let i=0;i<(idx?idx.count:p.count);i+=3){
+  const ps=[0,1,2].map(j=>new V().fromBufferAttribute(p,idx?idx.getX(i+j):i+j).applyMatrix4(bank.o.matrixWorld));
+  const n=ps[1].clone().sub(ps[0]).cross(ps[2].clone().sub(ps[0])).normalize();
+  if(n.y<MIN_GROUND||ps.some(v=>v.y<outerY-.1||h117Conflict(v)))continue;
+  const mid=ps.reduce((v,a)=>v.add(a),new V()).multiplyScalar(1/3);
+  if(![mid,...ps].every(v=>h115RouteHit(v.x,v.z,v.y,.06,.10)))h111Tri(verts,...ps);
+ }
+ if(verts.length)h52AddTriangles(verts,'Embravael_Original_Bank_Support_'+spec.name);
+ if(spec.upper)return;
+ const rails=[],walls=[],samples=[];
+ for(let i=0;i<outer.length;i+=2){
+  const a=outer[i].clone(),b=outer[(i+2)%outer.length].clone(),mid=a.clone().lerp(b,.5);
+  const dir=mid.clone().sub(new V(bath.cx,mid.y,bath.cz)).normalize(),o=mid.clone().addScaledVector(dir,.5);
+  if(bath.branch&&h115Opening(bath.branch,mid.x,mid.z,1.0)||h114RouteClearance(mid.x,mid.z)<.7)continue;
+  if(h115RouteHit(o.x,o.z,o.y,.22,.38))continue;
+  if([a,b,mid].some(v=>h117Conflict(v)||h117Conflict(v.clone().add(new V(0,.9,0)))))continue;
+  h113BoxStrip(rails,a,b,.42,.53);h113BoxStrip(rails,a,b,.83,.94);
+  if(i%8===0){const P=a.clone().add(new V(-.06,0,0)),Q=a.clone().add(new V(.06,0,0));h113BoxStrip(rails,P,Q,0,1.02);}
+  const A=a.clone(),B=b.clone();A.y+=1.02;B.y+=1.02;h111Quad(walls,a,b,B,A);
+  samples.push(mid);
+ }
+ if(walls.length){const e=h52AddTriangles(walls,'Embravael_Lower_Original_Edge_Guards');if(e){const mesh=h120Rail(rails,'Embravael_Lower_Original_Edge_Guards');h114GuardBatches.push({name:'lower edge',entry:e,mesh});h118Stats.guards=walls.length/18;}}
+ if(path)path.samples.push(...samples.map(p=>p.clone().addScaledVector(p.clone().sub(new V(bath.cx,p.y,bath.cz)).normalize(),-.45)));
+}
+function h118Recover(){
+ if(!h118Baths.length||h108Exit||!h34Playing())return;
+ for(const b of h118Baths){
+  if(!h118Inside(b,foot.x,foot.z,4.0)||Math.abs(foot.y-b.sy)>5.5)continue;
+  if(h111Wet(b.q,foot.x,foot.z))return;
+  if(grounded&&foot.y>b.sy-.28&&foot.y<b.sy+2.8){
+   const h=h115RouteHit(foot.x,foot.z,foot.y,.10,.23);
+   if(h)b.lastSafe=foot.clone();
+  }
+  if(foot.y>=b.sy-.55||velocityY>=0&&grounded)return;
+  let target=b.lastSafe,saved=foot.clone();
+  if(!target&&b.rows){for(const row of [...b.rows].reverse()){const p=new V(...row);p.y+=SKIN+.03;if(h50CapsuleOK(p,true)){target=p;break;}}foot.copy(saved);}
+  if(!target)return;
+  h118Stats.localRecoveries++;h118Stats.lastRecovery={from:foot.toArray(),to:target.toArray(),spring:b.q.name};
+  foot.copy(target);velocityY=0;grounded=true;fallTime=0;b3Transit=null;jumpBuffer=0;moveVelocity.set(0,0,0);actualSpeed=0;h106Mode='dry';h106ColumnLast=null;h109Stop('spring safety');return;
+ }
 }
 function h112Construct(){
- const upper=[[98.70,14.70,38.65],[98.70,14.79,38.15],[98.70,14.90,37.25],[98.70,15.10,36.50],[98.70,15.34,35.65],[98.70,15.48,34.65],[98.70,15.50,33.65]];
- const lower=[[102.05,10.89,49],[103.00,10.89,49],[104.50,10.82,49],[105.50,10.64,49],[106.50,10.41,49],[108.00,10.02,49],[109.50,9.67,49],[110.65,9.40,49],[111.65,9.15,49],[112.2,8.99,49]];
  for(const spec of H111_SPRINGS){
   const q=h104Surfaces.find(w=>w.name===spec.name);
   if(!q||Math.abs(q.box.max.y-spec.surface)>.03){h111ReportData.warnings.push(spec.name+': authored water mismatch');continue;}
-  h113BuildBank(q,spec,spec.upper?upper:lower);
+  let bath,path;
+  try{bath=h118Water(q,spec);}catch(e){h111ReportData.warnings.push(spec.name+': water profile retained: '+String(e?.message||e));const id=spec.upper?3:4,bank=h116LocalSurfaces.find(a=>a.name==='Embravael_ContinuousStoneBank_'+id+'_bank'),outerY=spec.upper?15.23:8.76,cx=spec.center[0],cz=spec.center[1];if(!bank)continue;const outer=h118Ring(bank,outerY,cx,cz);if(outer.length<24)continue;bath={q,spec,cx,cz,sy:q.box.max.y,outerY,outer,bank,lastSafe:null};h118Baths.push(bath);}
+  try{path=h118Branch(bath);if(!h112Paths.includes(path))h112Paths.push(path);}catch(e){h111ReportData.warnings.push(spec.name+': '+String(e?.message||e));}
+  try{h118EdgeProtection(bath,path);}catch(e){h111ReportData.warnings.push(spec.name+': '+String(e?.message||e));}
  }
  h111ReportData.builtWalkways=h112Paths;
 }
@@ -5646,7 +6237,7 @@ function h112Audit(){
 
  function h111Install(){
   if(h111Installed||!collider||!h104Surfaces.length)return;
-  h111Installed=true;h111ReportData.status='installing';try{h111RestoreWalkways();h112Construct();h112Audit();}catch(e){h111ReportData.warnings.push('Terrain install: '+String(e?.message||e));}
+  h111Installed=true;h111ReportData.status='installing';try{h117CaptureRoute();h111RestoreWalkways();const baseline=h114RouteSnapshot();h112Construct();h114AuditRoute(baseline);h112Audit();}catch(e){h111ReportData.warnings.push('Terrain install: '+String(e?.message||e));}
   for(const spec of H111_SPRINGS){
    const q=h104Surfaces.find(a=>a.name===spec.name),rec={name:spec.name,label:spec.label,floorCells:0,floorTriangles:0,approachesTested:0,access:null,status:'unresolved'};h111ReportData.springs.push(rec);
    if(!q||Math.abs(q.box.max.y-spec.surface)>.03){rec.status='original water mesh not matched';continue;}
@@ -5686,14 +6277,14 @@ function h112Audit(){
     rec.status=rec.access?'collision-verified approach and reversible climb':'no validated approach; existing geometry retained';
    }catch(e){rec.status='repair error';h111ReportData.warnings.push(spec.name+': '+String(e?.message||e));}
   }
-  if(!h112Paths.some(p=>p.name==='Embravael_Upper_Natural_Bank')&&!h111Access.some(a=>a.name==='Water_Placeholder_03')){
+  if(!h112Paths.some(p=>p.name==='Embravael_Upper_Branch_Junction')&&!h111Access.some(a=>a.name==='Water_Placeholder_03')){
    // If the intended opening could not be made safe, restore its exact
    // original rail geometry and visuals instead of leaving a drop exposed.
    for(const r of h111RemovedRail.collision)h52AddTriangles(r.vertices,'Restored_'+r.name);
    for(const o of h111RemovedRail.visual)o.visible=true;
    h111ReportData.warnings.push('Upper spring opening restored: no verified access.');
   }
-  h111ReportData.status=h112Paths.length===2&&h112Paths.every(p=>!p.audit.unsupported.length&&!p.audit.blocked.length)?'two natural banks passed route and area audit; climb status reported separately':'natural banks need inspection: see unsupported and blocked coordinates';
+  h111ReportData.status=h112Paths.length===2&&h112Paths.every(p=>p.audit&&!p.audit.unsupported.length&&!p.audit.blocked.length)&&!h111ReportData.originalRouteAudit?.remainingRegressions?.length?'both stair-to-stone junctions passed route and area audit; climb status reported separately':'branch junctions need inspection: see unsupported and blocked coordinates';
  }
  function h111RegisteredClimb(p,kind,ux,uz){
   for(const a of h111Access){
@@ -5735,7 +6326,7 @@ function h112Audit(){
     // replacing a face under a different physical floor or barrier.
     let missing=false,covered=false;
     for(const p of samples){const h=cast(new V(p.x,p.y+.12,p.z),h104Down,.23);if(!h||h.point.y<p.y-.065)missing=true;else if(h.point.y>p.y+.045)covered=true;}
-    if(missing&&!covered)h111Tri(vertices,a,b,c);
+    if(missing&&!covered&&!samples.some(p=>h117Conflict(p)))h111Tri(vertices,a,b,c);
    }
    if(vertices.length){const e=h52AddTriangles(vertices,'Embravael_VisibleSupport_'+o.name);if(e)h111ReportData.walkwayRepairs.push({mesh:o.name,triangles:vertices.length/9});}
   }
@@ -5770,7 +6361,7 @@ function h112Audit(){
   h111ClimbButton.hidden=!h111ButtonCandidate;
  }
 
- function h111Report(){return {...h111ReportData,registeredClimbs:h111Access.length,climbInteractionAvailable:!!h111ButtonCandidate};}
+ function h111Report(){return {...h111ReportData,physicalConnections:h119Report,originalBankRepair:{...h118Stats},lowerSafety:{...h117RepairStats},registeredClimbs:h111Access.length,climbInteractionAvailable:!!h111ButtonCandidate};}
 
  function h108FindExit(p,c,ux,uz){
   if(!c||!h108Contact(c,p.y)||Math.hypot(ux,uz)<.9)return null;
@@ -6088,6 +6679,189 @@ function h112Audit(){
 
  function h104Report(){return {...h104Probe(foot.x,foot.y,foot.z),waterMovement:h106Report(),recoveryGuard:h107Report(),shoreAccess:h108Report(),shoreRoute:h109Report(),springAccess:h111Report(),legacyRecoveryCount:recoveryCount};}
 
+
+// H121 original Geenaz model + ocean-only autonomous fish and simple fishing.
+// The original animated GLB loads automatically. No substitute mesh.
+const H121_CAP=H73_FISH_CAP,H121_RANGE=42;
+let h121Asset=null,h121Load=null,h121Fish=[],h121Button=null,h121Label=null,h121Rod=null,h121Line=null,h121Float=null,h121Cast=null,h121SpawnAt=0,h121Status='Loading Geenaz…',h121Ready=false;
+let h121StatusTimer=0;
+const h122FishStats={waterChecks:0,motionSegments:0,interpolatedFrames:0,spawnChecks:0,retired:0,mixerRootsReleased:0,peakLiving:0,castChecks:0};
+function h121Text(t){
+ h121Status=t;if(!h121Label)return;
+ clearTimeout(h121StatusTimer);h121Label.textContent=t;
+ h121Label.hidden=t==='Face ocean water to cast';
+ if(!h121Label.hidden&&!h121Cast)h121StatusTimer=setTimeout(()=>{if(h121Label&&!h121Cast)h121Label.hidden=true;},4200);
+}
+function h121SetButton(t){
+ if(!h121Button)return;
+ const short={'Cast rod':'Fish','Cancel':'Cancel','Pull up':'Pull up','Pulling…':'Pulling','Loading…':'Loading','Loading Geenaz…':'Loading','Retry fish loading':'Retry'}[t]||t;
+ h121Button.querySelector('span').textContent=short;h121Button.setAttribute('aria-label',t);
+ h121Button.dataset.phase=t==='Pull up'?'bite':t==='Cancel'?'waiting':t==='Pulling…'?'credit':'idle';
+}
+function h121LoadModel(data){
+ if(h121Load)return h121Load;
+ h121Load=(async()=>{
+  let buffer=data;
+  if(!buffer){
+   const chunks=await Promise.all(Array.from({length:16},async(_,i)=>{const url=new URL('animals/Geenaz_v003.part'+String(i).padStart(2,'0')+'.b64',document.baseURI);const res=await fetch(url);if(!res.ok)throw Error('Geenaz asset part '+i+' HTTP '+res.status);return (await res.text()).trim();}));
+   const encoded=chunks.join('');if(encoded.length!==6131216)throw Error('Incomplete Geenaz model');
+   const raw=atob(encoded),bytes=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
+   if(bytes.length!==4598412)throw Error('Geenaz model length mismatch');
+   if(globalThis.crypto?.subtle){const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))).map(v=>v.toString(16).padStart(2,'0')).join('');if(hash!=='4ce96875f58c152ef2527e030e308e64f065128b33bb53056945df74ca5264fe')throw Error('Geenaz checksum mismatch');}
+   buffer=bytes.buffer;
+  }
+  const gltf=await new Promise((resolve,reject)=>new GLTFLoader().parse(buffer,'',resolve,reject));
+  const required=['Swim','Hover','Burst','Tug'];if(!required.every(n=>gltf.animations.some(a=>a.name===n)))throw Error('Please select the v003 animated Geenaz GLB');
+  let parts=0;gltf.scene.traverse(o=>{if(o.isMesh)parts++;});if(parts!==21)throw Error('Unexpected Geenaz model');
+  gltf.scene.updateMatrixWorld(true);
+  h121Asset=gltf;h121Ready=true;h121Text('Face ocean water to cast');h121SetButton('Cast rod');
+ })().catch(e=>{h121Text('Geenaz could not load — tap to retry');h121SetButton('Retry fish loading');console.warn('Geenaz model:',e);}).finally(()=>{h121Load=null;});
+ return h121Load;
+}
+function h121Water(x,z,minDepth=.45){
+ h122FishStats.waterChecks++;
+ if(!h73WaterReady||!collider||!oceanMesh||Math.abs(x)>590||Math.abs(z)>590)return null;
+ if(h73Water.some(b=>h73PointBox(x,z,b)<.5))return null;
+ const surface=h104SurfaceAt(x,z);if(surface?.kind!=='ocean')return null;
+ const hit=cast(new V(x,surface.y+.035,z),h104Down,40);
+ if(hit&&hit.point.y>=surface.y-minDepth)return null;
+ return {y:surface.y,depth:hit?surface.y-hit.point.y:40};
+}
+function h121Action(f,name){
+ if(f.clip===name)return;
+ const clip=h121Asset.animations.find(a=>a.name===name);if(!clip)return;
+ const next=f.mixer.clipAction(clip);next.reset().play();
+ if(f.action)f.action.crossFadeTo(next,.18,false);
+ f.action=next;f.clip=name;
+}
+function h121Make(x,z,w){
+ const obj=h121Asset.scene.clone(true),g=new THREE.Group();g.add(obj);obj.position.y=-.20;
+ const y=w.y-Math.min(.85,w.depth*.45);g.position.set(x,y,z);scene.add(g);
+ const f={id:'Geenaz-'+crypto.randomUUID(),g,mixer:new THREE.AnimationMixer(obj),p:g.position,angle:Math.random()*Math.PI*2,turn:0,next:0,clip:null,action:null,claimed:false};
+ h121Action(f,'Swim');return f;
+}
+function h121Retire(f){
+ scene.remove(f.g);f.mixer.stopAllAction();f.mixer.uncacheRoot(f.g.children[0]);
+ // Geometry/materials are shared with the original GLTF template and must not be disposed here.
+ f.action=null;f.motion=null;f.g.clear();h121Fish=h121Fish.filter(q=>q!==f);h32RenderDirty=true;
+ h122FishStats.retired++;h122FishStats.mixerRootsReleased++;
+}
+function h121Spawn(now){
+ if(now<h121SpawnAt||!h121Ready)return;h121SpawnAt=now+600;
+ for(const f of [...h121Fish])if(!f.claimed&&Math.hypot(f.p.x-foot.x,f.p.z-foot.z)>H121_RANGE+16)h121Retire(f);
+ if(h121Fish.length>=Math.min(H121_CAP,12))return;
+ for(let i=0;i<12;i++){
+  h122FishStats.spawnChecks++;const a=Math.random()*Math.PI*2,d=7+Math.random()*28,x=foot.x+Math.cos(a)*d,z=foot.z+Math.sin(a)*d,w=h121Water(x,z,.75);
+  if(!w||h121Fish.some(f=>Math.hypot(f.p.x-x,f.p.z-z)<2.5))continue;
+  h121Fish.push(h121Make(x,z,w));h122FishStats.peakLiving=Math.max(h122FishStats.peakLiving,h121Fish.length);return;
+ }
+ // No eligible ocean nearby: avoid repeating a full unsuccessful search every 600ms.
+ h121SpawnAt=now+1500;
+}
+function h121RodMake(){
+ const group=new THREE.Group(),wood=new THREE.MeshStandardMaterial({color:0x9b8056,roughness:.87}),dark=new THREE.MeshStandardMaterial({color:0x554638,roughness:.8}),metal=new THREE.MeshStandardMaterial({color:0x8c8879,metalness:.55,roughness:.5});
+ function section(a,b,ra,rb,m){const delta=b.clone().sub(a),mesh=new THREE.Mesh(new THREE.CylinderGeometry(rb,ra,delta.length(),7),m);mesh.position.copy(a).lerp(b,.5);mesh.quaternion.setFromUnitVectors(new V(0,1,0),delta.normalize());group.add(mesh);}
+ const a=new V(0,0,0),b=new V(0,.34,.34),c=new V(0,.65,.85),d=new V(0,.75,1.30);
+ section(a,b,.026,.019,dark);section(b,c,.019,.012,wood);section(c,d,.012,.005,wood);
+ for(const t of [.18,.30,.45]){const p=b.clone().lerp(c,t);section(p,p.clone().add(new V(0,.025,0)),.022,.022,metal);}
+ const reel=new THREE.Mesh(new THREE.CylinderGeometry(.055,.055,.034,10),metal);reel.rotation.z=Math.PI/2;reel.position.set(.025,.14,.13);group.add(reel);
+ const tip=new THREE.Object3D();tip.position.copy(d);group.add(tip);group.userData.tip=tip;group.visible=false;scene.add(group);
+ const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute([0,0,0,0,0,0,0,0,0],3));
+ const line=new THREE.Line(lg,new THREE.LineBasicMaterial({color:0xe4d9bd}));line.frustumCulled=false;line.visible=false;scene.add(line);
+ const float=new THREE.Mesh(new THREE.SphereGeometry(.065,8,6),new THREE.MeshStandardMaterial({color:0xc18a51,roughness:.85}));float.visible=false;scene.add(float);
+ h121Rod=group;h121Line=line;h121Float=float;
+}
+function h121Aim(){
+ const dir=new V();camera.getWorldDirection(dir);dir.y=0;if(dir.lengthSq()<.001)return null;dir.normalize();
+ for(let d=3.0;d<=10;d+=.5){const x=foot.x+dir.x*d,z=foot.z+dir.z*d,w=h121Water(x,z,.50);if(!w||Math.abs(w.y-foot.y)>3)continue;
+  const origin=foot.clone().add(new V(0,.8,0)),end=new V(x,w.y+.06,z),v=end.clone().sub(origin),hit=cast(origin,v.clone().normalize(),v.length());
+  if(hit&&hit.distance<v.length()-.18)continue;
+  return {x,z,w,dir};
+ }return null;
+}
+function h121Reset(message='Face ocean water to cast'){
+ if(h121Cast?.fish){h121Cast.fish.claimed=false;h121Cast.fish.motion=null;h121Action(h121Cast.fish,'Swim');}
+ h121Cast=null;h121Rod.visible=h121Line.visible=h121Float.visible=false;h121SetButton('Cast rod');h121Text(message);
+}
+async function h121Press(){
+ if(!h121Ready){h121Text('Loading Geenaz…');h121SetButton('Loading…');h121LoadModel();return;}
+ if(!h34Playing()||h47Conversation)return;
+ if(h121Cast?.phase==='credit')return;
+ if(h121Cast?.phase==='bite'){
+  const state=h121Cast,f=state.fish;state.phase='credit';h121Text('Pulling up…');h121SetButton('Pulling…');
+  const q=await window.parent.LANPASU_H121_CATCH?.(f.id);
+  if(q?.ok){state.fish=null;h121Retire(f);h121Reset('+1 Raw Geenaz');}
+  else {state.phase='bite';state.until=performance.now()+10000;h121SetButton('Pull up');h121Text(q?.reason||'Inventory unavailable — retry');}
+  return;
+ }
+ if(h121Cast){h121Reset('Cast cancelled');return;}
+ if(['swimming','treading','deep-wading','climbing-in','climbing-out'].includes(h106Mode)||h108Exit){h121Text('Stand on the shore to fish');return;}
+ const aim=h121Aim();if(!aim){h121Text('Face accessible ocean water — not a spring');return;}
+ h121Cast={phase:'waiting',at:performance.now(),waterCheckAt:0,searchAt:0,waterValid:true,spot:new V(aim.x,aim.w.y+.025,aim.z),from:foot.clone(),dir:aim.dir,fish:null};
+ h121SetButton('Cancel');h121Text('Waiting for a Geenaz…');h121Rod.visible=h121Float.visible=h121Line.visible=true;
+}
+function h121Tick(dt,now){
+ if(!h121Ready)return;
+ h121Spawn(now);
+ const c=h121Cast;
+ if(c&&c.phase!=='credit'){
+  if(now>=c.waterCheckAt){c.waterCheckAt=now+250;c.waterValid=!!h121Water(c.spot.x,c.spot.z,.4);h122FishStats.castChecks++;}
+  if(Math.hypot(foot.x-c.from.x,foot.z-c.from.z)>1.35||Math.abs(foot.y-c.from.y)>.75||!c.waterValid||h47Conversation)h121Reset('Fishing cancelled');
+ }
+ if(h121Cast){
+  const q=h121Cast;
+  const hand=foot.clone().add(new V(q.dir.z*.27,.91,-q.dir.x*.27));h121Rod.position.copy(hand);h121Rod.rotation.y=Math.atan2(q.dir.x,q.dir.z);
+  const t=now/1000;h121Rod.rotation.x=q.phase==='bite'?.12+Math.sin(t*15)*.08:0;
+  h121Rod.updateMatrixWorld(true);const tip=h121Rod.userData.tip.getWorldPosition(new V());const p=q.spot.clone();p.y+=q.phase==='bite'?-.10+Math.sin(t*17)*.07:Math.sin(t*3)*.018;
+  h121Float.position.copy(p);const mid=tip.clone().lerp(p,.5);mid.y-=q.phase==='bite'?.05:.16;
+  h121Line.geometry.attributes.position.array.set([...tip.toArray(),...mid.toArray(),...p.toArray()]);h121Line.geometry.attributes.position.needsUpdate=true;
+  if(q.phase==='waiting'&&now-q.at>1200){
+   if(!q.fish&&now>=q.searchAt){q.searchAt=now+150;let best=null,bestD=196;for(const f of h121Fish){if(f.claimed)continue;const d=f.p.distanceToSquared(q.spot);if(d<bestD){best=f;bestD=d;}}if(best){q.fish=best;best.claimed=true;best.motion=null;}}
+   if(q.fish&&Math.hypot(q.fish.p.x-q.spot.x,q.fish.p.z-q.spot.z)<.35){q.phase='bite';q.until=now+10000;h121Action(q.fish,'Tug');h121SetButton('Pull up');h121Text('Geenaz tugging! Pull up!');}
+   if(now-q.at>45000)h121Reset('No fish bit — try another spot');
+  }else if(q.phase==='bite'&&now>q.until)h121Reset('Geenaz escaped — cast again');
+ }
+ for(const f of h121Fish){
+  const dist=Math.hypot(f.p.x-foot.x,f.p.z-foot.z);f.g.visible=dist<30||f.claimed;
+  if(f.g.visible)f.mixer.update(dt);
+  const q=h121Cast,follow=f.claimed&&q?.fish===f;
+  if(follow&&(q.phase==='bite'||q.phase==='credit')){f.motion=null;continue;}
+  if(follow){f.turn=Math.atan2(q.spot.z-f.p.z,q.spot.x-f.p.x);h121Action(f,'Burst');}
+  else if(now>f.next){f.next=now+2000+Math.random()*3000;f.turn=f.angle+(Math.random()-.5)*1.8;h121Action(f,Math.random()<.2?'Hover':'Swim');}
+  // Plan short, collision-checked segments, then interpolate every rendered frame.
+  // Burst segments are <= .10m, normal swim <= .063m. This preserves continuous movement
+  // while avoiding repeated full scene water and terrain raycasts on every frame.
+  if(f.motion&&f.motion.follow!==follow)f.motion=null;
+  if(!f.motion){
+   const duration=follow?.074:dist>30?.20:.14;
+   const delta=Math.atan2(Math.sin(f.turn-f.angle),Math.cos(f.turn-f.angle));f.angle+=THREE.MathUtils.clamp(delta,-duration*2,duration*2);
+   const speed=follow?1.35:f.clip==='Hover'?.16:.45,x=f.p.x+Math.cos(f.angle)*speed*duration,z=f.p.z+Math.sin(f.angle)*speed*duration,w=h121Water(x,z,.45);
+   if(!w){f.turn=f.angle+Math.PI;if(follow){f.claimed=false;q.fish=null;}continue;}
+   f.motion={from:f.p.clone(),to:new V(x,w.y-Math.min(.65,w.depth*.43)+Math.sin(now*.0018+f.turn)*.035,z),elapsed:0,duration,follow};
+   f.g.rotation.y=Math.PI-f.angle;h122FishStats.motionSegments++;
+  }
+  const m=f.motion;m.elapsed=Math.min(m.duration,m.elapsed+dt);f.p.copy(m.from).lerp(m.to,m.elapsed/m.duration);h122FishStats.interpolatedFrames++;
+  if(m.elapsed>=m.duration)f.motion=null;
+ }
+}
+function h121Install(){
+ if(h121Button)return;h121RodMake();
+ const actions=$('actions');if(!actions)throw Error('Fishing action container unavailable');
+ const css=document.createElement('style');css.textContent=`
+ #controls #actions #h121FishButton{left:5px!important;right:auto!important;top:0!important;bottom:auto!important;width:var(--h86-small,64px)!important;height:var(--h86-small,64px)!important;min-width:var(--h86-small,64px)!important;min-height:var(--h86-small,64px)!important;font-size:12px!important;line-height:1.05!important;z-index:8;touch-action:manipulation!important}
+ #controls #actions #h121FishButton svg{width:27px!important;height:27px!important}
+ #controls #actions #h121FishButton[data-phase="bite"]{background:#e8d7ad!important;color:#315d4f!important;border-color:#fff1d0!important;box-shadow:0 0 0 3px #ead7ac66}
+ #controls #actions #h121FishButton[data-phase="waiting"]{background:#416b65!important}
+ #h121FishStatus{position:absolute;right:0;bottom:calc(100% + 10px);max-width:min(220px,68vw);width:max-content;border:1px solid #dfd1b4;background:#f5efdeed;color:#294d44;border-radius:12px;padding:7px 10px;font:650 12px/1.3 system-ui;text-align:right;pointer-events:none;z-index:9;box-shadow:0 2px 8px #18352d1a}
+ #h121FishStatus[hidden],body.h48Talking #h121FishButton,body.h48Talking #h121FishStatus{display:none!important}
+ `;document.head.append(css);
+ h121Button=document.createElement('button');h121Button.id='h121FishButton';h121Button.type='button';
+ h121Button.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21L16 4Q20 1 21 6v8m0 0v3a3 3 0 0 1-6 0v-1m-9 3-2-2m4-1-2-2"/><circle cx="21" cy="13" r="1"/></svg><span>Fish</span>';
+ h121Label=document.createElement('span');h121Label.id='h121FishStatus';h121Label.setAttribute('role','status');h121Label.setAttribute('aria-live','polite');h121Label.hidden=true;
+ h121Button.addEventListener('pointerdown',e=>e.stopPropagation());h121Button.addEventListener('pointerup',e=>e.stopPropagation());h121Button.onclick=e=>{e.stopPropagation();h121Press();};
+ actions.append(h121Button,h121Label);h121SetButton('Loading Geenaz…');h121LoadModel();
+}
+
 function h73DryFloor(x,z){
  if(!h73Bounds||h73Water.some(b=>h73PointBox(x,z,b)<.75))return null;
  const top=h73Bounds.max.y+3,bottom=Math.min(-3,h73Bounds.min.y-2),hit=cast(new V(x,top,z),new V(0,-1,0),top-bottom);
@@ -6133,7 +6907,7 @@ function h73Scan(){
  }
  setTimeout(slice,100);
 }
-function h73Report(){return {status:h73Status,plots:h73Plots.map(q=>({id:q.id,xyz:q.xyz,corners:q.corners,crop:null})),wildCandidates:h73Wild.length,wildSpawnCandidates:h73Wild,birdCap:H73_BIRD_CAP,fishCap:H73_FISH_CAP,populationCapsProvisional:true,civilMeshes:h73Civil.length,treeMeshes:h73Trees.length,treeCandidates:h73Trees.slice(0,100),inlandWaterMeshes:h73Water.length,oceanEligibleRule:'All actual ocean water outside inland/bathing water and above submerged terrain; no fixed habitat',animalsSpawned:h74Birds.filter(b=>b.health>0).length,crandowz:h74Report(),fruitOnTrees:true,legacyManualAnchorsUsed:false};}
+function h73Report(){return {status:h73Status,plots:h73Plots.map(q=>({id:q.id,xyz:q.xyz,corners:q.corners,crop:null})),wildCandidates:h73Wild.length,wildSpawnCandidates:h73Wild,birdCap:H73_BIRD_CAP,fishCap:H73_FISH_CAP,populationCapsProvisional:true,civilMeshes:h73Civil.length,treeMeshes:h73Trees.length,treeCandidates:h73Trees.slice(0,100),inlandWaterMeshes:h73Water.length,oceanEligibleRule:'All actual ocean water outside inland/bathing water and above submerged terrain; no fixed habitat',animalsSpawned:h74Birds.filter(b=>b.health>0).length,crandowz:h74Report(),geenaz:{population:h121Fish.length,visible:h121Fish.filter(f=>f.g.visible).length,activeLimit:Math.min(H121_CAP,12),assetReady:h121Ready,optimization:{...h122FishStats}},fruitOnTrees:true,legacyManualAnchorsUsed:false};}
 
 
 // Living Crandowz: low-cost shared geometry and separate articulated rigs.
@@ -6280,7 +7054,7 @@ function h83Expired(hp,minute){return hp?.lifeStatus==='rip'&&Number.isFinite(hp
 function h83PopulationSlots(birds,pending,cap){return Math.max(0,cap-birds.length-pending.length);}
 function h83SpawnDecision(minute,next,slots){return slots>0&&minute>=next;}
 function h83Distance(x,z,p){return Math.hypot(x-p.x,z-p.z);}
-// v067.2u9: prove a continuous dry walking connection from the real Solavren
+// v067.3c: prove a continuous dry walking connection from the real Solavren
 // spawn using the loaded collision BVH. A floor hit alone is not a reachability test.
 // Incremental, bounded, conservative grid; no second copy of the island geometry.
 const H84_GRID=2.5,H84_NODE_CAP=2600,H84_EDGE_CAP=10400,H84_SITE_CAP=48,H84_SAMPLE=.25,H84_MAX_RISE=.16;
@@ -6542,7 +7316,7 @@ function h78Targets(){
  for(const b of h74Birds)rows.push({kind:'crandowz',id:b.id,name:b.id,role:'Wildlife'});
  return rows;
 }
-// v067.2u9: one melee resolver for player, citizens and wildlife.
+// v067.3c: one melee resolver for player, citizens and wildlife.
 // Animation, range/contact checks and persistent health are separate from death and harvesting.
 const H79_DURATION=540,H79_CONTACT=150,H79_CONTACT_END=340,H79_COOLDOWN=850,H79_ENCOUNTER=9000,H79_ARC=Math.PI*35/180;
 const h79Stats={swings:0,hits:0,misses:0,blocked:0,depleted:0,flight:0,fight:0};
@@ -7027,7 +7801,7 @@ function townReady(){
       engine:'Dedicated movement planner / authoritative E.3 physics / Phase F exact NPC meshes',exactCreatorGeometry:true,streaming:h16Usage()}),
     resetResidents:()=>{for(const id of [...townNPCs.keys()])townRemove(id);return true;}
   };
-  h42Install();h34Start();h47Locate();h49InstallTap();h79Install();h109Install();h111Install();h111InstallButton();h73Scan();h106AuditStart();h108AuditStart();
+  h42Install();h34Start();h47Locate();h49InstallTap();h79Install();h109Install();h119Install();h111Install();h111InstallButton();h121Install();h73Scan();h106AuditStart();h108AuditStart();
   townEmit('ready',{version:TOWN_API_VERSION,engine:'E.3',player:'Neutral (Intersex) · 18 Kimah'});
 }
 </script>
