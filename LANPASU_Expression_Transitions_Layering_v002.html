@@ -1,0 +1,69 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LANPASU — Expression Transitions & Layering v002</title><body style="background:#ede7dc;color:#343d32;font:16px system-ui;padding:24px"><h2>LANPASU · Expression transitions &amp; layering</h2><p id="status">Loading original character and shared atlas…</p><script>const patch=function patch(s){
+ const rep=(a,b)=>{if(!s.includes(a))throw Error("Incompatible base: "+a.slice(0,100));s=s.replace(a,b)};
+ rep("Universal character compatibility v001","Expression transitions & layering v001");
+ rep("<h1>Universal character compatibility</h1>","<h1>Expression transitions &amp; layering</h1>");
+ rep("v001 · Standalone compatibility lab · original 16-expression atlas","v001 · Standalone transition lab · original 16-expression atlas");
+ rep('<label>Foundation<select',`<label>Second visible layer<select id="extra"><option value="none">None</option></select></label><label>Second intensity<input id="extraStrength" type="range" min="0" max="1" step=".05" value=".65"></label><label>Third visible layer<select id="extra2"><option value="none">None</option></select></label><label>Third intensity<input id="extra2Strength" type="range" min="0" max="1" step=".05" value=".65"></label><label>Blend duration<select id="blendTime"><option value="180">Quick · 180 ms</option><option value="450" selected>Natural · 450 ms</option><option value="900">Slow · 900 ms</option></select></label><label>Layer examples<select id="combo"><option value="custom">Choose example</option><option value="warm">Blush + tears</option><option value="tired">Tired + sweat</option><option value="tense">Tension + sweat + sigh</option><option value="neutral">Fade to neutral</option></select></label><div class="note" id="mixStatus" aria-live="off">Preparing layer mixer…</div><label>Foundation<select`);
+ rep("$('effect').value='Blush_Soft';",`$('effect').value='Blush_Soft';for(let id of ['extra','extra2'])for(let a of D.atlas.assets){let o=document.createElement('option');o.value=a.id;o.textContent=a.id.replaceAll('_',' ');$(id).append(o)}
+ const family=id=>id.startsWith('Blush')?'blush':id.startsWith('Sweat')?'sweat':id.startsWith('Tear')?'tears':id.startsWith('Tension')?'tension':id==='Tired_Shadow'?'tired':'symbol';
+ const assets=new Map(D.atlas.assets.map(a=>[a.id,a]));
+ const mix={from:{Blush_Soft:.85},to:{Blush_Soft:.85},start:0,duration:0};
+ function desired(){let groups=new Map();for(let [id,str] of [['effect','intensity'],['extra','extraStrength'],['extra2','extra2Strength']]){let name=$(id).value,v=+$(str).value;if(assets.has(name)&&v>0)groups.set(family(name),[name,v]);}return Object.fromEntries(groups.values());}
+ function sampled(now){let p=mix.duration?Math.max(0,Math.min(1,(now-mix.start)/mix.duration)):1,e=p*p*(3-2*p),result={};for(let id of new Set([...Object.keys(mix.from),...Object.keys(mix.to)])){let a=mix.from[id]||0,b=mix.to[id]||0,v=a+(b-a)*e;if(v>.001)result[id]=v;}return result;}
+ function retarget(){let now=performance.now();mix.from=sampled(now);mix.to=desired();mix.start=now;mix.duration=+$('blendTime').value;render(now);}
+ $('combo').onchange=()=>{let c={warm:['Blush_Soft','Tear_Bead','none'],tired:['Tired_Shadow','Sweat_Single','none'],tense:['Tension_Lines','Sweat_Single','Sigh_Puff'],neutral:['none','none','none']}[$('combo').value];if(c){['effect','extra','extra2'].forEach((id,i)=>$(id).value=c[i]);retarget()}};
+ `);
+ rep("function render(t=0){if(!ready)return;",`function render(t=performance.now()){if(raf){cancelAnimationFrame(raf);raf=0}if(!ready)return;`);
+ let start=s.indexOf(" let a=D.atlas.assets.find(x=>x.id===$('effect').value)"),end=s.indexOf("base=[1,3,5]",start);
+ if(start<0||end<0)throw Error("missing renderer declaration");
+ s=s.slice(0,start)+` let values=sampled(t),mixing=t<mix.start+mix.duration,shown=!$('pov').checked;let layers=shown?Object.entries(values).map(([id,strength])=>{let a=assets.get(id),sel=a.kind!=='head_sprite'?a.anchors.map(k=>anchors[k]).filter(Boolean):[];if(id.startsWith('Sweat'))sel=sel.slice(0,1);return {a,strength,sel,rect:a.atlasRect_xywh_px,sz:a.croppedProposedWidthHeight_meshLocal.map((x,i)=>x*fit[i]),pi:a.croppedPivotUV_topLeft}}):[];layers.sort((x,y)=>({surface_mask:0,surface_sprite:1,head_sprite:2}[x.a.kind]-{surface_mask:0,surface_sprite:1,head_sprite:2}[y.a.kind]));let surface=layers.filter(l=>l.sel.length),sprites=layers.filter(l=>l.a.kind==='head_sprite'),`+s.slice(end);
+ rep("if(m.skin&&sel.length){","if(m.skin&&surface.length){");
+ rep("for(let an of sel){let d=","for(let {a,strength,sel,rect,sz,pi} of surface)for(let an of sel){let d=");
+ rep("if(visible&&a.kind==='head_sprite'){","for(let {a,strength,rect,sz,pi} of sprites){");
+ start=s.indexOf(" ctx.putImageData(img,0,0);$('status').textContent=");end=s.indexOf("\n for(let id of ['age'",start);
+ if(start<0||end<0)throw Error("missing renderer footer");
+ s=s.slice(0,start)+` ctx.putImageData(img,0,0);$('status').textContent=(shown?layers.length+' visible layers':'Own POV · hidden')+' • '+(mixing?'blending':'settled')+' • adaptive fit '+fit.map(x=>x.toFixed(2)).join(' × ')+' • CPU preview';$('mixStatus').textContent=Object.entries(values).map(([id,v])=>id.replaceAll('_',' ')+' '+Math.round(v*100)+'%').join(' · ')||'Neutral';if(running||mixing)raf=requestAnimationFrame(render)}
+ `+s.slice(end);
+ rep("for(let id of ['effect','intensity','turn','tilt','clearance','pov'])",`for(let id of ['effect','intensity','extra','extraStrength','extra2','extra2Strength'])$(id).addEventListener('input',()=>{$('combo').value='custom';retarget()});for(let id of ['turn','tilt','clearance','pov'])`);
+ rep("ready:()=>ready,fit:()=>fit,sweep","ready:()=>ready,fit:()=>fit,sweep,mixer:()=>({current:sampled(performance.now()),target:{...mix.to}})");
+ return s;
+};const cartoon=function cartoon(s){
+ const rep=(a,b)=>{if(!s.includes(a))throw Error("Incompatible base: "+a.slice(0,120));s=s.replace(a,b)};
+ rep('Expression transitions & layering v001','Expression transitions & layering v002');
+ rep('v001 · Standalone transition lab','v002 · Cartoon entrances & exits');
+ rep('Natural · 450 ms','Cartoon · 450 ms');
+ rep('<label>Layer examples<select',`<label>Transition style<select id="style"><option value="auto">Automatic · by expression</option><option value="pop">Pop / bounce</option><option value="wobble">Wobble / wiggle</option><option value="shake">Shake</option><option value="plop">Plop / drop</option><option value="swash">Swash / sweep</option><option value="bloom">Soft bloom</option></select></label><label>Layer examples<select`);
+ rep('<option value="custom">Choose example</option>',`<option value="custom">Choose example</option><option value="surprise">Surprise · pop!</option><option value="anger">Anger · shake!</option><option value="confused">Confusion · wiggle</option><option value="sweat">Sweat · plop</option><option value="sigh">Sigh · swash</option>`);
+ rep('<div class="note" id="mixStatus"',`<button type="button" id="replay">Replay entrance</button><button type="button" id="exitAll">Test exit</button><div class="note" id="mixStatus"`);
+ const start=s.indexOf(" const mix={from:"),end=s.indexOf(" function retarget()",start),end2=s.indexOf(" $('combo').onchange=",end);
+ if(start<0||end<0||end2<0)throw Error("missing mixer");
+ const desired=s.slice(s.indexOf(" function desired()",start),s.indexOf(" function sampled(",start));
+ s=s.slice(0,start)+` const mix={to:{Blush_Soft:.85},tracks:new Map(),start:0,duration:0};
+ ${desired}
+ const neutralPose={x:0,y:0,sx:1,sy:1,r:0,alpha:1};
+ const lerp=(a,b,p)=>a+(b-a)*p;
+ function styleFor(id){let chosen=$('style').value;if(chosen!=='auto')return chosen;if(id==='Surprise_Rays'||id==='Excitement_Sparkles')return 'pop';if(id==='Anger_Mark'||id==='Tension_Lines')return 'shake';if(id==='Confusion_Curl')return 'wobble';if(id.startsWith('Sweat')||id.startsWith('Tear'))return 'plop';if(id==='Sigh_Puff'||id==='Drowsiness_Zzz')return 'swash';return 'bloom';}
+ function endpoint(style,exit){switch(style){case 'pop':return {x:0,y:exit?-.08:0,sx:.24,sy:.24,r:0,alpha:0};case 'wobble':return {x:exit?.17:-.17,y:0,sx:.63,sy:.63,r:exit?.30:-.30,alpha:0};case 'shake':return {x:exit?.13:-.13,y:0,sx:.72,sy:.72,r:0,alpha:0};case 'plop':return {x:0,y:exit?-.48:.48,sx:.68,sy:1.18,r:0,alpha:0};case 'swash':return {x:exit?.75:-.55,y:exit?.28:-.12,sx:.62,sy:.86,r:exit?.28:-.28,alpha:0};default:return {x:0,y:0,sx:.72,sy:.72,r:0,alpha:0};}}
+ function poseOf(track,now){if(!track)return {...neutralPose,strength:0};let p=Math.max(0,Math.min(1,(now-track.start)/Math.max(1,track.duration))),q=1-Math.pow(1-p,3),a=track.from,b=track.to;let z={};for(let key of Object.keys(neutralPose))z[key]=lerp(a[key],b[key],q);z.strength=lerp(a.strength,b.strength,q);if(p>0&&p<1&&track.motion){let wave=Math.sin(2.5*Math.PI*p)*(1-p),v=Math.sin(5*Math.PI*p)*(1-p),dir=track.exit?-1:1;
+ switch(track.style){case 'pop':z.sx+=dir*.72*wave;z.sy+=dir*.72*wave;break;case 'wobble':z.r+=.70*v;z.x+=.15*v;z.sx+=.12*wave;z.sy-=.10*wave;break;case 'shake':z.x+=.34*Math.sin(8*Math.PI*p)*(1-p);z.r+=.19*v;break;case 'plop':z.y-=dir*.25*wave;z.sx+=.42*wave;z.sy-=.30*wave;break;case 'swash':z.r+=.28*wave;z.sx+=.30*wave;z.sy-=.12*wave;break;case 'bloom':z.sx+=.12*wave;z.sy+=.12*wave;break;}}
+ z.sx=Math.max(.10,z.sx);z.sy=Math.max(.10,z.sy);return z;}
+ function sampled(now){let result={};for(let [id,tr] of mix.tracks){let p=poseOf(tr,now);if(p.alpha*p.strength>.001)result[id]=p.alpha*p.strength;}return result;}
+ function retarget(now=performance.now(),replay=false){let target=desired();for(let id of new Set([...mix.tracks.keys(),...Object.keys(target)])){let old=mix.tracks.get(id),next=target[id]||0,oldGoal=old?.goal||0;if(!replay&&next===oldGoal)continue;if(replay&&!next)continue;let style=styleFor(id),entry=next>0&&(oldGoal===0||replay),exit=next===0,from=entry&&(!old||replay)?{...endpoint(style,false),strength:next}:poseOf(old,now),to=exit?{...endpoint(style,true),strength:from.strength}:{...neutralPose,strength:next};let duration=+$('blendTime').value;if(exit)duration=Math.round(duration*.65);mix.tracks.set(id,{from,to,start:now,duration,goal:next,style,motion:entry||exit,exit});}mix.to=target;mix.start=now;mix.duration=+$('blendTime').value;render(now);}
+ mix.tracks.set('Blush_Soft',{from:{...neutralPose,strength:.85},to:{...neutralPose,strength:.85},start:0,duration:1,goal:.85});
+ $('replay').onclick=()=>retarget(performance.now(),true);
+ $('exitAll').onclick=()=>{for(let id of ['effect','extra','extra2'])$(id).value='none';$('combo').value='custom';retarget()};
+ `+s.slice(end2);
+ rep("let c={warm:","let c={surprise:['Surprise_Rays','none','none'],anger:['Anger_Mark','none','none'],confused:['Confusion_Curl','none','none'],sweat:['Sweat_Single','none','none'],sigh:['Sigh_Puff','none','none'],warm:");
+ rep("let values=sampled(t),mixing=t<mix.start+mix.duration,shown=","let values=sampled(t),mixing=[...mix.tracks.values()].some(tr=>t<tr.start+tr.duration),shown=");
+ rep("return {a,strength,sel,rect:", "let pose=poseOf(mix.tracks.get(id),t);return {a,strength,sel,pose,rect:");
+ rep("for(let {a,strength,sel,rect,sz,pi} of surface)for(let an of sel){let d=A.sub(pos,an.p),s=A.dot(d,an.right)/sz[0]+pi[0],tt=pi[1]-A.dot(d,an.up)/sz[1],nd=A.dot(n,an.n);",`for(let {a,strength,sel,rect,sz,pi,pose} of surface)for(let an of sel){let d=A.sub(pos,an.p),dx=A.dot(d,an.right)/sz[0]-pose.x,dy=A.dot(d,an.up)/sz[1]-pose.y,co=Math.cos(pose.r),si=Math.sin(pose.r),s=(co*dx+si*dy)/pose.sx+pi[0],tt=pi[1]-(-si*dx+co*dy)/pose.sy,nd=A.dot(n,an.n);`);
+ rep("for(let {a,strength,rect,sz,pi} of sprites){","for(let {a,strength,rect,sz,pi,pose} of sprites){");
+ rep("q=project(center),ww=sz[0]*k,hh=sz[1]*k,xx=q[0]-pi[0]*ww,yy=q[1]-pi[1]*hh;for(let y=Math.max(0,Math.floor(yy));y<Math.min(H,yy+hh);y++)for(let x=Math.max(0,Math.floor(xx));x<Math.min(W,xx+ww);x++){let s=(x+.5-xx)/ww,tt=(y+.5-yy)/hh;",`q=project(center),ww=sz[0]*k,hh=sz[1]*k,ox=q[0]+pose.x*ww,oy=q[1]-pose.y*hh,co=Math.cos(pose.r),si=Math.sin(pose.r),radius=Math.hypot(ww*pose.sx,hh*pose.sy);for(let y=Math.max(0,Math.floor(oy-radius));y<Math.min(H,oy+radius);y++)for(let x=Math.max(0,Math.floor(ox-radius));x<Math.min(W,ox+radius);x++){let dx=x+.5-ox,dy=oy-y-.5,s=(co*dx+si*dy)/(ww*pose.sx)+pi[0],tt=pi[1]-(-si*dx+co*dy)/(hh*pose.sy);`);
+ rep("mixing?'blending':'settled'","mixing?'cartoon transition':'settled · still'");
+ rep("mixer:()=>({current:sampled(performance.now()),target:{...mix.to}})","mixer:()=>({current:sampled(performance.now()),target:{...mix.to},poses:Object.fromEntries([...mix.tracks].map(([id,tr])=>[id,poseOf(tr,performance.now())]))})");
+ // Fix reset state, avoid outdated target when defaults are restored.
+ rep("$('intensity').value=.85;update()};","$('intensity').value=.85;$('effect').value='Blush_Soft';$('extra').value='none';$('extra2').value='none';$('style').value='auto';$('combo').value='custom';retarget();update()};");
+ // Pixel cost reduction for animated frames while retaining full quality on final still.
+ rep("let W=Math.max(1,Math.min(640,cv.clientWidth)),H=Math.max(1,Math.min(480,cv.clientHeight));","let moving=[...mix.tracks.values()].some(tr=>t<tr.start+tr.duration),resolution=moving?.72:1,W=Math.max(1,Math.round(Math.min(640,cv.clientWidth)*resolution)),H=Math.max(1,Math.round(Math.min(480,cv.clientHeight)*resolution));");
+ return s;
+};(async()=>{try{const chunks=await Promise.all(Array.from({length:17},(_,i)=>fetch('expression_compat_v001/part'+String(i).padStart(2,'0')+'.txt').then(r=>{if(!r.ok)throw Error('Asset '+i+' returned '+r.status);return r.text()})));let next=cartoon(patch(chunks.join('')));document.open();document.write(next);document.close()}catch(e){document.getElementById('status').textContent='Unable to load test: '+e.message+'. Refresh to retry.'}})();</script></body></html>
