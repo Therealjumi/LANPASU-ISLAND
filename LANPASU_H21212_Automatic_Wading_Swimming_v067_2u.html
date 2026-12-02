@@ -1785,7 +1785,7 @@ $('diagClose').onclick=()=>{$('diagBox').style.display='none'};
   try{
    const q=activeAPI()?.waterDepth?.();const el=$('h104Readout');if(!q){el.textContent='Waiting for game';return null;}
    const fmt=v=>v==null?'not measured':v.toFixed(3)+' m';
-   el.textContent=q.state.replaceAll('-',' ')+'\nWater type: '+(q.waterKind||'none')+' · '+(q.depthBand||'—')+'\nSurface: '+fmt(q.surfaceY)+' · Bottom: '+fmt(q.floorY)+'\nDepth: '+fmt(q.depthMeters)+' · Feet immersion: '+fmt(q.immersionMeters)+'\n'+(q.waterMesh||q.reason||'')+'\nEntry support: '+(q.waterMovement?.mode||'—')+' · Recoveries: '+(q.legacyRecoveryCount??'—');
+   el.textContent=q.state.replaceAll('-',' ')+'\nWater type: '+(q.waterKind||'none')+' · '+(q.depthBand||'—')+'\nSurface: '+fmt(q.surfaceY)+' · Bottom: '+fmt(q.floorY)+'\nDepth: '+fmt(q.depthMeters)+' · Feet immersion: '+fmt(q.immersionMeters)+'\n'+(q.waterMesh||q.reason||'')+'\nMovement: '+(q.waterMovement?.mode||'—')+' · Recoveries: '+(q.legacyRecoveryCount??'—')+'\nMap audit: '+(q.waterMovement?.mapAudit?.status||'—')+' · '+(q.waterMovement?.mapAudit?.samples??'—')+' samples'+(q.waterMovement?.mapAudit?.areas||[]).map(a=>'\n'+a.name+': shallow '+a.shallow+' · deep '+a.deep+' · unknown '+a.unknown).join('');
    return q;
   }catch(e){$('h104Readout').textContent='Water probe unavailable: '+String(e?.message||e);return null;}
  }
@@ -5192,10 +5192,10 @@ function h73CaptureWater(root){h73Water=[];root.traverse(o=>{if(o.isMesh){const 
   if(mode==='swimming'){
    const target=h106FloatY(c,eye),old=foot.clone();
    // Collision-tested lift; never pass through a ceiling or wall.
-   if(foot.y<target){
-    foot.y=Math.min(target,foot.y+Math.max(.025,dt*6));
+   if(Math.abs(foot.y-target)>.015){
+    const delta=target-foot.y;foot.y+=Math.sign(delta)*Math.min(Math.abs(delta),dt*(delta>0?5:2.4));
     const hit=solveCapsule();
-    if(hit.ceiling||Math.hypot(foot.x-old.x,foot.z-old.z)>.04||foot.y<old.y-.015){foot.copy(old);h106Stats.blocked++;return false;}
+    if(hit.ceiling||Math.hypot(foot.x-old.x,foot.z-old.z)>.04||Math.abs(foot.y-(old.y+Math.sign(delta)*Math.min(Math.abs(delta),dt*(delta>0?5:2.4))))>.065){foot.copy(old);h106Stats.blocked++;return false;}
    }
    velocityY=0;grounded=true;fallTime=0;b3Transit=null;jumpBuffer=0;coyote=0;jumpPhase='none';
    h106Mode=moveVelocity.lengthSq()>.01?'swimming':'treading';h106Stats.swimFrames++;
@@ -5219,8 +5219,10 @@ function h73CaptureWater(root){h73Water=[];root.traverse(o=>{if(o.isMesh){const 
    const q=h106Column(end);
    if(q&&h106ModeFor(q.depth,eye,before)!=='dry'){
     const next=h106ModeFor(q.depth,eye,before);
-    end.y=next==='swimming'?h106FloatY(q,eye):(q.floor??p.y)+.006;
-    if(Math.abs(end.y-p.y)>.43||!h50Sweep(p,end,true)||h24BodyBlocked(p,end,n))return false;
+    const target=next==='swimming'?h106FloatY(q,eye):(q.floor??p.y)+.006;
+    const vertical=target-p.y;
+    end.y=p.y+Math.sign(vertical)*Math.min(Math.abs(vertical),Math.max(.045,Math.hypot(dx,dz)*1.4));
+    if(!h50Sweep(p,end,true)||h24BodyBlocked(p,end,n))return false;
     p.copy(end);n.groundY=p.y;n.h106Mode=next;n.h50Step=null;h37GridSync(n);h106Stats.npcWaterSteps++;return true;
    }
    // Leave by a real reachable dry floor, not a teleport onto a dock.
@@ -5266,9 +5268,11 @@ function h73CaptureWater(root){h73Water=[];root.traverse(o=>{if(o.isMesh){const 
   h106AuditRunning=true;const areas=h104Surfaces.map(q=>({name:q.name,kind:q.kind,box:q.box})),jobs=[],result={status:'scanning',waterfallsExcluded:h104Falls,areas:[]};
   function add(name,kind,samples){const rec={name,kind,shallow:0,deep:0,dry:0,unknown:0,minDepth:null,maxDepth:null};result.areas.push(rec);for(const p of samples)jobs.push({rec,p});}
   for(const q of areas){const samples=[];for(let i=0;i<=8;i++)for(let j=0;j<=8;j++)samples.push(new V(q.box.min.x+(q.box.max.x-q.box.min.x)*i/8,q.box.max.y,q.box.min.z+(q.box.max.z-q.box.min.z)*j/8));add(q.name,q.kind,samples);}
-  const b=h73Bounds;const ocean=[];for(let i=0;i<=64;i++)for(let j=0;j<=64;j++)ocean.push(new V(b.min.x-8+(b.max.x-b.min.x+16)*i/64,oceanMesh.position.y,b.min.z-8+(b.max.z-b.min.z+16)*j/64));add('Ocean around full island','ocean',ocean);
+  const b=h73Bounds;const ocean=[];for(let i=0;i<=96;i++)for(let j=0;j<=96;j++)ocean.push(new V(b.min.x-8+(b.max.x-b.min.x+16)*i/96,oceanMesh.position.y,b.min.z-8+(b.max.z-b.min.z+16)*j/96));add('Ocean around full island','ocean',ocean);
   h106Audit=result;let at=0;
-  function tick(){const start=performance.now();while(at<jobs.length&&performance.now()-start<3){const {rec,p}=jobs[at++],c=h106Column(p);if(!c||c.surface.kind!==rec.kind||(rec.kind!=='ocean'&&c.surface.name!==rec.name)){rec.dry++;continue;}
+  function tick(){const start=performance.now();while(at<jobs.length&&performance.now()-start<3){const {rec,p}=jobs[at++];
+   if(rec.kind==='ocean'){const top=h73Bounds.max.y+3,land=cast(new V(p.x,top,p.z),h104Down,top-p.y+.02);if(land&&land.point.y>p.y+.035){rec.dry++;continue;}}
+   const c=h106Column(p);if(!c||c.surface.kind!==rec.kind||(rec.kind!=='ocean'&&c.surface.name!==rec.name)){rec.dry++;continue;}
    if(c.depth===null){rec.unknown++;continue;}if(c.depth<=H106.entry){rec.dry++;continue;}
    rec.minDepth=rec.minDepth===null?c.depth:Math.min(rec.minDepth,c.depth);rec.maxDepth=rec.maxDepth===null?c.depth:Math.max(rec.maxDepth,c.depth);if(c.depth<=.60)rec.shallow++;else rec.deep++;
   }if(at<jobs.length){setTimeout(tick,25);return;}result.status='sampled';result.samples=jobs.length;h106AuditRunning=false;}
