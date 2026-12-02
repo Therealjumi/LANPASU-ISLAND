@@ -5444,7 +5444,7 @@ function h73CaptureWater(root){h73Water=[];root.traverse(o=>{if(o.isMesh){const 
  // follow collision-checked banks instead of trying to walk along the seabed.
  const H109={grid:1.25,maxNodes:2600,maxRange:95,up:2.8,down:1.8,swim:1.55,wade:1.05};
  const h109Stats={steps:0,raised:0,blocked:0,dryTransitions:0,routeAttempts:0,routeFound:0};
- let h109Route=null,h109Search=null,h109Status='idle',h109Button=null,h109LastProgress=0,h109LastMove=0,h109LastBlockedProbe=0,h109LastReason=null;
+ let h109Route=null,h109Search=null,h109Status='idle',h109Button=null,h109LastProgress=0,h109LastMove=0,h109LastBlockedProbe=0,h109LastReason=null,h109ExitIntent=null;
  function h109TargetY(surface,depth,floor,eye){
   // Maintain head and shoulders above water; do not drag feet along a deep bed.
   const immersion=Math.max(.28,Math.min(.86,eye*.54));
@@ -5482,7 +5482,7 @@ function h73CaptureWater(root){h73Water=[];root.traverse(o=>{if(o.isMesh){const 
  }
  function h109Stop(reason='cancelled'){
   if(h109Search)h109Search.cancelled=true;
-  h109Search=null;h109Route=null;h109Status=reason;
+  h109Search=null;h109Route=null;h109Status=reason;h109ExitIntent=null;
  }
  function h109BeginSearch(){
   const c=h106Column(foot);if(!h108Contact(c,foot.y)||h109Search)return false;
@@ -5522,7 +5522,11 @@ function h73CaptureWater(root){h73Water=[];root.traverse(o=>{if(o.isMesh){const 
   setTimeout(tick,25);return true;
  }
  function h109Move(dt,mx,mz){
-  const c=h106Column(foot);if(!h108Contact(c,foot.y)){if(h109Route){h109Route=null;h109Status='reached land';}return false;}
+  let c=h106Column(foot);if(!h108Contact(c,foot.y)){
+   const exit=h109ExitIntent;
+   if(exit&&Math.hypot(foot.x-exit.origin.x,foot.z-exit.origin.z)<.65&&Math.abs(foot.y-exit.surface.y)<.55){c=exit.column;}
+   else {h109ExitIntent=null;h108Touch=false;if(h109Route){h109Route=null;h109Status='left water contact';}return false;}
+  }
   if(townPlayer&&(townPlayer.h61Meal||h79HumanDepleted(townPlayer)||h81Rising(townPlayer))||h47Conversation){mx=0;mz=0;}
   updateInput(mx,mz);
   const manual=new V(input.x,0,input.y).applyAxisAngle(UP,cameraYaw),mag=Math.min(1,manual.length());
@@ -5531,7 +5535,7 @@ function h73CaptureWater(root){h73Water=[];root.traverse(o=>{if(o.isMesh){const 
   if(mag<.08&&h109Route?.follow){
    const r=h109Route;let goal=new V(...r.points[r.index]),d=Math.hypot(goal.x-foot.x,goal.z-foot.z);
    while(d<.085&&r.index<r.points.length-1){goal=new V(...r.points[++r.index]);d=Math.hypot(goal.x-foot.x,goal.z-foot.z);}
-   if(d<.085&&r.index===r.points.length-1){h109Stop('shore reached');}
+   if(d<.085&&r.index===r.points.length-1){if(Math.abs(goal.y-foot.y)<.05){h109Stop('shore reached');}else{const vertical=goal.y-foot.y,next=foot.clone();next.y+=Math.sign(vertical)*Math.min(Math.abs(vertical),H109.up*dt);if(h109Clear(foot,next)){foot.copy(next);h109LastProgress=performance.now();}}}
    else {dir.set(goal.x-foot.x,0,goal.z-foot.z);strength=1;}
   }
   if(dir.lengthSq()>1e-7)dir.normalize();else strength=0;
@@ -5541,6 +5545,7 @@ function h73CaptureWater(root){h73Water=[];root.traverse(o=>{if(o.isMesh){const 
   const desired=h109TargetY(c.surface.y,c.depth,c.floor,eye);
   let q=distance>1e-6?h109Column(old.x+dir.x*distance,old.z+dir.z*distance,c.surface):null;
   const goalY=q?q.p.y:desired;
+  if(q?.dry)h109ExitIntent={origin:old.clone(),surface:{...c.surface},column:c};else if(q&&!q.dry)h109ExitIntent=null;
   // Rise before the horizontal move when the bed slopes upward. If the bank
   // is too high, remain afloat and try the original physical climb-out.
   const rise=goalY-old.y,vertical=Math.sign(rise)*Math.min(Math.abs(rise),dt*(rise>=0?H109.up:H109.down));
@@ -5551,7 +5556,7 @@ function h73CaptureWater(root){h73Water=[];root.traverse(o=>{if(o.isMesh){const 
    if(q.p.y>raised.y+.035||!h109Clear(raised,next)){h109Stats.blocked++;}
    else{foot.copy(next);h109LastProgress=performance.now();}
    if(q.dry&&Math.abs(foot.y-q.p.y)<.05&&Math.hypot(foot.x-q.p.x,foot.z-q.p.z)<.03){
-    foot.copy(q.p);grounded=true;h106Mode='dry';h108Touch=false;h106ColumnLast=null;h109Stats.dryTransitions++;
+    foot.copy(q.p);grounded=true;h106Mode='dry';h108Touch=false;h106ColumnLast=null;h109ExitIntent=null;h109Stats.dryTransitions++;
     if(h109Route)h109Stop('shore reached');velocityY=0;fallTime=0;return true;
    }
   }
