@@ -766,10 +766,10 @@ function notify(msg){$('toast').textContent=short(msg);$('toast').style.display=
 function showMeshProgress(msg){const p=$('avatarLivePill');p.textContent=msg;p.style.display='block';try{window.LANPASU_G27_STATUS(msg)}catch(e){}}
 function hideMeshProgress(){const p=$('avatarLivePill');p.style.display='none';}
 
-const H53_KEYS=new Set(['LANPASU_SOLAVREN_ISLAND_FOOD_STAFF_V1','LANPASU_SOLAVREN_WORKPLACES_V1']),h53Session=new Map();
+const H53_KEYS=new Set(['LANPASU_SOLAVREN_ISLAND_FOOD_STAFF_V1','LANPASU_SOLAVREN_WORKPLACES_V1','LANPASU_MELAYN_COMMUTE_V1']),h53Session=new Map();
 window.LANPASU_H53_CALIBRATION={
  read(key){if(!H53_KEYS.has(key))return null;if(h53Session.has(key))return h53Session.get(key);try{const v=localStorage.getItem(key);if(v!==null)return v;}catch(e){}try{return sessionStorage.getItem(key);}catch(e){return null;}},
- write(key,value){if(!H53_KEYS.has(key)||typeof value!=='string'||value.length>20000)return 'session';try{JSON.parse(value);}catch(e){return 'session';}h53Session.set(key,value);if(h35Testing())return 'session';try{localStorage.setItem(key,value);if(localStorage.getItem(key)===value){try{sessionStorage.removeItem(key);}catch(e){}return 'persistent';}}catch(e){}try{sessionStorage.setItem(key,value);if(sessionStorage.getItem(key)===value)return 'tab';}catch(e){}return 'session';},
+ write(key,value){if(!H53_KEYS.has(key)||typeof value!=='string'||value.length>(key==='LANPASU_MELAYN_COMMUTE_V1'?2500000:20000))return 'session';try{JSON.parse(value);}catch(e){return 'session';}h53Session.set(key,value);if(h35Testing())return 'session';try{localStorage.setItem(key,value);if(localStorage.getItem(key)===value){try{sessionStorage.removeItem(key);}catch(e){}return 'persistent';}}catch(e){}try{sessionStorage.setItem(key,value);if(sessionStorage.getItem(key)===value)return 'tab';}catch(e){}return 'session';},
  remove(key){if(!H53_KEYS.has(key))return false;h53Session.set(key,null);if(h35Testing())return true;let ok=true;try{localStorage.removeItem(key);}catch(e){ok=false;}try{sessionStorage.removeItem(key);}catch(e){ok=false;}return ok;}
 };
 
@@ -10830,7 +10830,7 @@ function h79Paint(now){
  const h167Journeys=new WeakMap(),h167Stats={replays:0,passed:0,detours:0,blocked:0,arrived:0};
  const h167IsMelayn=n=>!!n&&String((n.data.firstName+' '+n.data.lastName).trim()).toLowerCase()==='melayn siasi';
  function h167Worker(){const n=h47Worker();return h167IsMelayn(n)?n:null;}
- function h167Valid(q){return q?.schema===1&&typeof q.worker==='string'&&typeof q.bed==='string'&&Array.isArray(q.station)&&q.station.length===3&&q.station.every(Number.isFinite)&&Array.isArray(q.points)&&q.points.length>=2&&q.points.length<=H167_MAX&&q.points.every(v=>Array.isArray(v.p)&&v.p.length===3&&v.p.every(Number.isFinite));}
+ function h167Valid(q){return q?.schema===1&&typeof q.worker==='string'&&typeof q.bed==='string'&&Array.isArray(q.station)&&q.station.length===3&&q.station.every(Number.isFinite)&&Array.isArray(q.points)&&q.points.length>=2&&q.points.length<=H167_MAX&&q.points.every(v=>Array.isArray(v.p)&&v.p.length===3&&v.p.every(Number.isFinite))&&Array.isArray(q.anchors)&&q.anchors.length>=3&&q.anchors.length<=H167_MAX&&q.anchors.every(v=>Array.isArray(v)&&v.length===3&&v.every(Number.isFinite));}
  function h167Read(){if(!h167Loaded){h167Loaded=true;try{const q=JSON.parse(h53Read(H167_KEY)||'null');if(h167Valid(q))h167Route=q;}catch(e){}}return h167Route;}
  function h167Capture(mx=0,mz=0,force=false){const r=h167Recording;if(!r)return;const p=foot.toArray(),last=r.points.at(-1),t=performance.now()-r.start;
   const air=!grounded||jumpPhase==='prep'||jumpPhase==='flight',ground=!air&&!h108Touch&&!h152PlayerTransit&&!b3Transit;
@@ -10864,7 +10864,7 @@ function h79Paint(now){
   }
   return reply('Unknown route action.');
  }
- function h167Status(){const q=h167Read(),n=h167Worker(),j=n&&h167Journeys.get(n),bed=n&&h139Assigned(n);return {recording:!!h167Recording,saved:!!q,worker:n?.name||null,home:bed?.hut||null,waypoints:q?.anchors?.length||0,index:j?.index||0,stats:{...h167Stats},message:h167Recording?'Recording · '+h167Recording.points.length+' samples · walk to the staff post.':(h167Message|| (q?'Saved commute · '+q.anchors.length+' waypoints'+(j?' · replay '+Math.min(j.index,q.anchors.length)+'/'+q.anchors.length:''):'Start near Melayn’s home'+(bed?' ('+bed.hut+')':'')+' and walk to the food market staff post.'))};}
+ function h167Status(){const q=h167Read(),n=h167Worker(),j=n&&h167Journeys.get(n),bed=n&&h139Assigned(n);return {recording:!!h167Recording,saved:!!q,worker:n?.name||null,home:bed?.hut||null,waypoints:q?.anchors?.length||0,index:j?.index||0,stats:{...h167Stats},message:h167Recording?'Recording · '+h167Recording.points.length+' samples · walk to the staff post.':(q?'Saved commute · '+q.anchors.length+' waypoints'+(j?' · '+(j.done?'Arrived at work':'Replay '+Math.min(j.index,q.anchors.length)+'/'+q.anchors.length)+' · detours '+h167Stats.detours+' · blocks '+h167Stats.blocked:' · awaiting commute'):(h167Message||'Start near Melayn’s home'+(bed?' ('+bed.hut+')':'')+' and walk to the food market staff post.'))};}
  function h167Eligible(n){if(!h167IsMelayn(n))return false;const q=h167Read();return !!(q&&h167IsMelayn(n)&&h47IsWorker(n)&&h47Duty&&h47Station&&String(n.data.id)===q.worker&&h139Assigned(n)?.id===q.bed&&new V(...q.station).distanceTo(new V(...h47Station.xyz))<=.5);}
  function h167Journey(n){const q=h167Read();let j=h167Journeys.get(n);if(!j||j.epoch!==h47Epoch||j.rev!==h167Revision){const p=n.root.position;let index=0,score=Infinity;
    // Resume from a nearby recorded point if already along the commute; otherwise join its start.
