@@ -1,0 +1,185 @@
+{
+  "schema": "LANPASU_STANDALONE_HANDOFF_V1",
+  "date": "2026-12-03",
+  "status": "preserved for later integration; not installed in playable island",
+  "acceptedEntry": "power-library-v012a/index.mjs",
+  "dependencies": [
+    {
+      "path": "power-library-v012a/index.mjs",
+      "gitBlobSHA": "e5f2382065beebb129031ef27bb98be4e57916ac",
+      "bytes": 169
+    },
+    {
+      "path": "power-library-v012a/transparency.mjs",
+      "gitBlobSHA": "90b48007faeaed3277778c58eb2b3b9501562d29",
+      "bytes": 2596
+    },
+    {
+      "path": "power-library-v012a/visual-validation.json",
+      "gitBlobSHA": "bf0fc470622009ce756c6f2387e46c738a32035e",
+      "bytes": 5700
+    },
+    {
+      "path": "power-library-v012/index.mjs",
+      "gitBlobSHA": "bfd12efb70a3c6a746bee3cce25a0c50bd69b14f",
+      "bytes": 380
+    },
+    {
+      "path": "power-library-v012/runtime.mjs",
+      "gitBlobSHA": "65dc970d565d7aa37a48677a56ee1939491f2928",
+      "bytes": 5031
+    },
+    {
+      "path": "power-library-v012/headless-validation.json",
+      "gitBlobSHA": "0647c508e0c20b7f8a5bbfdc507b4acbeac18734",
+      "bytes": 8510
+    },
+    {
+      "path": "power-library-v010/combat.mjs",
+      "gitBlobSHA": "82db3a0959db8f690374f8ad5c5443c09e5b4df7",
+      "bytes": 51377
+    },
+    {
+      "path": "power-library-v010/validation.json",
+      "gitBlobSHA": "f320491eb843a14d9236430cb0797b7d438bd728",
+      "bytes": 33530
+    },
+    {
+      "path": "power-library-v007/casting.mjs",
+      "gitBlobSHA": "1b69d7ec9bf2e6c49da66ca64b0dc5f2081a2081",
+      "bytes": 6806
+    },
+    {
+      "path": "power-library-v007/effects.mjs",
+      "gitBlobSHA": "bfb3b6e2dd52fa03bda8194968b7c450c915c549",
+      "bytes": 576740
+    },
+    {
+      "path": "LANPASU_E3_Character_All32.glb.gz",
+      "gitBlobSHA": "d581bc42ba3c1dfc20a2f6c3931b2ac8f517f904",
+      "bytes": 11469552
+    },
+    {
+      "path": "LANPASU_Final_Power_System_Optimization_v012a.html",
+      "gitBlobSHA": "e94ab140f66df019faad67aa685cadc7cbc42057",
+      "bytes": 18132
+    },
+    {
+      "path": "LANPASU_Power_Visibility_Refinement_v012a.html",
+      "gitBlobSHA": "4f1ceaadb59f05fb8355258561fb49e83b10d950",
+      "bytes": 5689
+    },
+    {
+      "path": "LANPASU_Expanded_Universal_Compatibility_Validation_v011d.html",
+      "gitBlobSHA": "022a0822a7bb59b45ac985ebb18782c95c311f7f",
+      "bytes": 60536
+    },
+    {
+      "path": "power-library-v011/cache-reader.mjs",
+      "gitBlobSHA": "c5d15dd6d4d89c39e1441f5912cfdafaebf6a5ce",
+      "bytes": 6120
+    },
+    {
+      "path": "power-library-v011/creator-bridge.mjs",
+      "gitBlobSHA": "c7ae71150040eae39eb9d858b770763cc94e1e65",
+      "bytes": 14484
+    },
+    {
+      "path": "power-library-v011/original-creator-profiles.json",
+      "gitBlobSHA": "391ae1d1619c40b8a8f840980cb9b448886b3df7",
+      "bytes": 19901
+    },
+    {
+      "path": "LANPASU_F_FullCustomization_Core.html",
+      "gitBlobSHA": "cb5ff7680d3a2ac07cc6dad337005fcec68d6033",
+      "bytes": 11217077
+    },
+    {
+      "path": "LANPASU_F_FullCustomization_Manifest.json",
+      "gitBlobSHA": "20506423b069fffae363066c8f9675ba62b4ffdf",
+      "bytes": 19732
+    },
+    {
+      "path": "LANPASU_Final_Combat_Behavior_Validation_v010.html",
+      "gitBlobSHA": "f163eacc87bd3f5c58fc02af4d7048f5f8f3179f",
+      "bytes": 6115
+    },
+    {
+      "path": "LANPASU_Mastery_Differentiation_v009.html",
+      "gitBlobSHA": "f61fd6378f3f03cf03f72f739d6a0ddd857ab221",
+      "bytes": 685169
+    }
+  ],
+  "sourcePolicy": {
+    "name": "Gen33",
+    "seed": 2701,
+    "mastery": [
+      1,
+      100
+    ],
+    "mode": "differentiated",
+    "runtimeLearning": false,
+    "mechanicsLocked": true,
+    "weights": {
+      "grounding": 1,
+      "body_guard": 1.191,
+      "still_zone": 1,
+      "center_pull": 1.211,
+      "blinding_sparkles": 1,
+      "spark_burst": 1,
+      "restoring_touch": 1,
+      "empower": 1,
+      "distortion_pulse": 1,
+      "false_presence": 1,
+      "rush": 1,
+      "slip": 1,
+      "opportunity": 1,
+      "safety": 1,
+      "teamwork": 0.79,
+      "control": 0.65,
+      "mobility": 1,
+      "patience": 1
+    }
+  },
+  "accepted": {
+    "mechanicsAndOptimizationChecks": 49,
+    "sameRuntimeReplayChecks": 52,
+    "physicalNumericalCases": 23,
+    "physicalCaseBreakdown": {
+      "originalResidents": 8,
+      "syntheticVariants": 6,
+      "personalOutfits": 9
+    },
+    "animationEffectChecks": 2392,
+    "visualTransparency": {
+      "acceptedByUser": true,
+      "shieldShellMaxOpacity": 0.1,
+      "effectComponents": 41,
+      "decoyCharacterFullyOpaque": true
+    },
+    "deviceBenchmark": {
+      "source": "LANPASU_Power_Optimization_QA_v012.json",
+      "mode": "24 lightweight fighters in four separate arenas",
+      "durationSeconds": 60.013,
+      "casts": 304,
+      "droppedSteps": 0,
+      "slotsCreated": 1626,
+      "slotsReleased": 1626,
+      "cleanupPass": true,
+      "approxFPS": 60
+    }
+  },
+  "pending": [
+    "Six simultaneously rendered full E.3 reference rigs: test link supplied; no QA received or pass claimed.",
+    "Visual clothing deformation and occupational clothing; under-12 rig compatibility.",
+    "Full-world iPhone 16 performance, including 95-resident target.",
+    "Production integration: ownership/unlocks, actual world coordinates and navigation, HP/Knock/RIP, first/third-person controls, hostility, persistence, NPC decisions; do not transplant arena constraints.",
+    "Review original Blinding Sparkles brief stun against intended canon before integrating; do not silently change frozen engine."
+  ],
+  "preservation": "Keep listed source paths and their transitive creator assets during cleanup. Do not overwrite accepted files; new version for changes. Refer to existing assets rather than copying large binaries. Standalone work only.",
+  "nextStandaloneProposal": {
+    "name": "Universal Social & Physical Interaction Animation Library",
+    "status": "proposed, not yet started",
+    "scope": "Reusable one- and two-character interactions, body-relative contact alignment, consent/refusal, age/relationship eligibility, and handoff for future social/relationship engine. No main game changes."
+  }
+}
