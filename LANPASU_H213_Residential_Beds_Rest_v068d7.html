@@ -3132,7 +3132,7 @@ function h77Swept(from,to,other,r,ha,hb){
  if(h77Overlap(from,other,r,ha,hb)){
   if(!h77Overlap(to,other,r,ha,hb))return false;
   // Allow separation, reject deepening or crossing through an existing overlap.
-  return new2>=old2-1e-8||ax*dx+az*dz< -1e-8;
+  return new2<=old2+1e-8||ax*dx+az*dz< -1e-8;
  }
  if(len<1e-12)return false; // vertical physics remains owned by terrain controller
  const t=Math.max(lo,Math.min(hi,-(ax*dx+az*dz)/len));
@@ -4868,7 +4868,7 @@ function h63Intent(n){
  }
  if(a.phase!=='travel'){h157ReleaseMarket(n);return null;}
  const m=h63Market(n);if(!m.ok){h63Wait(n,a,m.reason,now,m.reason==='occupied'?1400:5000);return null;}
- if(!h157Market(n,now))return h54Idle();const move=h63Route(n,a,m,now);
+ if(!h157Market(n,now,m))return h54Idle();const move=h63Route(n,a,m,now);
  if(move?.arrived){h63Stats.arrivals++;h63Sale=n.data.id;h63NewAction(n,a,'buy');h63Set(n,a,'buying');a.retry=0;h63Submit(n,a,now);return h54Idle();}
  return move;
 }
@@ -5657,7 +5657,7 @@ function h34Logic(n,now,background){
  const nav=h157State(n),interval0=background?180:45;if(nav.lastLogic&&now-nav.lastLogic<interval0)return false;const elapsed0=nav.lastLogic?Math.min(.25,Math.max(.025,(now-nav.lastLogic)/1000)):.05;h157Visit(n,now,background);
  h106NPCSafety(n,now);
  if(!st.pending&&(nav.request||nav.refuge)&&h157Courtesy(n,now,elapsed0)){st.lastMotion=now;return true;}
- if(!st.pending&&nav.holdUntil>now){st.lastMotion=now;return true;}
+ if(!st.pending&&nav.holdUntil>now){n.mood='idle';st.lastMotion=now;return true;}
  if(h138NpcSleep(n,now)){h157Stats.homeVisits++;st.lastMotion=now;st.pending=null;return true;}
  if(!st.pending&&h157Exit(n,now,elapsed0)){st.lastMotion=now;return true;}
  if(h81Rising(n)){st.lastMotion=now;st.pending=null;return false;}
@@ -10164,7 +10164,7 @@ function h79Paint(now){
  // H157: adapt v068d6b reservation principles to continuous real-world motion.
  // This is a short-horizon coordinator, not the laboratory's omniscient grid planner.
  // Every actual movement still uses the existing E.3 BVH, capsule and entity sweeps.
- const h157Stats={logicVisits:0,backgroundVisits:0,homeVisits:0,physicalMoves:0,crowdWaits:0,crowdTimeouts:0,reservationWaits:0,requests:0,courtesyMoves:0,courtesyCompleted:0,courtesyRejected:0,staticBlocks:0,staticReplans:0,stalledJourneys:0,plannerDeferrals:0,logicErrors:0,marketAdmissions:0,marketWaits:0,exitJourneys:0,exitArrivals:0};
+ const h157Stats={logicVisits:0,backgroundVisits:0,homeVisits:0,physicalMoves:0,crowdWaits:0,crowdTimeouts:0,reservationWaits:0,requests:0,courtesyMoves:0,courtesyCompleted:0,courtesyRejected:0,staticBlocks:0,staticReplans:0,stalledJourneys:0,logicErrors:0,marketAdmissions:0,marketWaits:0,exitJourneys:0,exitArrivals:0};
  const h157States=new WeakMap(),h157Claims=new Map(),h157FoodQueue=new Map();
  let h157SweepAt=0,h157ProbeAt=0,h157Probes=0,h157MarketOwner=null,h157MarketAt=0;
  function h157State(n){let a=h157States.get(n);if(!a){a={last:'ready',reason:null,visits:0,background:0,moves:0,waits:0,courtesy:0,blocks:0,firstWait:0,lastProgress:0,blocker:null,lastPlan:0,request:null,refuge:null,history:[],lastLogic:0,lastHome:0,exit:null,watch:null};h157States.set(n,a);}return a;}
@@ -10203,7 +10203,7 @@ function h79Paint(now){
  // Keep static routing independent of transient bodies. The movement commit
  // remains body checked. This prevents a queue from becoming an imaginary wall.
  function h157Search(p,t,n,avoid=[],failures=0){const q=h98Start(p,t,null,avoid,failures);q.h157Resident=n;return q;}
- function h157Market(n,now){h157Sweep(now);let q=h157FoodQueue.get(n);if(!q){q={since:now,seen:now};h157FoodQueue.set(n,q);}q.seen=now;
+ function h157Market(n,now,m){h157Sweep(now);const p=n.root.position,b=m.ramp.bottom;if(h157MarketOwner!==n&&Math.hypot(p.x-b.x,p.z-b.z)>3.2){h157FoodQueue.delete(n);return true;}let q=h157FoodQueue.get(n);if(!q){q={since:now,seen:now};h157FoodQueue.set(n,q);}q.seen=now;
   if(h157MarketOwner&&h157MarketOwner!==n){h157Stats.marketWaits++;return false;}
   if(!h157MarketOwner){const first=[...h157FoodQueue].sort((a,b)=>a[1].since-b[1].since||String(a[0].data.id).localeCompare(String(b[0].data.id)))[0]?.[0];if(first!==n){h157Stats.marketWaits++;return false;}h157MarketOwner=n;h157MarketAt=now;h157Stats.marketAdmissions++;}
   return true;
@@ -10221,8 +10221,13 @@ function h79Paint(now){
   const g=j.path[0],dx=g.x-p.x,dz=g.z-p.z,l=Math.hypot(dx,dz);if(l<.015){j.path.shift();return true;}
   if(h24TryNPCStep(n,new V(dx/l,0,dz/l),Math.min(l,.085,elapsed*1.1))){n.mood='walk';n.root.rotation.y=Math.atan2(dx,dz);return true;}if(!h157Transient(n)){j.path=[];j.search=null;j.failures++;j.retry=now+500;}return true;
  }
- function h157Visit(n,now,background){const a=h157State(n);a.visits++;a.lastLogic=now;h157Stats.logicVisits++;if(background){a.background++;h157Stats.backgroundVisits++;}return a;}
- function h157Report(){return {version:'v068d7',scope:'live short-horizon reservations, courtesy requests, static route planning plus authoritative physical commits, market approach admission and verified hut exits; not full v068d6b grid-planner equivalence',stats:{...h157Stats},market:{owner:h157MarketOwner?.data.id||null,queue:[...h157FoodQueue].map(([n,q])=>({id:n.data.id,waitingMs:Math.round(performance.now()-q.since)}))},residents:[...townNPCs.values()].map(n=>{const a=h157State(n),p=n.root.position;return {id:n.data.id,name:n.name,goal:h157Goal(n),position:p.toArray(),last:a.last,reason:a.reason,logicVisits:a.visits,backgroundVisits:a.background,physicalMoves:a.moves,crowdWaits:a.waits,staticBlocks:a.blocks,courtesyCompleted:a.courtesy,secondsSinceMove:a.lastProgress?Math.round((performance.now()-a.lastProgress)/1000):null,homeReason:n.h138LastReason||null,homePhase:n.h138Sleep?.phase||null,foodPhase:n.h63Food?.phase||null,workPhase:n.h54Job?.stages?.[n.h54Job.index]?.kind||null};})};}
+ function h157Visit(n,now,background){const a=h157State(n);a.visits++;a.lastLogic=now;h157Stats.logicVisits++;if(background){a.background++;h157Stats.backgroundVisits++;}
+  if(now>=(a.monitorAt||0)){a.monitorAt=now+1800;const p=n.root.position,goal=h157Goal(n),old=a.watch,waiting=h157Transient(n)||h157FoodQueue.has(n)&&h157MarketOwner!==n;const j=n.h138Sleep||n.h63Food?.route||n.h54Job||a.exit;
+   if(!h157Active(n)||waiting||j?.search||j?.h152Search||j?.retry>now){a.watch=null;}
+   else if(!old||old.goal!==goal||p.distanceToSquared(old.p)>.16){a.watch={p:p.clone(),at:now,goal,reported:false};}
+   else if(!old.reported&&now-old.at>10000){old.reported=true;h157Stats.stalledJourneys++;a.stalled=(a.stalled||0)+1;a.reason='journey has not advanced for 10 seconds';if(j&&!n.h50Step&&!h34State(n).pending){j.path=[];j.search=null;if('h152Search'in j)j.h152Search=null;j.retry=now+350;h157Stats.staticReplans++;}}
+  }return a;}
+ function h157Report(){return {version:'v068d7',scope:'live short-horizon reservations, courtesy requests, static route planning plus authoritative physical commits, market approach admission and verified hut exits; not full v068d6b grid-planner equivalence',stats:{...h157Stats},market:{owner:h157MarketOwner?.data.id||null,queue:[...h157FoodQueue].map(([n,q])=>({id:n.data.id,waitingMs:Math.round(performance.now()-q.since)}))},residents:[...townNPCs.values()].map(n=>{const a=h157State(n),p=n.root.position;return {id:n.data.id,name:n.name,goal:h157Goal(n),position:p.toArray(),last:a.last,reason:a.reason,logicVisits:a.visits,backgroundVisits:a.background,physicalMoves:a.moves,crowdWaits:a.waits,staticBlocks:a.blocks,stalledJourneys:a.stalled||0,courtesyCompleted:a.courtesy,secondsSinceMove:a.lastProgress?Math.round((performance.now()-a.lastProgress)/1000):null,homeReason:n.h138LastReason||null,homePhase:n.h138Sleep?.phase||null,foodPhase:n.h63Food?.phase||null,workPhase:n.h54Job?.stages?.[n.h54Job.index]?.kind||null};})};}
 
 function townReady(){
   // Keep the original neutral player rig, E.3 controller, and all 32 animations unchanged.
