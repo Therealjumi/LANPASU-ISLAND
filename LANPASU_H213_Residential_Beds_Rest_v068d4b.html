@@ -5722,7 +5722,7 @@ function townUpdate(dt){
  if(!h34Playing()){h125Pause();return;}h125Paused=false;
  h16StreamTick(now);if(!h34Playing()){h125Pause();return;}h38Drain(now);
  for(const n of townNPCs.values()){if(h34Near(n)){const at=performance.now();h34Logic(n,now,false);h37Window.logicMs+=performance.now()-at;}const at=performance.now();h34Visual(n,now);h37Window.animationMs+=performance.now()-at;}
- h79Tick(now);h74Tick(elapsed,now);h121Tick(elapsed,now);h135BedTick(now);h137Tick(now);h127WorldTick(now);h82AimPaint();h79Paint(now);h109Paint();h111Paint();h38Dispatch();h152AuditTick(now);townLastSend+=elapsed;townPulse+=elapsed;townFrameCount++;
+ h79Tick(now);h74Tick(elapsed,now);h121Tick(elapsed,now);h135BedTick(now);h137Tick(now);h127WorldTick(now);h82AimPaint();h79Paint(now);h109Paint();h111Paint();h38Dispatch();h152AuditTick(now);h153CheckTick(now);townLastSend+=elapsed;townPulse+=elapsed;townFrameCount++;
  if(townPulse>4){townDiag('GAME: frames alive',townFrameCount+' frames / last '+townPulse.toFixed(1)+'s');townPulse=0;townFrameCount=0;}
  if(townLastSend>6){townLastSend=0;townEmit('pulse',{count:townNPCs.size});}
 }
@@ -7134,7 +7134,7 @@ function h116Face(x,z,y,up,down,wood=null){
  h116Ray.set(new V(x,y+up,z),h104Down);h116Ray.near=0;h116Ray.far=up+down;
  let best=null;
  for(const a of h116LocalSurfaces){
-  if(wood!==null&&a.wood!==wood||x<a.box.min.x||x>a.box.max.x||z<a.box.min.z||z>a.box.max.z||a.box.max.y<y-down||a.box.min.y>y+up)continue;
+  if(!a.o.visible||wood!==null&&a.wood!==wood||x<a.box.min.x||x>a.box.max.x||z<a.box.min.z||z>a.box.max.z||a.box.max.y<y-down||a.box.min.y>y+up)continue;
   const hit=h116Ray.intersectObject(a.o,false)[0];
   if(!hit||!hit.face||best&&hit.distance>=best.hit.distance)continue;
   const norm=hit.face.normal.clone().transformDirection(a.o.matrixWorld);
@@ -7217,7 +7217,7 @@ function h117CaptureRoute(){
     // Read every original named deck/stair level at this column. A topmost
     // ray alone can mistake an upper bath for the stairs below.
     for(const src of h116LocalSurfaces){
-     if(!src.wood||X<src.box.min.x||X>src.box.max.x||Z<src.box.min.z||Z>src.box.max.z)continue;
+     if(!src.o.visible||!src.wood||X<src.box.min.x||X>src.box.max.x||Z<src.box.min.z||Z>src.box.max.z)continue;
      h116Ray.set(new V(X,23,Z),h104Down);h116Ray.near=0;h116Ray.far=19;
      for(const hit of h116Ray.intersectObject(src.o,false)){
       if(!hit.face||hit.face.normal.clone().transformDirection(src.o.matrixWorld).y<MIN_GROUND)continue;
@@ -7555,7 +7555,8 @@ function h119Point(b,t,d,y){return b.upper?new V(b.cross+d,y,t):new V(t,y,b.cros
  const H153_STYLE={deck:0xc4a47c,rail:0xa58257,post:0x96704b,stone:0x9f9382,fascia:0x8a7055};
  const H153_MAIN=[[90.743,11.095,38.916],[93.928,12.565,38.647],[97.1,14.035,38.26],[99,14.917,38],[101.839,15.036,38.307],[102.502,13.573,40.686],[102,12.11,43.804],[102,11.283,46.984],[102,10.743150943396225,48.85],[102,10.363,50.164],[101.998,10.438,53.345],[101.955888433659,10.447082886857864,54]],H153_WEST=90.743,H153_SOUTH=54;
  const h153QA={status:'pending',source:'Original GLB node inventory and v068d3 route data',failureXYZ:[102.587,14.172,39.381],visualSources:[],collisionSources:[],removedVisualFaces:0,removedCollisionFaces:0,newTriangles:0,tests:[],errors:[],rollback:false};
- let h153VisualSources=[],h153Original=[],h153Ready=false,h153Built=[];
+ let h153VisualSources=[],h153Original=[],h153Ready=false,h153Built=[],h153CheckQueue=[],h153CheckAt=0;
+ function h153CheckTick(now){if(!h153CheckQueue.length||now-h153CheckAt<1200||!h136StartupComplete)return;h153CheckAt=now;const d=h153CheckQueue.shift();try{h153Check(d);}catch(e){h153QA.errors.push('check '+d.name+': '+String(e.message||e));}}
  function h153Kind(name,collision){
   const n=name.replace(/^COL_/,'');
   if(/^Solavren_to_Embravael_Springs_(Deck|Ramp|Rails|RailBarrier|Support)$/.test(n))return 'west';
@@ -7634,10 +7635,10 @@ function h119Point(b,t,d,y){return b.upper?new V(b.cross+d,y,t):new V(t,y,b.cros
    for(const q of h153VisualSources){const r=h153Partition(q.o,q.k,false,true);if(r)h153QA.removedVisualFaces+=r.count;}
    if(!h153QA.removedVisualFaces)throw Error('No original visual triangles replaced');
    for(const q of h153Built)h153Visualize(q);
-   h153QA.status='REBUILT: old local decks, rails and supports replaced';h153Original.length=0;
+   h153QA.status='REBUILT: old local decks, rails and supports replaced';h153Original.length=0;townDiag('EMBRAVAEL REBUILD',JSON.stringify({status:h153QA.status,removedVisualFaces:h153QA.removedVisualFaces,removedCollisionFaces:h153QA.removedCollisionFaces,newTriangles:h153QA.newTriangles}));
    // Record the physical results without silently swapping back to the
    // old broken appearance. These are diagnostics, not a claim of passing.
-   for(const q of h153Built){try{h153Check(q.d);}catch(e){h153QA.errors.push('check '+q.d.name+': '+String(e.message||e));}}
+   h153CheckQueue=h153Built.map(q=>q.d);
   }catch(e){
    h153QA.errors.push(String(e.message||e));for(const q of h153Built){h52RemoveExtra(q.entry);for(const m of q.meshes){scene.remove(m);m.geometry.dispose();m.material.dispose();}}for(const q of h153VisualSources){q.o.geometry=q.geometry;q.o.visible=q.visible;}
    h119Paths.clear();h112Paths.length=0;h119Report.built.length=0;h153QA.rollback=!!h52AddTriangles(h153Original,'Embravael_Technical_Rollback');h153QA.status='FAILED: installation error; '+(h153QA.rollback?'original restored':'collision restoration failed');
@@ -7859,7 +7860,7 @@ function h112Audit(){
  function h111RestoreWalkways(){
   h111ReportData.walkwayRepairs=[];
   for(const o of h111ApproachSources){
-   const g=o.geometry,pos=g.getAttribute('position'),idx=g.index,count=idx?idx.count:pos.count,vertices=[];
+   if(!o.visible)continue;const g=o.geometry,pos=g.getAttribute('position'),idx=g.index,count=idx?idx.count:pos.count,vertices=[];
    for(let i=0;i+2<count;i+=3){
     const ps=[0,1,2].map(k=>new V().fromBufferAttribute(pos,idx?idx.getX(i+k):i+k).applyMatrix4(o.matrixWorld));
     const [a,b,c]=ps,mid=a.clone().add(b).add(c).multiplyScalar(1/3);
