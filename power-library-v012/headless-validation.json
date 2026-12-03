@@ -1,0 +1,319 @@
+{
+  "version": "v012",
+  "scope": "Headless original v010 combat + unchanged v007 effect layouts + new renderer-neutral descriptor pool. Independent arenas, not one shared 48-fighter battle.",
+  "runtimeLearning": false,
+  "mechanicsLocked": true,
+  "checks": [
+    {
+      "name": "Grounding: 90% forced resistance; voluntary and damage unchanged",
+      "pass": true
+    },
+    {
+      "name": "Body Guard: absorbs, overflows, does not block locomotion, expires",
+      "pass": true
+    },
+    {
+      "name": "Body Guard: swept shell intercept before body",
+      "pass": true
+    },
+    {
+      "name": "Still Zone: hostile half, allied normal, fixed location and expiry",
+      "pass": true
+    },
+    {
+      "name": "Still Zone + Rush and Slip: neither bypasses slow",
+      "pass": true
+    },
+    {
+      "name": "Center Pull: inward, cap, allies unaffected, no HP/stun",
+      "pass": true
+    },
+    {
+      "name": "Blinding Sparkles: cone, distinct timers, stale observation, movement and cast after stun",
+      "pass": true
+    },
+    {
+      "name": "Spark Burst: travel, one 20 HP hit, miss and cooldown",
+      "pass": true
+    },
+    {
+      "name": "Restoring Touch: +25, cap, no remote or Knock recovery, one contact",
+      "pass": true
+    },
+    {
+      "name": "Empower: +35% once; miss preserves; no stacking; expiry",
+      "pass": true
+    },
+    {
+      "name": "Distortion Pulse: one outward displacement, 90% Grounding counter, no damage/stun",
+      "pass": true
+    },
+    {
+      "name": "False Presence: indistinguishable observation, no HP/collider, projectile passes through, cleanup",
+      "pass": true
+    },
+    {
+      "name": "Rush: 1.5× voluntary, normal damage, expiry",
+      "pass": true
+    },
+    {
+      "name": "Slip: actual 2.5m, timed attack evasion, no environmental immunity, boundary",
+      "pass": true
+    },
+    {
+      "name": "Original timing contract: all windups, lifetimes, recoveries and cooldowns exact",
+      "pass": true
+    },
+    {
+      "name": "Element access and invalid release: no unauthorized powers or cooldown consumption",
+      "pass": true
+    },
+    {
+      "name": "Blind melee uses aimed arc rather than hidden current position",
+      "pass": true
+    },
+    {
+      "name": "Blind observer cannot acquire newly spawned decoy until vision returns",
+      "pass": true
+    },
+    {
+      "name": "Blindness alone does not change speed or prohibit powers",
+      "pass": true
+    },
+    {
+      "name": "Shield and Grounding preserve voluntary locomotion",
+      "pass": true
+    },
+    {
+      "name": "Empower refreshes one charge; shield hit consumes charge",
+      "pass": true
+    },
+    {
+      "name": "Forced displacement and Slip stop at standing body obstruction",
+      "pass": true
+    },
+    {
+      "name": "Slow boundary swept: Rush cannot cross at unslowed speed",
+      "pass": true
+    },
+    {
+      "name": "External displacement is separate from voluntary slow",
+      "pass": true
+    },
+    {
+      "name": "Decoy has same-type ID, no identity flag, and walking passes through",
+      "pass": true
+    },
+    {
+      "name": "AI healing threshold: 75 HP eligible, 75.01 HP not eligible",
+      "pass": true
+    },
+    {
+      "name": "Healing priority strictly increases with missing HP at identical conditions",
+      "pass": true
+    },
+    {
+      "name": "Healing selects single most injured in-range ally, no spillover",
+      "pass": true
+    },
+    {
+      "name": "Fleeing decoy increases distance from pursuer, survives ordinary proximity and expires",
+      "pass": true
+    },
+    {
+      "name": "Threat decoy approaches, feints, remains harmless and perceived as opponent",
+      "pass": true
+    },
+    {
+      "name": "AI chooses fleeing or threat decoy according to own health and visible danger",
+      "pass": true
+    },
+    {
+      "name": "Distortion Pulse offensive option: push one enemy into ally melee reach",
+      "pass": true
+    },
+    {
+      "name": "Grounding counters Center Pull and Distortion without blocking locomotion",
+      "pass": true,
+      "detail": "Forced effects resisted; HP and locomotion unchanged."
+    },
+    {
+      "name": "Center Pull creates allied melee opportunity",
+      "pass": true,
+      "detail": "Pull turns initial miss into 7 HP hit."
+    },
+    {
+      "name": "Still Zone + Spark Burst",
+      "pass": true,
+      "detail": "Half movement and normal projectile damage."
+    },
+    {
+      "name": "Body Guard + Restoring Touch",
+      "pass": true,
+      "detail": "Heal 25 HP without refilling shield."
+    },
+    {
+      "name": "Empower + melee one charge",
+      "pass": true,
+      "detail": "9.45 damage then 7."
+    },
+    {
+      "name": "Blindness prevents new decoy acquisition",
+      "pass": true,
+      "detail": "Acquisition resumes when vision returns."
+    },
+    {
+      "name": "Rush + Slip under Still Zone",
+      "pass": true,
+      "detail": "Slow applies to both abilities."
+    },
+    {
+      "name": "Slip avoids actual projectile",
+      "pass": true,
+      "detail": "Physical dodge avoids normal 20 HP hit."
+    },
+    {
+      "name": "AI chooses Grounding against visible displacement windup",
+      "pass": true,
+      "detail": "Selection verified; not a release guarantee."
+    },
+    {
+      "name": "AI chooses Body Guard against visible projectile",
+      "pass": true,
+      "detail": "Selection verified; not a release guarantee."
+    },
+    {
+      "name": "AI chooses Slip against visible projectile",
+      "pass": true,
+      "detail": "Selection verified; not a release guarantee."
+    },
+    {
+      "name": "Same-key simultaneous effects receive independent slots",
+      "pass": true
+    },
+    {
+      "name": "Stable workload reuses allocations for 600 frames",
+      "pass": true
+    },
+    {
+      "name": "Unused slots hide immediately and trim after idle threshold",
+      "pass": true
+    },
+    {
+      "name": "Disposal is idempotent and owns every allocated slot",
+      "pass": true
+    },
+    {
+      "name": "Fixed 30 Hz simulation has identical ticks at 30/60/120 Hz",
+      "pass": true
+    },
+    {
+      "name": "Long stall is bounded and explicitly counted",
+      "pass": true
+    }
+  ],
+  "repeatability": {
+    "matches": 52,
+    "passed": 52
+  },
+  "stress": [
+    {
+      "arenas": 1,
+      "fighters": 6,
+      "simulationSeconds": 60,
+      "casts": 77,
+      "peakEffects": 13,
+      "peakDecoys": 2,
+      "peakDescriptors": 67,
+      "trimmed": {
+        "frame": 1831,
+        "active": 0,
+        "allocated": 0,
+        "groups": 0,
+        "created": 595,
+        "reused": 22613,
+        "released": 595,
+        "peak": 67,
+        "closed": false
+      },
+      "disposed": {
+        "frame": 1831,
+        "active": 0,
+        "allocated": 0,
+        "groups": 0,
+        "created": 595,
+        "reused": 22613,
+        "released": 595,
+        "peak": 67,
+        "closed": true
+      }
+    },
+    {
+      "arenas": 4,
+      "fighters": 24,
+      "simulationSeconds": 60,
+      "casts": 285,
+      "peakEffects": 55,
+      "peakDecoys": 7,
+      "peakDescriptors": 263,
+      "trimmed": {
+        "frame": 1831,
+        "active": 0,
+        "allocated": 0,
+        "groups": 0,
+        "created": 1547,
+        "reused": 104124,
+        "released": 1547,
+        "peak": 263,
+        "closed": false
+      },
+      "disposed": {
+        "frame": 1831,
+        "active": 0,
+        "allocated": 0,
+        "groups": 0,
+        "created": 1547,
+        "reused": 104124,
+        "released": 1547,
+        "peak": 263,
+        "closed": true
+      }
+    },
+    {
+      "arenas": 8,
+      "fighters": 48,
+      "simulationSeconds": 60,
+      "casts": 565,
+      "peakEffects": 107,
+      "peakDecoys": 15,
+      "peakDescriptors": 525,
+      "trimmed": {
+        "frame": 1831,
+        "active": 0,
+        "allocated": 0,
+        "groups": 0,
+        "created": 2659,
+        "reused": 213541,
+        "released": 2659,
+        "peak": 525,
+        "closed": false
+      },
+      "disposed": {
+        "frame": 1831,
+        "active": 0,
+        "allocated": 0,
+        "groups": 0,
+        "created": 2659,
+        "reused": 213541,
+        "released": 2659,
+        "peak": 525,
+        "closed": true
+      }
+    }
+  ],
+  "limitations": [
+    "Mock pool proves descriptor lifecycle, not GPU memory or device FPS.",
+    "Same-seed replay checks are same-runtime determinism, not cross-browser identity.",
+    "No production island integration."
+  ]
+}
