@@ -1,0 +1,96 @@
+{
+  "schema": "LANPASU_PERSONAL_WARDROBE_V001",
+  "baseBuild": "LANPASU_H213_Residential_Beds_Rest_v068c17.html",
+  "status": "source files located in private library; binary upload, rig inspection and game integration not completed",
+  "priority": [
+    "personal",
+    "occupational",
+    "creator-default"
+  ],
+  "rules": {
+    "personalLockedAgainstAutomaticOccupation": true,
+    "occupationAutoApply": "Only on new occupation assignment when current outfit is creator-default and no personal outfit is assigned",
+    "automaticShiftChange": false,
+    "occupationalGenderVariants": false,
+    "barefoot": true,
+    "failedAsset": "Retain existing safe visual appearance; never silently replace a locked personal outfit with a uniform",
+    "identity": "Resolve exact character identity; player aliases Jumari/Jumi, no assignment to another player",
+    "validation": "Inspect original mesh, skeleton, bind matrices, morphs, body clipping, materials and animation; preserve existing character identity and streaming"
+  },
+  "personal": [
+    {
+      "character": "Jumari",
+      "alias": "Jumi",
+      "role": "player",
+      "filename": "LANPASU_Jumari_Complete_Outfit_v007.glb",
+      "sizeBytes": 55036448,
+      "sourceLocated": true,
+      "locked": true,
+      "integrated": false
+    },
+    {
+      "character": "Pasgotte Hetell",
+      "filename": "LANPASU_Pasgotte_Complete_Outfit_v002.glb",
+      "sizeBytes": 23815648,
+      "sourceLocated": true,
+      "locked": true,
+      "integrated": false
+    },
+    {
+      "character": "Soola Vigantow",
+      "filename": "LANPASU_Soola_Complete_Outfit_v001.glb",
+      "sizeBytes": 35105456,
+      "sourceLocated": true,
+      "locked": true,
+      "integrated": false
+    },
+    {
+      "character": "Melayn Siasi",
+      "filename": "LANPASU_Melayn_Complete_Outfit_v002.glb",
+      "sizeBytes": 21285644,
+      "sourceLocated": true,
+      "locked": true,
+      "integrated": false
+    },
+    {
+      "character": "Brenidu Mofok",
+      "filename": "LANPASU_Brenidu_Complete_Outfit_v002.glb",
+      "sizeBytes": 58398468,
+      "sourceLocated": true,
+      "locked": true,
+      "integrated": false
+    },
+    {
+      "character": "Altak Bakstee",
+      "filename": "LANPASU_Altak_Complete_Outfit_v007.glb",
+      "sizeBytes": 40365808,
+      "sourceLocated": true,
+      "locked": true,
+      "integrated": false
+    },
+    {
+      "character": "Rymbog Exozy",
+      "filename": "LANPASU_Rymbog_Complete_Outfit_v005.glb",
+      "sizeBytes": 41995336,
+      "sourceLocated": true,
+      "locked": true,
+      "integrated": false
+    },
+    {
+      "character": "Vires Cersur",
+      "filename": "LANPASU_Vires_Complete_Outfit_v004.glb",
+      "sizeBytes": 50104084,
+      "sourceLocated": true,
+      "locked": true,
+      "integrated": false
+    },
+    {
+      "character": "Kul Hiyds",
+      "filename": "LANPASU_Kul_Complete_Outfit_v003.glb",
+      "sizeBytes": 73337668,
+      "sourceLocated": true,
+      "locked": true,
+      "integrated": false
+    }
+  ]
+}
