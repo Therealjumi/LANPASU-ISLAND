@@ -10120,7 +10120,11 @@ function h79Paint(now){
    }catch(e){if(entry)h52RemoveExtra(entry);for(const m of meshes){scene.remove(m);m.geometry.dispose();m.material.dispose();}for(const q of vis){q.o.geometry=q.geometry;q.o.visible=q.visible;}const restored=h52AddTriangles(old,'Access_'+d.id+'_restored');r.status=restored?'installation rejected; original collision restored':'installation and restoration failed';r.error=String(e.message||e);}
   }
  }
- function h156RouteTests(){for(const item of h156Pending){if(!item.sections)continue;const {r,sections}=item;for(const lane of [0,-.48,.48])for(const reverse of [false,true]){const p=sections.map(([a,b])=>a.clone().lerp(b,.5+lane/a.distanceTo(b)));if(reverse)p.reverse();r.tests.push({lane,reverse,...h156Test(p)});}r.status=r.tests.every(t=>t.passed)?'all six sampled local traversals passed':'installed; local traversal discrepancies remain';}}
+ function h156RouteTests(){for(const item of h156Pending){if(!item.sections)continue;for(const lane of [0,-.48,.48])for(const reverse of [false,true]){const p=item.sections.map(([a,b])=>a.clone().lerp(b,.5+lane/a.distanceTo(b)));if(reverse)p.reverse();h156Queue.push({r:item.r,lane,reverse,points:p,index:1,prev:null,checked:0});}}}
+ const h156Queue=[];let h156LastTick=0;
+ function h156CheckSlice(now){if(!h156Queue.length)return;if(now-h156LastTick<100)return;h156LastTick=now;const job=h156Queue[0];let fail=null;const start=performance.now();for(let k=0;k<3&&job.index<job.points.length&&performance.now()-start<3;k++){const a=job.points[job.index-1],b=job.points[job.index++],r=h156Test([a,b]);job.checked+=r.checked;if(!r.passed){fail=r;break;}}
+ if(fail||job.index>=job.points.length){job.r.tests.push({lane:job.lane,reverse:job.reverse,passed:!fail,checked:job.checked,at:fail?.at||null,reason:fail?.reason||null});h156Queue.shift();if(job.r.tests.length===6)job.r.status=job.r.tests.every(q=>q.passed)?'all six sampled local traversals passed':'installed; local traversal discrepancies remain';}
+ }
  function h156HutTest(out,inside){return [h156Test([out,inside]),h156Test([inside,out])];}
  function h156Huts(){
   h156QA.huts=[];h156Doorways.clear();
@@ -10144,7 +10148,7 @@ function h79Paint(now){
  }
  let h156Stage=0;
  function h156Finalize(){if(h156Stage)return;h156Stage=1;try{h156Huts();}catch(e){h156QA.errors.push('huts: '+String(e.message||e));}h156QA.status='entrance checks complete; route checks pending';}
- function h156Tick(now){if(h156Stage!==1||!h136StartupComplete)return;h156Stage=2;try{h156RouteTests();}catch(e){h156QA.errors.push('routes: '+String(e.message||e));}h156QA.status='targeted checks complete';}
+ function h156Tick(now){if(!h136StartupComplete||!h156Stage||h156Stage===3)return;if(h156Stage===1){h156Stage=2;try{h156RouteTests();}catch(e){h156QA.errors.push('routes: '+String(e.message||e));}}try{h156CheckSlice(now);}catch(e){h156QA.errors.push('route slice: '+String(e.message||e));h156Queue.shift();}if(!h156Queue.length){h156Stage=3;h156QA.status='targeted checks complete';}}
  function h156HomeTarget(n,a,q,bed){const gate=h156Doorways.get(q.hut),h=h135Huts.find(v=>v.name===q.hut);if(!gate||!h)return bed;const p=n.root.position,inHut=p.x>=h.box.min.x&&p.x<=h.box.max.x&&p.z>=h.box.min.z&&p.z<=h.box.max.z&&Math.abs(p.y-h.floorY)<.8;
   if(!a.h156DoorPhase)a.h156DoorPhase=inHut?'bed':'outside';
   if(a.h156DoorPhase==='outside'){const o=h156V(gate.outside);if(Math.hypot(p.x-o.x,p.z-o.z)<.32&&Math.abs(p.y-o.y)<.30){a.h156DoorPhase='inside';a.search=null;a.path=[];a.h152Guide=null;a.h152GuideKey=null;a.h152Avoid=[];a.failures=0;}else return o;}
