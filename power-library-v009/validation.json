@@ -1,0 +1,366 @@
+{
+  "version": "v009",
+  "status": "accepted as standalone arena calibration against stated main hierarchy targets; not production certified",
+  "checkpoint": "Gen33 frozen",
+  "runtimeLearning": false,
+  "mechanicsLocked": true,
+  "method": {
+    "discovery": {
+      "matches": 294,
+      "notes": "explored three aim/noise/delay strengths before visual aim facing alignment"
+    },
+    "holdout": {
+      "matches": 448,
+      "notes": "two strengths with actual facing alignment, 28 matches per matchup/profile"
+    },
+    "confirmation": {
+      "matches": 560,
+      "seed": "1700021+i*587+j*1009",
+      "fixedStep": 0.03333333333333333,
+      "seconds": 60,
+      "sideSwap": true,
+      "scenarios": [
+        "standard",
+        "close",
+        "spread",
+        "flank",
+        "wounded",
+        "corner",
+        "crossed"
+      ],
+      "repeats": "12 per formation for L100 vs L1; 4 otherwise"
+    }
+  },
+  "confirmation": [
+    {
+      "level": 100,
+      "opponent": 1,
+      "n": 168,
+      "wins": 168,
+      "losses": 0,
+      "draws": 0,
+      "score": 1,
+      "margin": 0.7194855299021964,
+      "decisions": 539.0119047619048,
+      "casts": 29.49404761904762
+    },
+    {
+      "level": 100,
+      "opponent": 25,
+      "n": 56,
+      "wins": 56,
+      "losses": 0,
+      "draws": 0,
+      "score": 1,
+      "margin": 0.6257515632515632,
+      "decisions": 542.7142857142857,
+      "casts": 31.125
+    },
+    {
+      "level": 100,
+      "opponent": 50,
+      "n": 56,
+      "wins": 53,
+      "losses": 2,
+      "draws": 1,
+      "score": 0.9553571428571429,
+      "margin": 0.3697300384800384,
+      "decisions": 570.25,
+      "casts": 32.714285714285715
+    },
+    {
+      "level": 100,
+      "opponent": 75,
+      "n": 56,
+      "wins": 42,
+      "losses": 11,
+      "draws": 3,
+      "score": 0.7767857142857143,
+      "margin": 0.21241582491582492,
+      "decisions": 571.9821428571429,
+      "casts": 32.839285714285715
+    },
+    {
+      "level": 75,
+      "opponent": 50,
+      "n": 56,
+      "wins": 36,
+      "losses": 8,
+      "draws": 12,
+      "score": 0.75,
+      "margin": 0.20627705627705623,
+      "decisions": 353.80357142857144,
+      "casts": 40.142857142857146
+    },
+    {
+      "level": 50,
+      "opponent": 25,
+      "n": 56,
+      "wins": 55,
+      "losses": 0,
+      "draws": 1,
+      "score": 0.9910714285714286,
+      "margin": 0.5102813852813852,
+      "decisions": 241.875,
+      "casts": 38.410714285714285
+    },
+    {
+      "level": 25,
+      "opponent": 1,
+      "n": 56,
+      "wins": 26,
+      "losses": 0,
+      "draws": 30,
+      "score": 0.7321428571428571,
+      "margin": 0.3523118085618084,
+      "decisions": 265.2857142857143,
+      "casts": 52.839285714285715
+    },
+    {
+      "level": 50,
+      "opponent": 50,
+      "n": 56,
+      "wins": 22,
+      "losses": 22,
+      "draws": 12,
+      "score": 0.5,
+      "margin": 0,
+      "decisions": 237.92857142857142,
+      "casts": 38.80357142857143
+    }
+  ],
+  "profiles": [
+    {
+      "name": "Novice",
+      "noise": 7.5,
+      "lead": 0.2,
+      "learn": 0.15,
+      "delay": 0.6000000000000001,
+      "mastery": 1,
+      "aimError": 140,
+      "tactical": 0,
+      "variant": "economy"
+    },
+    {
+      "name": "Apprentice",
+      "mastery": 25,
+      "noise": 5.2727272727272725,
+      "lead": 0.4,
+      "learn": 0.35,
+      "delay": 0.43303030303030304,
+      "aimError": 101.73444373625271,
+      "tactical": 0,
+      "variant": "economy"
+    },
+    {
+      "name": "Practiced",
+      "mastery": 50,
+      "noise": 3.3151515151515154,
+      "lead": 0.65,
+      "learn": 0.6,
+      "delay": 0.28202020202020206,
+      "aimError": 63.82092095137736,
+      "tactical": 0,
+      "variant": "economy"
+    },
+    {
+      "name": "Veteran",
+      "mastery": 75,
+      "noise": 1.6075757575757574,
+      "lead": 0.85,
+      "learn": 0.85,
+      "delay": 0.13601010101010103,
+      "aimError": 28.75931726583904,
+      "tactical": 0.5,
+      "variant": "economy"
+    },
+    {
+      "name": "Master",
+      "mastery": 100,
+      "noise": 0.25,
+      "lead": 1,
+      "learn": 1,
+      "delay": 0,
+      "aimError": 0,
+      "tactical": 1,
+      "variant": "economy"
+    }
+  ],
+  "policy": {
+    "grounding": 1,
+    "body_guard": 1.191,
+    "still_zone": 1,
+    "center_pull": 1.211,
+    "blinding_sparkles": 1,
+    "spark_burst": 1,
+    "restoring_touch": 1,
+    "empower": 1,
+    "distortion_pulse": 1,
+    "false_presence": 1,
+    "rush": 1,
+    "slip": 1,
+    "opportunity": 1,
+    "safety": 1,
+    "teamwork": 0.79,
+    "control": 0.65,
+    "mobility": 1,
+    "patience": 1
+  },
+  "rules": [
+    {
+      "name": "Grounding: 90% forced resistance; voluntary and damage unchanged",
+      "pass": true
+    },
+    {
+      "name": "Body Guard: absorbs, overflows, does not block locomotion, expires",
+      "pass": true
+    },
+    {
+      "name": "Body Guard: swept shell intercept before body",
+      "pass": true
+    },
+    {
+      "name": "Still Zone: hostile half, allied normal, fixed location and expiry",
+      "pass": true
+    },
+    {
+      "name": "Still Zone + Rush and Slip: neither bypasses slow",
+      "pass": true
+    },
+    {
+      "name": "Center Pull: inward, cap, allies unaffected, no HP/stun",
+      "pass": true
+    },
+    {
+      "name": "Blinding Sparkles: cone, distinct timers, stale observation, movement and cast after stun",
+      "pass": true
+    },
+    {
+      "name": "Spark Burst: travel, one 20 HP hit, miss and cooldown",
+      "pass": true
+    },
+    {
+      "name": "Restoring Touch: +25, cap, no remote or Knock recovery, one contact",
+      "pass": true
+    },
+    {
+      "name": "Empower: +35% once; miss preserves; no stacking; expiry",
+      "pass": true
+    },
+    {
+      "name": "Distortion Pulse: one outward displacement, 90% Grounding counter, no damage/stun",
+      "pass": true
+    },
+    {
+      "name": "False Presence: indistinguishable observation, no HP/collider, projectile passes through, cleanup",
+      "pass": true
+    },
+    {
+      "name": "Rush: 1.5× voluntary, normal damage, expiry",
+      "pass": true
+    },
+    {
+      "name": "Slip: actual 2.5m, timed attack evasion, no environmental immunity, boundary",
+      "pass": true
+    },
+    {
+      "name": "Original timing contract: all windups, lifetimes, recoveries and cooldowns exact",
+      "pass": true
+    },
+    {
+      "name": "Element access and invalid release: no unauthorized powers or cooldown consumption",
+      "pass": true
+    },
+    {
+      "name": "Blind melee uses aimed arc rather than hidden current position",
+      "pass": true
+    },
+    {
+      "name": "Blind observer cannot acquire newly spawned decoy until vision returns",
+      "pass": true
+    },
+    {
+      "name": "Blindness alone does not change speed or prohibit powers",
+      "pass": true
+    },
+    {
+      "name": "Shield and Grounding preserve voluntary locomotion",
+      "pass": true
+    },
+    {
+      "name": "Empower refreshes one charge; shield hit consumes charge",
+      "pass": true
+    },
+    {
+      "name": "Forced displacement and Slip stop at standing body obstruction",
+      "pass": true
+    },
+    {
+      "name": "Slow boundary swept: Rush cannot cross at unslowed speed",
+      "pass": true
+    },
+    {
+      "name": "External displacement is separate from voluntary slow",
+      "pass": true
+    },
+    {
+      "name": "Decoy has same-type ID, no identity flag, and walking passes through",
+      "pass": true
+    }
+  ],
+  "canon": [
+    {
+      "name": "AI healing threshold: 75 HP eligible, 75.01 HP not eligible",
+      "pass": true
+    },
+    {
+      "name": "Healing priority strictly increases with missing HP at identical conditions",
+      "pass": true
+    },
+    {
+      "name": "Healing selects single most injured in-range ally, no spillover",
+      "pass": true
+    },
+    {
+      "name": "Fleeing decoy increases distance from pursuer, survives ordinary proximity and expires",
+      "pass": true
+    },
+    {
+      "name": "Threat decoy approaches, feints, remains harmless and perceived as opponent",
+      "pass": true
+    },
+    {
+      "name": "AI chooses fleeing or threat decoy according to own health and visible danger",
+      "pass": true
+    },
+    {
+      "name": "Distortion Pulse offensive option: push one enemy into ally melee reach",
+      "pass": true
+    }
+  ],
+  "checks": [
+    {
+      "name": "Gen33 frozen",
+      "pass": true
+    },
+    {
+      "name": "All 100 aim bounds decrease monotonically",
+      "pass": true
+    },
+    {
+      "name": "All 100 mastery profiles preserve power timings",
+      "pass": true
+    },
+    {
+      "name": "Same-seed match repeat",
+      "pass": true
+    }
+  ],
+  "decision": "Use differentiated profile as the v009 arena UI default. Legacy profiles retained. No HP, damage, hit arc, ranges, cooldown, durations or power access changes. Novices use deliberately wider bounded aiming errors, not automatic miss outcomes; a hit still resolves using original collision. Lower mastery also deliberates longer and has greater candidate score variability. Only melee, Spark Burst and Blinding Sparkles get directional input error; no error added to humans' manual inputs.",
+  "limitations": [
+    "L1 angular error up to ±140° is a deliberately broad provisional novice calibration, not a real-world claim.",
+    "Draws common at low mastery within the 60-second cap; L25 vs L1 has 26 wins, 30 draws, zero losses.",
+    "Finite balanced 3v3 tests; not evidence of every individual duel, different team composition or every seed.",
+    "Mobile results and visual alignment still require device test; no main island integration."
+  ]
+}
