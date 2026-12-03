@@ -1,0 +1,229 @@
+{
+  "version": "v007",
+  "checkpoint": "Canonical Tactical Academy v007 / Generation 33",
+  "status": "provisional library; effectiveness not certified",
+  "frozenPolicy": {
+    "grounding": 1,
+    "body_guard": 1.191,
+    "still_zone": 1,
+    "center_pull": 1.211,
+    "blinding_sparkles": 1,
+    "spark_burst": 1,
+    "restoring_touch": 1,
+    "empower": 1,
+    "distortion_pulse": 1,
+    "false_presence": 1,
+    "rush": 1,
+    "slip": 1,
+    "opportunity": 1,
+    "safety": 1,
+    "teamwork": 0.79,
+    "control": 0.65,
+    "mobility": 1,
+    "patience": 1
+  },
+  "runtimeLearning": false,
+  "mechanicsLocked": true,
+  "deviceBaseline": {
+    "mechanics": 25,
+    "canon": 7,
+    "mastery": 9
+  },
+  "method": {
+    "fixedStep": 0.03333333333333333,
+    "score": "win 1 / draw .5 / loss 0",
+    "sideSwap": true,
+    "scenarios": [
+      "standard",
+      "close",
+      "spread",
+      "flank",
+      "wounded",
+      "corner",
+      "crossed"
+    ],
+    "discovery": {
+      "seed": "2701+i*37",
+      "seconds": 40,
+      "matches": 140
+    },
+    "holdout": {
+      "seed": "81173+i*271+j*1009",
+      "seconds": 60,
+      "matches": 280
+    },
+    "confirmation": {
+      "seed": "90217+i*271",
+      "seconds": 60,
+      "matches": 98
+    }
+  },
+  "discovery": [
+    {
+      "variant": "baseline",
+      "scores": [
+        0.357142857,
+        0.428571429,
+        0.5,
+        0.535714286,
+        0.535714286
+      ]
+    },
+    {
+      "variant": "level100 ablations",
+      "fixedDelay": 0.464285714,
+      "fixedLearn": 0.5,
+      "fixedNoise": 0.464285714,
+      "fixedLead": 0.607142857,
+      "fixedAll": 0.5
+    }
+  ],
+  "holdout": {
+    "levels": [
+      1,
+      25,
+      50,
+      75,
+      100
+    ],
+    "baseline": [
+      0.589285714,
+      0.5,
+      0.5,
+      0.5,
+      0.5
+    ],
+    "leadCap": [
+      0.589285714,
+      0.5,
+      0.5,
+      0.571428571,
+      0.571428571
+    ],
+    "matchesPerCell": 28
+  },
+  "confirmation": [
+    {
+      "pair": [
+        25,
+        1,
+        "leadCap",
+        "leadCap"
+      ],
+      "n": 14,
+      "wins": 8,
+      "losses": 5,
+      "draws": 1,
+      "score": 0.6071428571428571,
+      "margin": 0.09042809042809043,
+      "decisions": 283.07142857142856,
+      "casts": 33.07142857142857
+    },
+    {
+      "pair": [
+        50,
+        25,
+        "leadCap",
+        "leadCap"
+      ],
+      "n": 14,
+      "wins": 5,
+      "losses": 9,
+      "draws": 0,
+      "score": 0.35714285714285715,
+      "margin": -0.06987734487734489,
+      "decisions": 326.35714285714283,
+      "casts": 30.5
+    },
+    {
+      "pair": [
+        75,
+        50,
+        "leadCap",
+        "leadCap"
+      ],
+      "n": 14,
+      "wins": 6,
+      "losses": 7,
+      "draws": 1,
+      "score": 0.4642857142857143,
+      "margin": 0.061964886964886966,
+      "decisions": 428.35714285714283,
+      "casts": 33.857142857142854
+    },
+    {
+      "pair": [
+        100,
+        75,
+        "leadCap",
+        "leadCap"
+      ],
+      "n": 14,
+      "wins": 1,
+      "losses": 11,
+      "draws": 2,
+      "score": 0.14285714285714285,
+      "margin": -0.18624338624338624,
+      "decisions": 538.2857142857143,
+      "casts": 33
+    },
+    {
+      "pair": [
+        100,
+        1,
+        "leadCap",
+        "leadCap"
+      ],
+      "n": 14,
+      "wins": 9,
+      "losses": 4,
+      "draws": 1,
+      "score": 0.6785714285714286,
+      "margin": 0.08057960557960556,
+      "decisions": 615.8571428571429,
+      "casts": 38.357142857142854
+    },
+    {
+      "pair": [
+        100,
+        50,
+        "v006",
+        "v006"
+      ],
+      "n": 14,
+      "wins": 5,
+      "losses": 9,
+      "draws": 0,
+      "score": 0.35714285714285715,
+      "margin": -0.09432419432419434,
+      "decisions": 530.5,
+      "casts": 33.714285714285715
+    },
+    {
+      "pair": [
+        100,
+        50,
+        "leadCap",
+        "v006"
+      ],
+      "n": 14,
+      "wins": 4,
+      "losses": 8,
+      "draws": 2,
+      "score": 0.35714285714285715,
+      "margin": -0.09384319384319385,
+      "decisions": 540.2142857142857,
+      "casts": 34.07142857142857
+    }
+  ],
+  "decision": "Retain original v006 mastery profile as default. Experimental cap lead to .65 available for comparison; mixed evidence and failed adjacent ordering prevent permanent promotion. No training or policy changes.",
+  "mechanicsAudits": 25,
+  "canonAudits": 7,
+  "repeatability": "same-seed fixed-step repeat exact within execution environment; cross-browser bitwise equivalence not established",
+  "limitations": [
+    "No statistically established monotonic mastery ordering",
+    "No certification of level 100",
+    "Full Phase F rig and all-fighter animation visual validation incomplete",
+    "Existing provisional power balance preserved"
+  ]
+}
