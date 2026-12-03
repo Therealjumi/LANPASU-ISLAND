@@ -1,0 +1,429 @@
+{
+  "version": "v008",
+  "status": "candidate tactical refinement, not approved mastery ordering",
+  "checkpoint": "Gen33 frozen",
+  "baseline": "v006",
+  "runtimeLearning": false,
+  "mechanicsLocked": true,
+  "method": {
+    "discovery": {
+      "matches": 126,
+      "seed": "131071+i*311",
+      "seconds": 40,
+      "variants": 9,
+      "pairedSides": true
+    },
+    "holdout": {
+      "matches": 112,
+      "seed": "410771+i*271+j*1009",
+      "seconds": 60,
+      "variants": 4,
+      "pairedSides": true
+    },
+    "confirmation": {
+      "matches": 140,
+      "seed": "990721+i*503",
+      "seconds": 60,
+      "pairedSides": true
+    },
+    "fixedStep": 0.03333333333333333,
+    "scenarios": [
+      "standard",
+      "close",
+      "spread",
+      "flank",
+      "wounded",
+      "corner",
+      "crossed"
+    ],
+    "score": "win=1 draw=.5 loss=0"
+  },
+  "discovery": [
+    {
+      "variant": "base",
+      "n": 14,
+      "score": 0.428571429,
+      "margin": -0.034391534
+    },
+    {
+      "variant": "timing",
+      "n": 14,
+      "score": 0.535714286,
+      "margin": 0.014081289
+    },
+    {
+      "variant": "economy",
+      "n": 14,
+      "score": 0.571428571,
+      "margin": 0.041895142
+    },
+    {
+      "variant": "target",
+      "n": 14,
+      "score": 0.5,
+      "margin": -0.078643579
+    },
+    {
+      "variant": "position",
+      "n": 14,
+      "score": 0.5,
+      "margin": 0.028944204
+    },
+    {
+      "variant": "timing+economy",
+      "n": 14,
+      "score": 0.535714286,
+      "margin": 0.023376623
+    },
+    {
+      "variant": "timing+target",
+      "n": 14,
+      "score": 0.5,
+      "margin": -0.067929293
+    },
+    {
+      "variant": "target+position",
+      "n": 14,
+      "score": 0.285714286,
+      "margin": -0.126310727
+    },
+    {
+      "variant": "timing+target+position",
+      "n": 14,
+      "score": 0.285714286,
+      "margin": -0.11957672
+    }
+  ],
+  "holdout": [
+    {
+      "variant": "base",
+      "n": 28,
+      "score": 0.482142857,
+      "margin": -0.051040164
+    },
+    {
+      "variant": "economy",
+      "n": 28,
+      "score": 0.642857143,
+      "margin": 0.04529822
+    },
+    {
+      "variant": "timing",
+      "n": 28,
+      "score": 0.482142857,
+      "margin": -0.057828283
+    },
+    {
+      "variant": "timing+economy",
+      "n": 28,
+      "score": 0.571428571,
+      "margin": 0.006138769
+    }
+  ],
+  "confirmation": [
+    {
+      "pair": [
+        100,
+        50,
+        "v006",
+        "v006"
+      ],
+      "n": 14,
+      "wins": 5,
+      "losses": 8,
+      "draws": 1,
+      "score": 0.39285714285714285,
+      "margin": -0.08585858585858586,
+      "decisions": 565.3571428571429,
+      "casts": 36
+    },
+    {
+      "pair": [
+        100,
+        50,
+        "economy",
+        "v006"
+      ],
+      "n": 14,
+      "wins": 6,
+      "losses": 5,
+      "draws": 3,
+      "score": 0.5357142857142857,
+      "margin": -0.0009620009620009655,
+      "decisions": 585.0714285714286,
+      "casts": 32.857142857142854
+    },
+    {
+      "pair": [
+        75,
+        50,
+        "v006",
+        "v006"
+      ],
+      "n": 14,
+      "wins": 7,
+      "losses": 7,
+      "draws": 0,
+      "score": 0.5,
+      "margin": 0.04173881673881673,
+      "decisions": 388.2857142857143,
+      "casts": 32.07142857142857
+    },
+    {
+      "pair": [
+        75,
+        50,
+        "economy",
+        "v006"
+      ],
+      "n": 14,
+      "wins": 6,
+      "losses": 8,
+      "draws": 0,
+      "score": 0.42857142857142855,
+      "margin": 0.0023208273208273206,
+      "decisions": 381.42857142857144,
+      "casts": 31.357142857142858
+    },
+    {
+      "pair": [
+        100,
+        75,
+        "economy",
+        "economy"
+      ],
+      "n": 14,
+      "wins": 6,
+      "losses": 5,
+      "draws": 3,
+      "score": 0.5357142857142857,
+      "margin": 0.010954785954785952,
+      "decisions": 612.9285714285714,
+      "casts": 34.142857142857146
+    },
+    {
+      "pair": [
+        100,
+        75,
+        "v006",
+        "v006"
+      ],
+      "n": 14,
+      "wins": 1,
+      "losses": 9,
+      "draws": 4,
+      "score": 0.21428571428571427,
+      "margin": -0.16863876863876867,
+      "decisions": 574.4285714285714,
+      "casts": 34.714285714285715
+    },
+    {
+      "pair": [
+        100,
+        1,
+        "economy",
+        "economy"
+      ],
+      "n": 14,
+      "wins": 5,
+      "losses": 9,
+      "draws": 0,
+      "score": 0.35714285714285715,
+      "margin": -0.07370129870129873,
+      "decisions": 542,
+      "casts": 31.571428571428573
+    },
+    {
+      "pair": [
+        100,
+        1,
+        "v006",
+        "v006"
+      ],
+      "n": 14,
+      "wins": 9,
+      "losses": 4,
+      "draws": 1,
+      "score": 0.6785714285714286,
+      "margin": 0.09089706589706589,
+      "decisions": 605.4285714285714,
+      "casts": 37
+    },
+    {
+      "pair": [
+        50,
+        25,
+        "economy",
+        "economy"
+      ],
+      "n": 14,
+      "wins": 7,
+      "losses": 7,
+      "draws": 0,
+      "score": 0.5,
+      "margin": -0.008333333333333323,
+      "decisions": 380.7142857142857,
+      "casts": 34.92857142857143
+    },
+    {
+      "pair": [
+        25,
+        1,
+        "economy",
+        "economy"
+      ],
+      "n": 14,
+      "wins": 9,
+      "losses": 3,
+      "draws": 2,
+      "score": 0.7142857142857143,
+      "margin": 0.12537277537277539,
+      "decisions": 298.7142857142857,
+      "casts": 34.57142857142857
+    }
+  ],
+  "checks": {
+    "rules": [
+      {
+        "name": "Grounding: 90% forced resistance; voluntary and damage unchanged",
+        "pass": true
+      },
+      {
+        "name": "Body Guard: absorbs, overflows, does not block locomotion, expires",
+        "pass": true
+      },
+      {
+        "name": "Body Guard: swept shell intercept before body",
+        "pass": true
+      },
+      {
+        "name": "Still Zone: hostile half, allied normal, fixed location and expiry",
+        "pass": true
+      },
+      {
+        "name": "Still Zone + Rush and Slip: neither bypasses slow",
+        "pass": true
+      },
+      {
+        "name": "Center Pull: inward, cap, allies unaffected, no HP/stun",
+        "pass": true
+      },
+      {
+        "name": "Blinding Sparkles: cone, distinct timers, stale observation, movement and cast after stun",
+        "pass": true
+      },
+      {
+        "name": "Spark Burst: travel, one 20 HP hit, miss and cooldown",
+        "pass": true
+      },
+      {
+        "name": "Restoring Touch: +25, cap, no remote or Knock recovery, one contact",
+        "pass": true
+      },
+      {
+        "name": "Empower: +35% once; miss preserves; no stacking; expiry",
+        "pass": true
+      },
+      {
+        "name": "Distortion Pulse: one outward displacement, 90% Grounding counter, no damage/stun",
+        "pass": true
+      },
+      {
+        "name": "False Presence: indistinguishable observation, no HP/collider, projectile passes through, cleanup",
+        "pass": true
+      },
+      {
+        "name": "Rush: 1.5× voluntary, normal damage, expiry",
+        "pass": true
+      },
+      {
+        "name": "Slip: actual 2.5m, timed attack evasion, no environmental immunity, boundary",
+        "pass": true
+      },
+      {
+        "name": "Original timing contract: all windups, lifetimes, recoveries and cooldowns exact",
+        "pass": true
+      },
+      {
+        "name": "Element access and invalid release: no unauthorized powers or cooldown consumption",
+        "pass": true
+      },
+      {
+        "name": "Blind melee uses aimed arc rather than hidden current position",
+        "pass": true
+      },
+      {
+        "name": "Blind observer cannot acquire newly spawned decoy until vision returns",
+        "pass": true
+      },
+      {
+        "name": "Blindness alone does not change speed or prohibit powers",
+        "pass": true
+      },
+      {
+        "name": "Shield and Grounding preserve voluntary locomotion",
+        "pass": true
+      },
+      {
+        "name": "Empower refreshes one charge; shield hit consumes charge",
+        "pass": true
+      },
+      {
+        "name": "Forced displacement and Slip stop at standing body obstruction",
+        "pass": true
+      },
+      {
+        "name": "Slow boundary swept: Rush cannot cross at unslowed speed",
+        "pass": true
+      },
+      {
+        "name": "External displacement is separate from voluntary slow",
+        "pass": true
+      },
+      {
+        "name": "Decoy has same-type ID, no identity flag, and walking passes through",
+        "pass": true
+      }
+    ],
+    "canon": [
+      {
+        "name": "AI healing threshold: 75 HP eligible, 75.01 HP not eligible",
+        "pass": true
+      },
+      {
+        "name": "Healing priority strictly increases with missing HP at identical conditions",
+        "pass": true
+      },
+      {
+        "name": "Healing selects single most injured in-range ally, no spillover",
+        "pass": true
+      },
+      {
+        "name": "Fleeing decoy increases distance from pursuer, survives ordinary proximity and expires",
+        "pass": true
+      },
+      {
+        "name": "Threat decoy approaches, feints, remains harmless and perceived as opponent",
+        "pass": true
+      },
+      {
+        "name": "AI chooses fleeing or threat decoy according to own health and visible danger",
+        "pass": true
+      },
+      {
+        "name": "Distortion Pulse offensive option: push one enemy into ally melee reach",
+        "pass": true
+      }
+    ],
+    "repeatable": true,
+    "policyFrozen": true,
+    "unchangedLow": true
+  },
+  "candidate": {
+    "id": "economy",
+    "formula": "subtract max(0,(mastery-50)/50)*(2+3*windupSeconds) from eligible discretionary cast utility; excludes Restoring Touch, Slip, Body Guard, Grounding",
+    "policyMutation": false
+  },
+  "decision": "Candidate improves L100 vs L50 in discovery, holdout and confirmation, and L100 vs L75 in confirmation. Regression vs L1 and L75 vs L50 prevents promotion. Keep v006 default, selectable economy refinement; no runtime learning.",
+  "limitations": "Finite scenario samples; no claim of statistical superiority, exact cross-browser determinism, full character visual compatibility or monotonic mastery."
+}
