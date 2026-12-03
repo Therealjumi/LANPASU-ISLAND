@@ -1609,7 +1609,7 @@ window.LANPASU_H138_NPC_REST=async(id,kind,duration=0)=>{
  try{return await h57Enqueue(async()=>{const r=await h57Transaction(state=>{if(!state)throw Error('Rest ledger unavailable');const next=h56Clone(state),q=h135RestReduce(next,id,kind,minute,duration);return {state:q.ok&&q.changed?next:state,changed:!!q.changed,result:q};});h57Adopt(r);return r.result;});}
  catch(e){return {ok:false,reason:String(e?.message||e)};}finally{h138NpcWrites.delete(id);}
 };
-window.LANPASU_H135_SLEEPING=()=>!!h135Session;
+window.LANPASU_H135_SLEEPING=()=>!!h135Session||h140SkipBusy;
 window.LANPASU_H135_OPEN=bed=>{
  const w=h56PlayerWallet(),r=w?h135RestRead(w.id):null;if(!r||!h11Running||h135Session||h135WriteBusy||h61Action||h47Conversation||h75ExitPending)return false;
  h135Choice=bed||{};const range=$('h135Duration');range.max=String(r.eligibleMinutes/60);range.step='any';range.value=range.max;
@@ -1622,7 +1622,7 @@ $('h135SleepStart').onclick=async()=>{
  const rest=h135RestRead(w.id),duration=Math.min(Number($('h135Duration').value)*60,rest?.eligibleMinutes??0);if(duration<=0)return;
  $('h135SleepStart').disabled=true;
  if(!activeAPI()?.bedReserve?.(choice.id)){notify('Bed no longer accessible');h135SleepPaint();return;}
- h11Tick();h140SkipBusy=true;
+ h11Tick();h140LastSkip=null;h140SkipBusy=true;
  const before=h11World.elapsedMinutes;
  try{
   if(!activeAPI()?.bedLie?.(choice.id)){notify('Bed pose unavailable — returning to bedside');activeAPI()?.bedRelease?.();return;}
@@ -1634,7 +1634,7 @@ $('h135SleepStart').onclick=async()=>{
   const saved=await h11Save();
   if(!saved){h11World.elapsedMinutes=before;notify('Time skip could not be saved; returning to the original time.');await h135Wake();return;}
   h140LastSkip={from:before,to:q.until,minutes:q.until-before,restBefore:q.value,restAfter:h135RestRead(w.id)?.value};
-  h11Tick();await h135Wake();
+  try{const api=activeAPI();api?.simulationClock?.(h11World.elapsedMinutes);h81RecoveryTick(api,h11World.elapsedMinutes);}catch(e){console.warn('Sleep clock propagation',e);}await h135Wake();
  }catch(e){notify('Sleep skip error: '+String(e?.message||e));if(h135Session)await h135Wake();else activeAPI()?.bedRelease?.();}
  finally{h140SkipBusy=false;h11Last=performance.now();h135SleepPaint();h11Render();}
 };
@@ -1964,7 +1964,7 @@ function h11DateText(d){return h11Season(d.alz)+' · Al'+h11Pad(d.alz)+' · Kima
 function h11Register(){for(const r of roster){const id=String(r.id);if(!h35Testing()&&!r.demo&&!h11Error)h78Ensure('human',id);if(Object.hasOwn(h11World.ages,id))continue;const p=r.profile||r;const age=Number(p.ageAlz??(Number(p.age??18)*360));if(Number.isFinite(age)&&age>=0)Object.defineProperty(h11World.ages,id,{value:{ageAlz:age,joinedMinute:h11World.elapsedMinutes,birthdate:null},enumerable:true,writable:true,configurable:true});}}
 function h11Age(id){const a=Object.hasOwn(h11World.ages,String(id))?h11World.ages[String(id)]:null;return a?a.ageAlz+Math.max(0,h11World.elapsedMinutes-a.joinedMinute)/1440:null;}
 function h11Advance(seconds){if(!h11Error&&seconds>0&&Number.isFinite(seconds))h11World.elapsedMinutes+=seconds*1440/(60*H11_SPEED[h11World.mode]);}
-function h11Tick(){const now=performance.now();if(h11Running&&!document.hidden&&h11Last>0&&!h140SkipBusy)h11Advance(Math.max(0,(now-h11Last)/1000));h11Last=now;if(h11Running&&!document.hidden&&!h11Error){try{const api=activeAPI();api?.simulationClock?.(h11World.elapsedMinutes);h81RecoveryTick(api,h11World.elapsedMinutes);}catch(e){console.warn('Resident clock/recovery update unavailable',e);}}}
+function h11Tick(){const now=performance.now();if(h11Running&&!document.hidden&&h11Last>0&&!h140SkipBusy)h11Advance(Math.max(0,(now-h11Last)/1000));h11Last=now;if(h11Running&&!document.hidden&&!h11Error&&!h140SkipBusy){try{const api=activeAPI();api?.simulationClock?.(h11World.elapsedMinutes);h81RecoveryTick(api,h11World.elapsedMinutes);}catch(e){console.warn('Resident clock/recovery update unavailable',e);}}}
 function h23ValidPose(p){return !!p&&Array.isArray(p.xyz)&&p.xyz.length===3&&p.xyz.every(v=>Number.isFinite(v)&&Math.abs(v)<100000)&&Number.isFinite(p.rotation);}
 function h23Remember(){
  try{const state=activeAPI()?.snapshotWorld?.();if(!state)return;
