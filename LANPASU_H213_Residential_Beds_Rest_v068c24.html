@@ -1194,7 +1194,7 @@ window.LANPASU_H146_READ=async(id,p)=>{
  const key=h146Key(id,p);return await h146IO('readonly',o=>o.get(key));
 };
 function h146Targets(){
- const all=new Map();for(const r of [...roster,...entries])if(youngAdult(r)&&!r.demo&&!h11World.removedIds.includes(String(r.id)))all.set(String(r.id),r);
+ const all=new Map();for(const r of [...entries,...roster])if(youngAdult(r)&&!r.demo&&!h11World.removedIds.includes(String(r.id)))all.set(String(r.id),r);
  all.set(String(povChoice.id),povChoice);
  const target=[...all.values()].find(r=>h142Personal(r.profile||r)?.character==='Vires Cersur');
  if(['A','B'].includes(h144Mode)){if(!target)throw Error('Vires Cersur not found in saved resident library');return [povChoice,target];}
