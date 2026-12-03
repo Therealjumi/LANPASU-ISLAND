@@ -1,0 +1,19 @@
+{
+  "version": "v010",
+  "scope": "gateway unit checks with mock engine; not Safari/game integration",
+  "passed": 12,
+  "checks": [
+    "nearest resident",
+    "aim gates",
+    "out of range",
+    "line of sight",
+    "busy world condition",
+    "player starts",
+    "no duplicate session",
+    "hysteresis",
+    "distance closes eligibility",
+    "explicit leave",
+    "npc can initiate",
+    "npc can leave"
+  ]
+}
