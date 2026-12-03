@@ -47,18 +47,19 @@
   function heapPop(h){const top=h[0],v=h.pop();if(h.length){let i=0;while(2*i+1<h.length){let j=2*i+1;if(j+1<h.length&&h[j+1].f<h[j].f)j++;if(h[j].f>=v.f)break;h[i]=h[j];i=j;}h[i]=v;}return top;}
   const free=(p,t,id)=>!res[t].has(p)||res[t].get(p)===id;
   function route(a){
-   const goals=a.goals,advance=(p,i)=>{while(i<goals.length&&p===goals[i])i++;return i;},heur=(p,i)=>{if(i>=goals.length)return 0;let d=dist(p,goals[i]);for(let j=i+1;j<goals.length;j++)d+=dist(goals[j-1],goals[j]);return d;};
-   const i=advance(a.p,0),start={p:a.p,t:0,i,f:heur(a.p,i),prev:null,kind:'start'},heap=[start],seen=new Set();let count=0;
-   while(heap.length&&count++<80000){const q=heapPop(heap),k=q.p+'|'+q.t+'|'+q.i;if(seen.has(k))continue;seen.add(k);expansions++;if(q.i===goals.length){let available=true;for(let t=q.t;t<=max;t++)if(!free(q.p,t,a.id)){available=false;break;}if(available){const path=[];for(let p=q;p;p=p.prev)path.push(p);return path.reverse();}}
+   const goals=a.goals,holdable=(p,t)=>{for(let k=t;k<=max;k++)if(!free(p,k,a.id))return false;return true;},advance=(p,i,t)=>{while(i<goals.length&&p===goals[i]){if(i===goals.length-1&&!holdable(p,t))break;i++;}return i;},heur=(p,i)=>{if(i>=goals.length)return 0;let d=dist(p,goals[i]);for(let j=i+1;j<goals.length;j++)d+=dist(goals[j-1],goals[j]);return d;};
+   const i=advance(a.p,0,0),start={p:a.p,t:0,i,f:heur(a.p,i),prev:null,kind:'start'},heap=[start],seen=new Set();let count=0;
+   while(heap.length&&count++<80000){const q=heapPop(heap),k=q.p+'|'+q.t+'|'+q.i;if(seen.has(k))continue;seen.add(k);expansions++;if(q.i===goals.length&&q.p===goals.at(-1)){let available=true;for(let t=q.t;t<=max;t++)if(!free(q.p,t,a.id)){available=false;break;}if(available){const path=[];for(let p=q;p;p=p.prev)path.push(p);return path.reverse();}}
     if(q.t>=max-1)continue;const t=q.t+1;for(const e of [...(edgeCache.get(q.p)||[]),{to:q.p,kind:'wait',cost:1}]){if(!free(e.to,t,a.id)||w.barriers.has(e.to))continue;const other=res[q.t].get(e.to);if(other&&other!==a.id&&res[t].get(q.p)===other)continue;
      // Reservations for shared cells and edge swaps. No simultaneous
      // gap jumps in the dense coordinator: leave those to local physics.
      if(e.kind==='hop'&&dist(q.p,e.to)>1)continue;
-     const ni=advance(e.to,q.i),nk=e.to+'|'+t+'|'+ni;if(seen.has(nk))continue;const f=t+heur(e.to,ni)+(e.kind==='wait'?.06:0)+(goalSet.has(e.to)&&e.to!==goals.at(-1)?.04:0);heapPush(heap,{p:e.to,t,i:ni,f,prev:q,kind:e.kind});}
+     const ni=advance(e.to,q.i,t),nk=e.to+'|'+t+'|'+ni;if(seen.has(nk))continue;const f=t+heur(e.to,ni)+(e.kind==='wait'?.06:0)+(goalSet.has(e.to)&&e.to!==goals.at(-1)?.04:0);heapPush(heap,{p:e.to,t,i:ni,f,prev:q,kind:e.kind});}
    }return null;
   }
   for(const {a} of order){plans++;const p=route(a);if(!p){fail=a.id;break;}paths.set(a.id,p);for(const q of p)res[q.t].set(q.p,a.id);const last=p.at(-1);for(let t=last.t+1;t<=max;t++)res[t].set(last.p,a.id);}
   let violations=0,tick=0,transitions=0,waits=0;
+  if(keep)frames.push({tick:0,agents:w.agents.map(a=>({id:a.id,p:a.p,last:'ready',visible:a.visible})),barriers:[...w.barriers]});
   if(!fail)for(tick=1;tick<=max;tick++){
    const prev=new Map(w.agents.map(a=>[a.p,a.id])),next=new Map(),intents=[];
    for(const a of w.agents){const p=paths.get(a.id),q=p[Math.min(tick,p.length-1)],e=q.p!==a.p?(edgeCache.get(a.p)||[]).find(v=>v.to===q.p&&v.kind===q.kind):null;if(next.has(q.p)||q.p!==a.p&&!e||w.barriers.has(q.p))violations++;next.set(q.p,a.id);intents.push({a,q,e});}
