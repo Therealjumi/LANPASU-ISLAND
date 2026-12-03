@@ -1,0 +1,3 @@
+# LANPASU v011 — Universal physical integration lab
+
+Uses v068c27's exact packed Phase F cache format, read-only, one character at a time. Original E.3 motion tracks retarget from source rest deltas, and existing v007 casting/effect modules are reused. The lab previews demonstration target states; validated v010 combat is separate. No source creator or island modifications. No new full Phase F generation, no claim of all age stages or clipping certification; cached v068c27 captures are young-adult snapshots. Actual iPhone cache visibility, visual clipping, and runtime rig audit results require user tests. Decoys clone the selected rig and share geometry/materials but own separate skeletons.
