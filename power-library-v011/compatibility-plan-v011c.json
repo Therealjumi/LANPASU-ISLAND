@@ -1,0 +1,126 @@
+{
+  "version": "v011c",
+  "source": "v011b verified Pasgotte capture",
+  "cases": {
+    "originals": [
+      {
+        "name": "Pasgotte Hetell",
+        "foundation": "Female",
+        "age": 18,
+        "hair": "Hair_007",
+        "genes": 63
+      },
+      {
+        "name": "Soola Vigantow",
+        "foundation": "Female",
+        "age": 18,
+        "hair": "Hair_013",
+        "genes": 63
+      },
+      {
+        "name": "Melayn Siasi",
+        "foundation": "Female",
+        "age": 18,
+        "hair": "Hair_019",
+        "genes": 63
+      },
+      {
+        "name": "Brenidu Mofok",
+        "foundation": "Female",
+        "age": 18,
+        "hair": "Hair_001",
+        "genes": 63
+      },
+      {
+        "name": "Altak Bakstee",
+        "foundation": "Male",
+        "age": 18,
+        "hair": "Hair_006",
+        "genes": 63
+      },
+      {
+        "name": "Rymbog Exozy",
+        "foundation": "Male",
+        "age": 18,
+        "hair": "Hair_018",
+        "genes": 63
+      },
+      {
+        "name": "Vires Cersur",
+        "foundation": "Male",
+        "age": 18,
+        "hair": "Hair_012",
+        "genes": 63
+      },
+      {
+        "name": "Kul Hiyds",
+        "foundation": "Male",
+        "age": 18,
+        "hair": "Hair_024",
+        "genes": 63
+      }
+    ],
+    "variants": [
+      "Teen 12 female short/slender",
+      "Adult 35 male tall/muscular",
+      "Neutral intersex 18 compact",
+      "Neutral intersex 18 broad/tall",
+      "Mature adult 55 full body",
+      "Ancient elder 90 male"
+    ],
+    "personalOutfits": [
+      {
+        "character": "Jumari",
+        "filename": "LANPASU_Jumari_Complete_Outfit_v007.glb"
+      },
+      {
+        "character": "Pasgotte Hetell",
+        "filename": "LANPASU_Pasgotte_Complete_Outfit_v002.glb"
+      },
+      {
+        "character": "Soola Vigantow",
+        "filename": "LANPASU_Soola_Complete_Outfit_v001.glb"
+      },
+      {
+        "character": "Melayn Siasi",
+        "filename": "LANPASU_Melayn_Complete_Outfit_v002.glb"
+      },
+      {
+        "character": "Brenidu Mofok",
+        "filename": "LANPASU_Brenidu_Complete_Outfit_v002.glb"
+      },
+      {
+        "character": "Altak Bakstee",
+        "filename": "LANPASU_Altak_Complete_Outfit_v007.glb"
+      },
+      {
+        "character": "Rymbog Exozy",
+        "filename": "LANPASU_Rymbog_Complete_Outfit_v005.glb"
+      },
+      {
+        "character": "Vires Cersur",
+        "filename": "LANPASU_Vires_Complete_Outfit_v004.glb"
+      },
+      {
+        "character": "Kul Hiyds",
+        "filename": "LANPASU_Kul_Complete_Outfit_v003.glb"
+      }
+    ]
+  },
+  "expectedMaxCases": 23,
+  "checksPerLoadedCase": {
+    "castRelease": 12,
+    "motionBindings": 32,
+    "castLocomotion": 48,
+    "effectAnchors": 12,
+    "skinBones": 117,
+    "decoy": "same geometry/materials/morphs; independent bones"
+  },
+  "notes": [
+    "Real model tests run on device; not yet passed.",
+    "Existing creator and fitted cache sources are read-only.",
+    "Synthetic test profiles never saved to character library.",
+    "Missing personal outfit cache is not-tested; no fallback to starter.",
+    "Under-12, occupational and visual clipping not certified."
+  ]
+}
