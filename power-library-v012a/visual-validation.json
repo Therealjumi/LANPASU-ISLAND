@@ -1,0 +1,269 @@
+{
+  "version": "v012a",
+  "scope": "41 original GLB material-alpha calculations verified; GPU visual test pending",
+  "passed": 41,
+  "rows": [
+    {
+      "key": "false_presence/separation_band",
+      "sourceAlpha": 0.7,
+      "peakAlpha": 0.38,
+      "pass": true
+    },
+    {
+      "key": "false_presence/decoy_dissolve_fragment",
+      "sourceAlpha": 0.7,
+      "peakAlpha": 0.45,
+      "pass": true
+    },
+    {
+      "key": "false_presence/discovery_ring",
+      "sourceAlpha": 0.85,
+      "peakAlpha": 0.49,
+      "pass": true
+    },
+    {
+      "key": "rush/motion_streak_dark",
+      "sourceAlpha": 0.72,
+      "peakAlpha": 0.34,
+      "pass": true
+    },
+    {
+      "key": "rush/motion_streak_light",
+      "sourceAlpha": 0.85,
+      "peakAlpha": 0.46,
+      "pass": true
+    },
+    {
+      "key": "grounding/ankle_band_left",
+      "sourceAlpha": 1,
+      "peakAlpha": 0.58,
+      "pass": true
+    },
+    {
+      "key": "grounding/ankle_band_right",
+      "sourceAlpha": 1,
+      "peakAlpha": 0.58,
+      "pass": true
+    },
+    {
+      "key": "grounding/contact_disc",
+      "sourceAlpha": 0.18,
+      "peakAlpha": 0.1,
+      "pass": true
+    },
+    {
+      "key": "grounding/ground_seal",
+      "sourceAlpha": 0.9,
+      "peakAlpha": 0.5,
+      "pass": true
+    },
+    {
+      "key": "blinding_sparkles/sparkle_large",
+      "sourceAlpha": 0.95,
+      "peakAlpha": 0.62,
+      "pass": true
+    },
+    {
+      "key": "blinding_sparkles/sparkle_small",
+      "sourceAlpha": 0.9,
+      "peakAlpha": 0.6,
+      "pass": true
+    },
+    {
+      "key": "blinding_sparkles/sparkle_mint",
+      "sourceAlpha": 0.9,
+      "peakAlpha": 0.6,
+      "pass": true
+    },
+    {
+      "key": "blinding_sparkles/soft_veil",
+      "sourceAlpha": 0.16,
+      "peakAlpha": 0.08,
+      "pass": true
+    },
+    {
+      "key": "restoring_touch/contact_pulse",
+      "sourceAlpha": 0.65,
+      "peakAlpha": 0.36,
+      "pass": true
+    },
+    {
+      "key": "restoring_touch/recipient_ring",
+      "sourceAlpha": 0.85,
+      "peakAlpha": 0.46,
+      "pass": true
+    },
+    {
+      "key": "restoring_touch/restoration_glint",
+      "sourceAlpha": 0.95,
+      "peakAlpha": 0.62,
+      "pass": true
+    },
+    {
+      "key": "empower/transfer_stream",
+      "sourceAlpha": 0.85,
+      "peakAlpha": 0.45,
+      "pass": true
+    },
+    {
+      "key": "empower/attack_ready_token",
+      "sourceAlpha": 0.85,
+      "peakAlpha": 0.612,
+      "pass": true
+    },
+    {
+      "key": "empower/consumption_burst",
+      "sourceAlpha": 0.85,
+      "peakAlpha": 0.55,
+      "pass": true
+    },
+    {
+      "key": "center_pull/inward_ribbon",
+      "sourceAlpha": 0.88,
+      "peakAlpha": 0.43,
+      "pass": true
+    },
+    {
+      "key": "center_pull/inward_pulse",
+      "sourceAlpha": 0.95,
+      "peakAlpha": 0.6,
+      "pass": true
+    },
+    {
+      "key": "center_pull/convergence_ring",
+      "sourceAlpha": 0.8,
+      "peakAlpha": 0.48,
+      "pass": true
+    },
+    {
+      "key": "still_zone/zone_surface",
+      "sourceAlpha": 0.16,
+      "peakAlpha": 0.085,
+      "pass": true
+    },
+    {
+      "key": "still_zone/outer_boundary",
+      "sourceAlpha": 0.95,
+      "peakAlpha": 0.52,
+      "pass": true
+    },
+    {
+      "key": "still_zone/inner_boundary",
+      "sourceAlpha": 0.7,
+      "peakAlpha": 0.33,
+      "pass": true
+    },
+    {
+      "key": "still_zone/slow_marker",
+      "sourceAlpha": 0.75,
+      "peakAlpha": 0.45,
+      "pass": true
+    },
+    {
+      "key": "body_guard/shield_shell",
+      "sourceAlpha": 0.19,
+      "peakAlpha": 0.1,
+      "pass": true
+    },
+    {
+      "key": "body_guard/shell_equator",
+      "sourceAlpha": 0.75,
+      "peakAlpha": 0.34,
+      "pass": true
+    },
+    {
+      "key": "body_guard/impact_ripple",
+      "sourceAlpha": 0.95,
+      "peakAlpha": 0.58,
+      "pass": true
+    },
+    {
+      "key": "body_guard/impact_core",
+      "sourceAlpha": 0.9,
+      "peakAlpha": 0.64,
+      "pass": true
+    },
+    {
+      "key": "distortion_pulse/wave_front",
+      "sourceAlpha": 0.85,
+      "peakAlpha": 0.31,
+      "pass": true
+    },
+    {
+      "key": "distortion_pulse/wave_inner",
+      "sourceAlpha": 0.62,
+      "peakAlpha": 0.17,
+      "pass": true
+    },
+    {
+      "key": "distortion_pulse/wave_glint",
+      "sourceAlpha": 0.85,
+      "peakAlpha": 0.4,
+      "pass": true
+    },
+    {
+      "key": "slip/dodge_streak",
+      "sourceAlpha": 0.77,
+      "peakAlpha": 0.43,
+      "pass": true
+    },
+    {
+      "key": "slip/departure_ring",
+      "sourceAlpha": 0.72,
+      "peakAlpha": 0.44,
+      "pass": true
+    },
+    {
+      "key": "slip/arrival_ring",
+      "sourceAlpha": 0.85,
+      "peakAlpha": 0.49,
+      "pass": true
+    },
+    {
+      "key": "spark_burst/projectile_core",
+      "sourceAlpha": 0.98,
+      "peakAlpha": 0.7,
+      "pass": true
+    },
+    {
+      "key": "spark_burst/projectile_shell",
+      "sourceAlpha": 0.38,
+      "peakAlpha": 0.18,
+      "pass": true
+    },
+    {
+      "key": "spark_burst/trail_segment",
+      "sourceAlpha": 0.45,
+      "peakAlpha": 0.27,
+      "pass": true
+    },
+    {
+      "key": "spark_burst/impact_ring",
+      "sourceAlpha": 0.9,
+      "peakAlpha": 0.53,
+      "pass": true
+    },
+    {
+      "key": "spark_burst/impact_shard",
+      "sourceAlpha": 0.9,
+      "peakAlpha": 0.6,
+      "pass": true
+    }
+  ],
+  "mechanicsChanged": false,
+  "decoyAppearanceChanged": false,
+  "priorDeviceBenchmark": {
+    "version": "v012",
+    "fighters": 24,
+    "seconds": 60.013,
+    "meanSampleFPS": 59.8983,
+    "minSampleFPS": 56,
+    "casts": 304,
+    "checksPassed": 49,
+    "droppedSteps": 0,
+    "slotsCreated": 1626,
+    "slotsReleased": 1626,
+    "remainingSlots": 0,
+    "remainingDecoys": 0
+  }
+}
