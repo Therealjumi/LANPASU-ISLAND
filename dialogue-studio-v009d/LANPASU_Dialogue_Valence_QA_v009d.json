@@ -1,0 +1,25 @@
+{
+  "version": "v009d",
+  "checks": {
+    "normal opening never shows unrelated response-only actions": true,
+    "actual disagreement shows meaningful response text, no apology acceptance": true,
+    "apology acceptance only appears on an actual apology": true,
+    "new subject starts a new branch and prior disagreement does not persist": true,
+    "direct unauthorized branch commit rejected": true,
+    "relationship and age gates preserved": true,
+    "actor profile influences shared ranking": true,
+    "same actor pool for player and autonomous initiation": true,
+    "NPC only simulation remains bounded with no overlays": true,
+    "leave still immediate": true,
+    "player retains control after a resident answers and relationship grows": true,
+    "speech differs by MBTI and alignment profile": true,
+    "contact action presented without spoken request and decline accepted": true,
+    "accepted physical offer never claims completed contact or credits affinity when uncalibrated": true,
+    "declined spoken friendship does not reward affinity": true,
+    "all relationship types allow both positive and negative choices": true,
+    "different relationships expand rather than exclude baseline interactions": true,
+    "insult can be rejected and still affects affinity": true
+  },
+  "passed": 18,
+  "scope": "Node simulation of original v008 modules with contextual routing patch; not actual Safari"
+}
