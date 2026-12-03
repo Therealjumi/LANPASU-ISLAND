@@ -1,0 +1,28 @@
+{
+  "version": "v012",
+  "entry": "power-library-v012/index.mjs",
+  "dependencies": [
+    "power-library-v010/combat.mjs",
+    "power-library-v007/casting.mjs",
+    "power-library-v007/effects.mjs",
+    "LANPASU_E3_Character_All32.glb.gz"
+  ],
+  "runtime": "power-library-v012/runtime.mjs",
+  "qa": "power-library-v012/headless-validation.json",
+  "lab": "LANPASU_Final_Power_System_Optimization_v012.html",
+  "policy": "GEN33",
+  "masteryMode": "differentiated",
+  "runtimeLearning": false,
+  "mainIslandModified": false,
+  "physicalCompatibility": {
+    "source": "LANPASU_Expanded_Compatibility_QA_v011d.json",
+    "completed": 23,
+    "passed": 23,
+    "originals": 8,
+    "variants": 6,
+    "personalOutfits": 9,
+    "numericalChecks": 2392,
+    "visualClippingCertified": false
+  },
+  "deviceStress": "pending"
+}
