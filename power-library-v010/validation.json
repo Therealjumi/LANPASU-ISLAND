@@ -1,0 +1,1383 @@
+{
+  "version": "v010",
+  "status": "behavior validation completed; integration caveats remain",
+  "source": "v009 unchanged differentiated AI, Gen33 frozen; added non-behavioral per-team telemetry",
+  "runtimeLearning": false,
+  "mechanicsLocked": true,
+  "method": {
+    "fixedStep": 0.03333333333333333,
+    "formations": 7,
+    "seed": "1039919+i*587+j*1009",
+    "sideSwap": true,
+    "fixture": "Inactive roster slots begin at 1 HP, excluded from live combat. Active actors start 100 HP, including wounded formation.",
+    "duelSeconds": 120,
+    "unevenSeconds": 90,
+    "decoySeconds": 60,
+    "draw": "no team knocked out by time cap",
+    "roles": [
+      "Orbonsn",
+      "Aspelat",
+      "Kachity"
+    ],
+    "decoyMetrics": "per-team target locks and attack dismissals; not unique targets, not probabilities; opponent mastery 75"
+  },
+  "totalMatches": 434,
+  "groups": [
+    {
+      "category": "duel",
+      "label": "same role 0",
+      "level": 100,
+      "opponent": 1,
+      "rolesA": [
+        0
+      ],
+      "rolesB": [
+        0
+      ],
+      "seconds": 120,
+      "n": 14,
+      "wins": 14,
+      "losses": 0,
+      "draws": 0,
+      "score": 1,
+      "margin": 0.5454545454545455,
+      "decisions": 225.85714285714286,
+      "casts": 1.7142857142857142,
+      "decoys": 0,
+      "locks": 0,
+      "decoyAttacks": 0,
+      "telemetry": {
+        "shieldAbsorbed": 1239,
+        "groundingResisted": 0,
+        "reactiveDodges": 0,
+        "verifiedProjectileDodges": 0,
+        "evadedContact": 0,
+        "heals": 0,
+        "hpRestored": 0,
+        "boostConsumed": 0,
+        "blindedTargets": 0,
+        "interrupted": 0,
+        "pulse_ally_melee": 0,
+        "pulse_protect": 0,
+        "pulse_ranged_space": 0,
+        "pulse_escape": 0,
+        "slowEntries": 38,
+        "decoyThreatFeints": 0
+      }
+    },
+    {
+      "category": "duel",
+      "label": "same role 0",
+      "level": 100,
+      "opponent": 50,
+      "rolesA": [
+        0
+      ],
+      "rolesB": [
+        0
+      ],
+      "seconds": 120,
+      "n": 14,
+      "wins": 7,
+      "losses": 4,
+      "draws": 3,
+      "score": 0.6071428571428571,
+      "margin": 0.0021645021645021628,
+      "decisions": 691.5,
+      "casts": 6.428571428571429,
+      "decoys": 0,
+      "locks": 0,
+      "decoyAttacks": 0,
+      "telemetry": {
+        "shieldAbsorbed": 5341,
+        "groundingResisted": 0,
+        "reactiveDodges": 0,
+        "verifiedProjectileDodges": 0,
+        "evadedContact": 0,
+        "heals": 0,
+        "hpRestored": 0,
+        "boostConsumed": 0,
+        "blindedTargets": 0,
+        "interrupted": 0,
+        "pulse_ally_melee": 0,
+        "pulse_protect": 0,
+        "pulse_ranged_space": 0,
+        "pulse_escape": 0,
+        "slowEntries": 100,
+        "decoyThreatFeints": 0
+      }
+    },
+    {
+      "category": "duel",
+      "label": "same role 0",
+      "level": 75,
+      "opponent": 50,
+      "rolesA": [
+        0
+      ],
+      "rolesB": [
+        0
+      ],
+      "seconds": 120,
+      "n": 14,
+      "wins": 8,
+      "losses": 3,
+      "draws": 3,
+      "score": 0.6785714285714286,
+      "margin": 0.06421356421356421,
+      "decisions": 304.7142857142857,
+      "casts": 12.071428571428571,
+      "decoys": 0,
+      "locks": 0,
+      "decoyAttacks": 0,
+      "telemetry": {
+        "shieldAbsorbed": 4921,
+        "groundingResisted": 0,
+        "reactiveDodges": 0,
+        "verifiedProjectileDodges": 0,
+        "evadedContact": 0,
+        "heals": 0,
+        "hpRestored": 0,
+        "boostConsumed": 0,
+        "blindedTargets": 0,
+        "interrupted": 0,
+        "pulse_ally_melee": 0,
+        "pulse_protect": 0,
+        "pulse_ranged_space": 0,
+        "pulse_escape": 0,
+        "slowEntries": 182,
+        "decoyThreatFeints": 0
+      }
+    },
+    {
+      "category": "duel",
+      "label": "same role 0",
+      "level": 50,
+      "opponent": 50,
+      "rolesA": [
+        0
+      ],
+      "rolesB": [
+        0
+      ],
+      "seconds": 120,
+      "n": 14,
+      "wins": 7,
+      "losses": 7,
+      "draws": 0,
+      "score": 0.5,
+      "margin": 0,
+      "decisions": 142.07142857142858,
+      "casts": 9.571428571428571,
+      "decoys": 0,
+      "locks": 0,
+      "decoyAttacks": 0,
+      "telemetry": {
+        "shieldAbsorbed": 3122,
+        "groundingResisted": 0,
+        "reactiveDodges": 0,
+        "verifiedProjectileDodges": 0,
+        "evadedContact": 0,
+        "heals": 0,
+        "hpRestored": 0,
+        "boostConsumed": 0,
+        "blindedTargets": 0,
+        "interrupted": 0,
+        "pulse_ally_melee": 0,
+        "pulse_protect": 0,
+        "pulse_ranged_space": 0,
+        "pulse_escape": 0,
+        "slowEntries": 148,
+        "decoyThreatFeints": 0
+      }
+    },
+    {
+      "category": "duel",
+      "label": "same role 1",
+      "level": 100,
+      "opponent": 1,
+      "rolesA": [
+        1
+      ],
+      "rolesB": [
+        1
+      ],
+      "seconds": 120,
+      "n": 14,
+      "wins": 14,
+      "losses": 0,
+      "draws": 0,
+      "score": 1,
+      "margin": 0.8694083694083694,
+      "decisions": 140.35714285714286,
+      "casts": 5.642857142857143,
+      "decoys": 0,
+      "locks": 0,
+      "decoyAttacks": 0,
+      "telemetry": {
+        "shieldAbsorbed": 0,
+        "groundingResisted": 0,
+        "reactiveDodges": 0,
+        "verifiedProjectileDodges": 0,
+        "evadedContact": 0,
+        "heals": 0,
+        "hpRestored": 0,
+        "boostConsumed": 0,
+        "blindedTargets": 29,
+        "interrupted": 10,
+        "pulse_ally_melee": 0,
+        "pulse_protect": 0,
+        "pulse_ranged_space": 0,
+        "pulse_escape": 0,
+        "slowEntries": 0,
+        "decoyThreatFeints": 0
+      }
+    },
+    {
+      "category": "duel",
+      "label": "same role 1",
+      "level": 100,
+      "opponent": 50,
+      "rolesA": [
+        1
+      ],
+      "rolesB": [
+        1
+      ],
+      "seconds": 120,
+      "n": 14,
+      "wins": 14,
+      "losses": 0,
+      "draws": 0,
+      "score": 1,
+      "margin": 0.6262626262626263,
+      "decisions": 135.57142857142858,
+      "casts": 5.357142857142857,
+      "decoys": 0,
+      "locks": 0,
+      "decoyAttacks": 0,
+      "telemetry": {
+        "shieldAbsorbed": 0,
+        "groundingResisted": 0,
+        "reactiveDodges": 0,
+        "verifiedProjectileDodges": 0,
+        "evadedContact": 0,
+        "heals": 0,
+        "hpRestored": 0,
+        "boostConsumed": 0,
+        "blindedTargets": 35,
+        "interrupted": 16,
+        "pulse_ally_melee": 0,
+        "pulse_protect": 0,
+        "pulse_ranged_space": 0,
+        "pulse_escape": 0,
+        "slowEntries": 0,
+        "decoyThreatFeints": 0
+      }
+    },
+    {
+      "category": "duel",
+      "label": "same role 1",
+      "level": 75,
+      "opponent": 50,
+      "rolesA": [
+        1
+      ],
+      "rolesB": [
+        1
+      ],
+      "seconds": 120,
+      "n": 14,
+      "wins": 12,
+      "losses": 2,
+      "draws": 0,
+      "score": 0.8571428571428571,
+      "margin": 0.25108225108225113,
+      "decisions": 122.35714285714286,
+      "casts": 10.928571428571429,
+      "decoys": 0,
+      "locks": 0,
+      "decoyAttacks": 0,
+      "telemetry": {
+        "shieldAbsorbed": 0,
+        "groundingResisted": 0,
+        "reactiveDodges": 0,
+        "verifiedProjectileDodges": 0,
+        "evadedContact": 0,
+        "heals": 0,
+        "hpRestored": 0,
+        "boostConsumed": 0,
+        "blindedTargets": 87,
+        "interrupted": 26,
+        "pulse_ally_melee": 0,
+        "pulse_protect": 0,
+        "pulse_ranged_space": 0,
+        "pulse_escape": 0,
+        "slowEntries": 0,
+        "decoyThreatFeints": 0
+      }
+    },
+    {
+      "category": "duel",
+      "label": "same role 1",
+      "level": 50,
+      "opponent": 50,
+      "rolesA": [
+        1
+      ],
+      "rolesB": [
+        1
+      ],
+      "seconds": 120,
+      "n": 14,
+      "wins": 5,
+      "losses": 5,
+      "draws": 4,
+      "score": 0.5,
+      "margin": 0,
+      "decisions": 211.78571428571428,
+      "casts": 25.714285714285715,
+      "decoys": 0,
+      "locks": 0,
+      "decoyAttacks": 0,
+      "telemetry": {
+        "shieldAbsorbed": 0,
+        "groundingResisted": 0,
+        "reactiveDodges": 0,
+        "verifiedProjectileDodges": 0,
+        "evadedContact": 0,
+        "heals": 0,
+        "hpRestored": 0,
+        "boostConsumed": 0,
+        "blindedTargets": 138,
+        "interrupted": 24,
+        "pulse_ally_melee": 0,
+        "pulse_protect": 0,
+        "pulse_ranged_space": 0,
+        "pulse_escape": 0,
+        "slowEntries": 0,
+        "decoyThreatFeints": 0
+      }
+    },
+    {
+      "category": "duel",
+      "label": "same role 2",
+      "level": 100,
+      "opponent": 1,
+      "rolesA": [
+        2
+      ],
+      "rolesB": [
+        2
+      ],
+      "seconds": 120,
+      "n": 14,
+      "wins": 14,
+      "losses": 0,
+      "draws": 0,
+      "score": 1,
+      "margin": 0.691919191919192,
+      "decisions": 193,
+      "casts": 4.571428571428571,
+      "decoys": 29,
+      "locks": 19,
+      "decoyAttacks": 25,
+      "telemetry": {
+        "shieldAbsorbed": 0,
+        "groundingResisted": 0,
+        "reactiveDodges": 25,
+        "verifiedProjectileDodges": 0,
+        "evadedContact": 6,
+        "heals": 0,
+        "hpRestored": 0,
+        "boostConsumed": 0,
+        "blindedTargets": 0,
+        "interrupted": 0,
+        "pulse_ally_melee": 0,
+        "pulse_protect": 0,
+        "pulse_ranged_space": 0,
+        "pulse_escape": 29,
+        "slowEntries": 0,
+        "decoyThreatFeints": 46
+      }
+    },
+    {
+      "category": "duel",
+      "label": "same role 2",
+      "level": 100,
+      "opponent": 50,
+      "rolesA": [
+        2
+      ],
+      "rolesB": [
+        2
+      ],
+      "seconds": 120,
+      "n": 14,
+      "wins": 6,
+      "losses": 0,
+      "draws": 8,
+      "score": 0.7142857142857143,
+      "margin": 0.22655122655122656,
+      "decisions": 634.8571428571429,
+      "casts": 24.571428571428573,
+      "decoys": 85,
+      "locks": 80,
+      "decoyAttacks": 24,
+      "telemetry": {
+        "shieldAbsorbed": 0,
+        "groundingResisted": 0,
+        "reactiveDodges": 34,
+        "verifiedProjectileDodges": 0,
+        "evadedContact": 16,
+        "heals": 0,
+        "hpRestored": 0,
+        "boostConsumed": 0,
+        "blindedTargets": 0,
+        "interrupted": 0,
+        "pulse_ally_melee": 0,
+        "pulse_protect": 0,
+        "pulse_ranged_space": 0,
+        "pulse_escape": 223,
+        "slowEntries": 0,
+        "decoyThreatFeints": 11
+      }
+    },
+    {
+      "category": "duel",
+      "label": "same role 2",
+      "level": 75,
+      "opponent": 50,
+      "rolesA": [
+        2
+      ],
+      "rolesB": [
+        2
+      ],
+      "seconds": 120,
+      "n": 14,
+      "wins": 0,
+      "losses": 0,
+      "draws": 14,
+      "score": 0.5,
+      "margin": 0.10606060606060606,
+      "decisions": 448.7857142857143,
+      "casts": 35.42857142857143,
+      "decoys": 126,
+      "locks": 123,
+      "decoyAttacks": 20,
+      "telemetry": {
+        "shieldAbsorbed": 0,
+        "groundingResisted": 0,
+        "reactiveDodges": 9,
+        "verifiedProjectileDodges": 0,
+        "evadedContact": 0,
+        "heals": 0,
+        "hpRestored": 0,
+        "boostConsumed": 0,
+        "blindedTargets": 0,
+        "interrupted": 0,
+        "pulse_ally_melee": 0,
+        "pulse_protect": 0,
+        "pulse_ranged_space": 0,
+        "pulse_escape": 363,
+        "slowEntries": 0,
+        "decoyThreatFeints": 15
+      }
+    },
+    {
+      "category": "duel",
+      "label": "same role 2",
+      "level": 50,
+      "opponent": 50,
+      "rolesA": [
+        2
+      ],
+      "rolesB": [
+        2
+      ],
+      "seconds": 120,
+      "n": 14,
+      "wins": 0,
+      "losses": 0,
+      "draws": 14,
+      "score": 0.5,
+      "margin": 0,
+      "decisions": 298.64285714285717,
+      "casts": 35.714285714285715,
+      "decoys": 126,
+      "locks": 123,
+      "decoyAttacks": 18,
+      "telemetry": {
+        "shieldAbsorbed": 0,
+        "groundingResisted": 0,
+        "reactiveDodges": 0,
+        "verifiedProjectileDodges": 0,
+        "evadedContact": 0,
+        "heals": 0,
+        "hpRestored": 0,
+        "boostConsumed": 0,
+        "blindedTargets": 0,
+        "interrupted": 0,
+        "pulse_ally_melee": 0,
+        "pulse_protect": 0,
+        "pulse_ranged_space": 0,
+        "pulse_escape": 364,
+        "slowEntries": 0,
+        "decoyThreatFeints": 30
+      }
+    },
+    {
+      "category": "uneven",
+      "label": "2v3 omit 0",
+      "level": 75,
+      "opponent": 75,
+      "rolesA": [
+        1,
+        2
+      ],
+      "rolesB": [
+        0,
+        1,
+        2
+      ],
+      "seconds": 90,
+      "n": 14,
+      "wins": 0,
+      "losses": 14,
+      "draws": 0,
+      "score": 0,
+      "margin": -0.6914502164502166,
+      "decisions": 137.5,
+      "casts": 17.285714285714285,
+      "decoys": 29,
+      "locks": 25,
+      "decoyAttacks": 23,
+      "telemetry": {
+        "shieldAbsorbed": 777.3000000000002,
+        "groundingResisted": 16.999999999999908,
+        "reactiveDodges": 26,
+        "verifiedProjectileDodges": 0,
+        "evadedContact": 4,
+        "heals": 45,
+        "hpRestored": 1125,
+        "boostConsumed": 59,
+        "blindedTargets": 95,
+        "interrupted": 38,
+        "pulse_ally_melee": 7,
+        "pulse_protect": 9,
+        "pulse_ranged_space": 42,
+        "pulse_escape": 13,
+        "slowEntries": 60,
+        "decoyThreatFeints": 46
+      }
+    },
+    {
+      "category": "uneven",
+      "label": "2v3 omit 1",
+      "level": 75,
+      "opponent": 75,
+      "rolesA": [
+        0,
+        2
+      ],
+      "rolesB": [
+        0,
+        1,
+        2
+      ],
+      "seconds": 90,
+      "n": 14,
+      "wins": 0,
+      "losses": 14,
+      "draws": 0,
+      "score": 0,
+      "margin": -0.6786916786916787,
+      "decisions": 131.57142857142858,
+      "casts": 15,
+      "decoys": 27,
+      "locks": 29,
+      "decoyAttacks": 20,
+      "telemetry": {
+        "shieldAbsorbed": 1539.8000000000002,
+        "groundingResisted": 59.64769107658014,
+        "reactiveDodges": 23,
+        "verifiedProjectileDodges": 0,
+        "evadedContact": 10,
+        "heals": 23,
+        "hpRestored": 575,
+        "boostConsumed": 27,
+        "blindedTargets": 37,
+        "interrupted": 8,
+        "pulse_ally_melee": 4,
+        "pulse_protect": 6,
+        "pulse_ranged_space": 21,
+        "pulse_escape": 16,
+        "slowEntries": 114,
+        "decoyThreatFeints": 43
+      }
+    },
+    {
+      "category": "uneven",
+      "label": "2v3 omit 2",
+      "level": 75,
+      "opponent": 75,
+      "rolesA": [
+        0,
+        1
+      ],
+      "rolesB": [
+        0,
+        1,
+        2
+      ],
+      "seconds": 90,
+      "n": 14,
+      "wins": 0,
+      "losses": 14,
+      "draws": 0,
+      "score": 0,
+      "margin": -0.6227032227032228,
+      "decisions": 121.92857142857143,
+      "casts": 16.428571428571427,
+      "decoys": 27,
+      "locks": 21,
+      "decoyAttacks": 18,
+      "telemetry": {
+        "shieldAbsorbed": 1637.2500000000002,
+        "groundingResisted": 33.68187908907057,
+        "reactiveDodges": 15,
+        "verifiedProjectileDodges": 0,
+        "evadedContact": 4,
+        "heals": 36,
+        "hpRestored": 900,
+        "boostConsumed": 53,
+        "blindedTargets": 96,
+        "interrupted": 42,
+        "pulse_ally_melee": 2,
+        "pulse_protect": 4,
+        "pulse_ranged_space": 22,
+        "pulse_escape": 2,
+        "slowEntries": 139,
+        "decoyThreatFeints": 17
+      }
+    },
+    {
+      "category": "uneven",
+      "label": "2v3 omit 0",
+      "level": 100,
+      "opponent": 50,
+      "rolesA": [
+        1,
+        2
+      ],
+      "rolesB": [
+        0,
+        1,
+        2
+      ],
+      "seconds": 90,
+      "n": 14,
+      "wins": 0,
+      "losses": 14,
+      "draws": 0,
+      "score": 0,
+      "margin": -0.5670274170274171,
+      "decisions": 287.64285714285717,
+      "casts": 17.857142857142858,
+      "decoys": 32,
+      "locks": 36,
+      "decoyAttacks": 25,
+      "telemetry": {
+        "shieldAbsorbed": 598.1500000000001,
+        "groundingResisted": 12.999999999999817,
+        "reactiveDodges": 46,
+        "verifiedProjectileDodges": 1,
+        "evadedContact": 22,
+        "heals": 40,
+        "hpRestored": 1000,
+        "boostConsumed": 57,
+        "blindedTargets": 76,
+        "interrupted": 17,
+        "pulse_ally_melee": 0,
+        "pulse_protect": 12,
+        "pulse_ranged_space": 42,
+        "pulse_escape": 21,
+        "slowEntries": 62,
+        "decoyThreatFeints": 36
+      }
+    },
+    {
+      "category": "uneven",
+      "label": "2v3 omit 1",
+      "level": 100,
+      "opponent": 50,
+      "rolesA": [
+        0,
+        2
+      ],
+      "rolesB": [
+        0,
+        1,
+        2
+      ],
+      "seconds": 90,
+      "n": 14,
+      "wins": 0,
+      "losses": 14,
+      "draws": 0,
+      "score": 0,
+      "margin": -0.6404521404521405,
+      "decisions": 300.57142857142856,
+      "casts": 15.714285714285714,
+      "decoys": 31,
+      "locks": 31,
+      "decoyAttacks": 23,
+      "telemetry": {
+        "shieldAbsorbed": 1542.3500000000001,
+        "groundingResisted": 45.01183086511884,
+        "reactiveDodges": 34,
+        "verifiedProjectileDodges": 0,
+        "evadedContact": 20,
+        "heals": 27,
+        "hpRestored": 675,
+        "boostConsumed": 31,
+        "blindedTargets": 25,
+        "interrupted": 8,
+        "pulse_ally_melee": 5,
+        "pulse_protect": 6,
+        "pulse_ranged_space": 26,
+        "pulse_escape": 18,
+        "slowEntries": 106,
+        "decoyThreatFeints": 53
+      }
+    },
+    {
+      "category": "uneven",
+      "label": "2v3 omit 2",
+      "level": 100,
+      "opponent": 50,
+      "rolesA": [
+        0,
+        1
+      ],
+      "rolesB": [
+        0,
+        1,
+        2
+      ],
+      "seconds": 90,
+      "n": 14,
+      "wins": 0,
+      "losses": 14,
+      "draws": 0,
+      "score": 0,
+      "margin": -0.5034992784992786,
+      "decisions": 285.7857142857143,
+      "casts": 16.714285714285715,
+      "decoys": 32,
+      "locks": 33,
+      "decoyAttacks": 20,
+      "telemetry": {
+        "shieldAbsorbed": 1928.2500000000002,
+        "groundingResisted": 50.47056215911837,
+        "reactiveDodges": 2,
+        "verifiedProjectileDodges": 0,
+        "evadedContact": 0,
+        "heals": 38,
+        "hpRestored": 950,
+        "boostConsumed": 56,
+        "blindedTargets": 81,
+        "interrupted": 28,
+        "pulse_ally_melee": 0,
+        "pulse_protect": 7,
+        "pulse_ranged_space": 22,
+        "pulse_escape": 2,
+        "slowEntries": 156,
+        "decoyThreatFeints": 26
+      }
+    },
+    {
+      "category": "uneven",
+      "label": "2v3 omit 0",
+      "level": 100,
+      "opponent": 1,
+      "rolesA": [
+        1,
+        2
+      ],
+      "rolesB": [
+        0,
+        1,
+        2
+      ],
+      "seconds": 90,
+      "n": 14,
+      "wins": 14,
+      "losses": 0,
+      "draws": 0,
+      "score": 1,
+      "margin": 0.3508177008177008,
+      "decisions": 585.6428571428571,
+      "casts": 30.5,
+      "decoys": 46,
+      "locks": 37,
+      "decoyAttacks": 31,
+      "telemetry": {
+        "shieldAbsorbed": 1304.7,
+        "groundingResisted": 19.199999999999278,
+        "reactiveDodges": 70,
+        "verifiedProjectileDodges": 0,
+        "evadedContact": 24,
+        "heals": 65,
+        "hpRestored": 1625,
+        "boostConsumed": 81,
+        "blindedTargets": 124,
+        "interrupted": 52,
+        "pulse_ally_melee": 4,
+        "pulse_protect": 24,
+        "pulse_ranged_space": 56,
+        "pulse_escape": 18,
+        "slowEntries": 82,
+        "decoyThreatFeints": 80
+      }
+    },
+    {
+      "category": "uneven",
+      "label": "2v3 omit 1",
+      "level": 100,
+      "opponent": 1,
+      "rolesA": [
+        0,
+        2
+      ],
+      "rolesB": [
+        0,
+        1,
+        2
+      ],
+      "seconds": 90,
+      "n": 14,
+      "wins": 4,
+      "losses": 9,
+      "draws": 1,
+      "score": 0.32142857142857145,
+      "margin": -0.1976190476190476,
+      "decisions": 708.2857142857143,
+      "casts": 33.285714285714285,
+      "decoys": 62,
+      "locks": 44,
+      "decoyAttacks": 28,
+      "telemetry": {
+        "shieldAbsorbed": 2587.55,
+        "groundingResisted": 88.91292838349062,
+        "reactiveDodges": 57,
+        "verifiedProjectileDodges": 0,
+        "evadedContact": 32,
+        "heals": 58,
+        "hpRestored": 1450,
+        "boostConsumed": 55,
+        "blindedTargets": 31,
+        "interrupted": 6,
+        "pulse_ally_melee": 13,
+        "pulse_protect": 19,
+        "pulse_ranged_space": 42,
+        "pulse_escape": 79,
+        "slowEntries": 194,
+        "decoyThreatFeints": 85
+      }
+    },
+    {
+      "category": "uneven",
+      "label": "2v3 omit 2",
+      "level": 100,
+      "opponent": 1,
+      "rolesA": [
+        0,
+        1
+      ],
+      "rolesB": [
+        0,
+        1,
+        2
+      ],
+      "seconds": 90,
+      "n": 14,
+      "wins": 13,
+      "losses": 1,
+      "draws": 0,
+      "score": 0.9285714285714286,
+      "margin": 0.27390572390572393,
+      "decisions": 499.42857142857144,
+      "casts": 26.142857142857142,
+      "decoys": 38,
+      "locks": 30,
+      "decoyAttacks": 19,
+      "telemetry": {
+        "shieldAbsorbed": 2197.15,
+        "groundingResisted": 71.84641930724688,
+        "reactiveDodges": 5,
+        "verifiedProjectileDodges": 0,
+        "evadedContact": 1,
+        "heals": 48,
+        "hpRestored": 1200,
+        "boostConsumed": 78,
+        "blindedTargets": 102,
+        "interrupted": 32,
+        "pulse_ally_melee": 3,
+        "pulse_protect": 15,
+        "pulse_ranged_space": 18,
+        "pulse_escape": 7,
+        "slowEntries": 177,
+        "decoyThreatFeints": 27
+      }
+    },
+    {
+      "category": "decoy",
+      "label": "observer mastery 1",
+      "level": 1,
+      "opponent": 75,
+      "rolesA": [
+        0,
+        1,
+        2
+      ],
+      "rolesB": [
+        0,
+        1,
+        2
+      ],
+      "seconds": 60,
+      "n": 28,
+      "wins": 0,
+      "losses": 28,
+      "draws": 0,
+      "score": 0,
+      "margin": -0.7222222222222224,
+      "decisions": 112.35714285714286,
+      "casts": 29.214285714285715,
+      "decoys": 73,
+      "locks": 98,
+      "decoyAttacks": 53,
+      "telemetry": {
+        "shieldAbsorbed": 3427.1499999999996,
+        "groundingResisted": 77.11280619998726,
+        "reactiveDodges": 31,
+        "verifiedProjectileDodges": 1,
+        "evadedContact": 4,
+        "heals": 111,
+        "hpRestored": 2775,
+        "boostConsumed": 142,
+        "blindedTargets": 201,
+        "interrupted": 69,
+        "pulse_ally_melee": 24,
+        "pulse_protect": 25,
+        "pulse_ranged_space": 81,
+        "pulse_escape": 20,
+        "slowEntries": 334,
+        "decoyThreatFeints": 172
+      }
+    },
+    {
+      "category": "decoy",
+      "label": "observer mastery 25",
+      "level": 25,
+      "opponent": 75,
+      "rolesA": [
+        0,
+        1,
+        2
+      ],
+      "rolesB": [
+        0,
+        1,
+        2
+      ],
+      "seconds": 60,
+      "n": 28,
+      "wins": 0,
+      "losses": 28,
+      "draws": 0,
+      "score": 0,
+      "margin": -0.5824314574314575,
+      "decisions": 140.21428571428572,
+      "casts": 30.035714285714285,
+      "decoys": 75,
+      "locks": 97,
+      "decoyAttacks": 52,
+      "telemetry": {
+        "shieldAbsorbed": 3667.7999999999993,
+        "groundingResisted": 100.6165939107997,
+        "reactiveDodges": 32,
+        "verifiedProjectileDodges": 2,
+        "evadedContact": 6,
+        "heals": 123,
+        "hpRestored": 3075,
+        "boostConsumed": 146,
+        "blindedTargets": 177,
+        "interrupted": 66,
+        "pulse_ally_melee": 17,
+        "pulse_protect": 27,
+        "pulse_ranged_space": 84,
+        "pulse_escape": 28,
+        "slowEntries": 325,
+        "decoyThreatFeints": 131
+      }
+    },
+    {
+      "category": "decoy",
+      "label": "observer mastery 50",
+      "level": 50,
+      "opponent": 75,
+      "rolesA": [
+        0,
+        1,
+        2
+      ],
+      "rolesB": [
+        0,
+        1,
+        2
+      ],
+      "seconds": 60,
+      "n": 28,
+      "wins": 6,
+      "losses": 19,
+      "draws": 3,
+      "score": 0.26785714285714285,
+      "margin": -0.23060966810966813,
+      "decisions": 230.07142857142858,
+      "casts": 38.42857142857143,
+      "decoys": 96,
+      "locks": 114,
+      "decoyAttacks": 60,
+      "telemetry": {
+        "shieldAbsorbed": 4096.65,
+        "groundingResisted": 105.54624696061755,
+        "reactiveDodges": 52,
+        "verifiedProjectileDodges": 1,
+        "evadedContact": 14,
+        "heals": 155,
+        "hpRestored": 3875,
+        "boostConsumed": 166,
+        "blindedTargets": 253,
+        "interrupted": 79,
+        "pulse_ally_melee": 21,
+        "pulse_protect": 45,
+        "pulse_ranged_space": 92,
+        "pulse_escape": 63,
+        "slowEntries": 370,
+        "decoyThreatFeints": 127
+      }
+    },
+    {
+      "category": "decoy",
+      "label": "observer mastery 75",
+      "level": 75,
+      "opponent": 75,
+      "rolesA": [
+        0,
+        1,
+        2
+      ],
+      "rolesB": [
+        0,
+        1,
+        2
+      ],
+      "seconds": 60,
+      "n": 28,
+      "wins": 13,
+      "losses": 13,
+      "draws": 2,
+      "score": 0.5,
+      "margin": 0,
+      "decisions": 345.92857142857144,
+      "casts": 39.5,
+      "decoys": 96,
+      "locks": 108,
+      "decoyAttacks": 53,
+      "telemetry": {
+        "shieldAbsorbed": 4253.900000000001,
+        "groundingResisted": 108.50798352227785,
+        "reactiveDodges": 70,
+        "verifiedProjectileDodges": 2,
+        "evadedContact": 20,
+        "heals": 166,
+        "hpRestored": 4150,
+        "boostConsumed": 178,
+        "blindedTargets": 298,
+        "interrupted": 116,
+        "pulse_ally_melee": 14,
+        "pulse_protect": 34,
+        "pulse_ranged_space": 124,
+        "pulse_escape": 62,
+        "slowEntries": 326,
+        "decoyThreatFeints": 122
+      }
+    },
+    {
+      "category": "decoy",
+      "label": "observer mastery 100",
+      "level": 100,
+      "opponent": 75,
+      "rolesA": [
+        0,
+        1,
+        2
+      ],
+      "rolesB": [
+        0,
+        1,
+        2
+      ],
+      "seconds": 60,
+      "n": 28,
+      "wins": 23,
+      "losses": 2,
+      "draws": 3,
+      "score": 0.875,
+      "margin": 0.25298821548821554,
+      "decisions": 665.6785714285714,
+      "casts": 37.07142857142857,
+      "decoys": 88,
+      "locks": 89,
+      "decoyAttacks": 57,
+      "telemetry": {
+        "shieldAbsorbed": 4029.1999999999994,
+        "groundingResisted": 131.657917284477,
+        "reactiveDodges": 142,
+        "verifiedProjectileDodges": 4,
+        "evadedContact": 50,
+        "heals": 108,
+        "hpRestored": 2700,
+        "boostConsumed": 131,
+        "blindedTargets": 228,
+        "interrupted": 88,
+        "pulse_ally_melee": 25,
+        "pulse_protect": 52,
+        "pulse_ranged_space": 57,
+        "pulse_escape": 68,
+        "slowEntries": 361,
+        "decoyThreatFeints": 112
+      }
+    }
+  ],
+  "rules": [
+    {
+      "name": "Grounding: 90% forced resistance; voluntary and damage unchanged",
+      "pass": true
+    },
+    {
+      "name": "Body Guard: absorbs, overflows, does not block locomotion, expires",
+      "pass": true
+    },
+    {
+      "name": "Body Guard: swept shell intercept before body",
+      "pass": true
+    },
+    {
+      "name": "Still Zone: hostile half, allied normal, fixed location and expiry",
+      "pass": true
+    },
+    {
+      "name": "Still Zone + Rush and Slip: neither bypasses slow",
+      "pass": true
+    },
+    {
+      "name": "Center Pull: inward, cap, allies unaffected, no HP/stun",
+      "pass": true
+    },
+    {
+      "name": "Blinding Sparkles: cone, distinct timers, stale observation, movement and cast after stun",
+      "pass": true
+    },
+    {
+      "name": "Spark Burst: travel, one 20 HP hit, miss and cooldown",
+      "pass": true
+    },
+    {
+      "name": "Restoring Touch: +25, cap, no remote or Knock recovery, one contact",
+      "pass": true
+    },
+    {
+      "name": "Empower: +35% once; miss preserves; no stacking; expiry",
+      "pass": true
+    },
+    {
+      "name": "Distortion Pulse: one outward displacement, 90% Grounding counter, no damage/stun",
+      "pass": true
+    },
+    {
+      "name": "False Presence: indistinguishable observation, no HP/collider, projectile passes through, cleanup",
+      "pass": true
+    },
+    {
+      "name": "Rush: 1.5× voluntary, normal damage, expiry",
+      "pass": true
+    },
+    {
+      "name": "Slip: actual 2.5m, timed attack evasion, no environmental immunity, boundary",
+      "pass": true
+    },
+    {
+      "name": "Original timing contract: all windups, lifetimes, recoveries and cooldowns exact",
+      "pass": true
+    },
+    {
+      "name": "Element access and invalid release: no unauthorized powers or cooldown consumption",
+      "pass": true
+    },
+    {
+      "name": "Blind melee uses aimed arc rather than hidden current position",
+      "pass": true
+    },
+    {
+      "name": "Blind observer cannot acquire newly spawned decoy until vision returns",
+      "pass": true
+    },
+    {
+      "name": "Blindness alone does not change speed or prohibit powers",
+      "pass": true
+    },
+    {
+      "name": "Shield and Grounding preserve voluntary locomotion",
+      "pass": true
+    },
+    {
+      "name": "Empower refreshes one charge; shield hit consumes charge",
+      "pass": true
+    },
+    {
+      "name": "Forced displacement and Slip stop at standing body obstruction",
+      "pass": true
+    },
+    {
+      "name": "Slow boundary swept: Rush cannot cross at unslowed speed",
+      "pass": true
+    },
+    {
+      "name": "External displacement is separate from voluntary slow",
+      "pass": true
+    },
+    {
+      "name": "Decoy has same-type ID, no identity flag, and walking passes through",
+      "pass": true
+    }
+  ],
+  "canon": [
+    {
+      "name": "AI healing threshold: 75 HP eligible, 75.01 HP not eligible",
+      "pass": true
+    },
+    {
+      "name": "Healing priority strictly increases with missing HP at identical conditions",
+      "pass": true
+    },
+    {
+      "name": "Healing selects single most injured in-range ally, no spillover",
+      "pass": true
+    },
+    {
+      "name": "Fleeing decoy increases distance from pursuer, survives ordinary proximity and expires",
+      "pass": true
+    },
+    {
+      "name": "Threat decoy approaches, feints, remains harmless and perceived as opponent",
+      "pass": true
+    },
+    {
+      "name": "AI chooses fleeing or threat decoy according to own health and visible danger",
+      "pass": true
+    },
+    {
+      "name": "Distortion Pulse offensive option: push one enemy into ally melee reach",
+      "pass": true
+    }
+  ],
+  "combinations": [
+    {
+      "name": "Grounding counters Center Pull and Distortion without blocking locomotion",
+      "pass": true,
+      "detail": "Forced effects resisted; HP and locomotion unchanged."
+    },
+    {
+      "name": "Center Pull creates allied melee opportunity",
+      "pass": true,
+      "detail": "Pull turns initial miss into 7 HP hit."
+    },
+    {
+      "name": "Still Zone + Spark Burst",
+      "pass": true,
+      "detail": "Half movement and normal projectile damage."
+    },
+    {
+      "name": "Body Guard + Restoring Touch",
+      "pass": true,
+      "detail": "Heal 25 HP without refilling shield."
+    },
+    {
+      "name": "Empower + melee one charge",
+      "pass": true,
+      "detail": "9.45 damage then 7."
+    },
+    {
+      "name": "Blindness prevents new decoy acquisition",
+      "pass": true,
+      "detail": "Acquisition resumes when vision returns."
+    },
+    {
+      "name": "Rush + Slip under Still Zone",
+      "pass": true,
+      "detail": "Slow applies to both abilities."
+    },
+    {
+      "name": "Slip avoids actual projectile",
+      "pass": true,
+      "detail": "Physical dodge avoids normal 20 HP hit."
+    },
+    {
+      "name": "AI chooses Grounding against visible displacement windup",
+      "pass": true,
+      "detail": "Selection verified; not a release guarantee."
+    },
+    {
+      "name": "AI chooses Body Guard against visible projectile",
+      "pass": true,
+      "detail": "Selection verified; not a release guarantee."
+    },
+    {
+      "name": "AI chooses Slip against visible projectile",
+      "pass": true,
+      "detail": "Selection verified; not a release guarantee."
+    }
+  ],
+  "repeatable": true,
+  "policy": {
+    "grounding": 1,
+    "body_guard": 1.191,
+    "still_zone": 1,
+    "center_pull": 1.211,
+    "blinding_sparkles": 1,
+    "spark_burst": 1,
+    "restoring_touch": 1,
+    "empower": 1,
+    "distortion_pulse": 1,
+    "false_presence": 1,
+    "rush": 1,
+    "slip": 1,
+    "opportunity": 1,
+    "safety": 1,
+    "teamwork": 0.79,
+    "control": 0.65,
+    "mobility": 1,
+    "patience": 1
+  },
+  "limitations": [
+    "Same-role Kachity L75 vs L50 and L50 mirror 14/14 draws; retreat and low damage suggest further tuning if needed, not certified as a single cause.",
+    "2 L100 fighters lost all 42 2v3 against L50; removing Aspelat also impaired L100 vs L1. Uneven team counts and composition matter.",
+    "Decoy targeting occurs at all mastery tiers; no proven mastery-dependent decoy recognition.",
+    "Counter tests verify scripted physical combinations and selection, not consistently timely autonomous casts. Verified projectile dodges rare relative to reactive Slip releases.",
+    "Headless tests; full rig/Phase F and iPhone rendering still pending."
+  ]
+}
