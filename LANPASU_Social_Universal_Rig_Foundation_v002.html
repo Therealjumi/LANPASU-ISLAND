@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>LANPASU • Social v002 • Rig Foundation</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e6eee4;color:#24483d;font:15px system-ui,sans-serif}main{max-width:850px;margin:auto;padding:24px 16px 40px}h1{font: bold 32px Georgia,serif;margin:8px 0}h2{font: bold 21px Georgia,serif;margin:0 0 10px}p{line-height:1.5;margin:8px 0;color:#536d62}small{color:#647a6e}.eyebrow{letter-spacing:.16em;font-size:11px;font-weight:800;color:#377761}.card{background:#fffdf4;border:1px solid #cbded0;border-radius:19px;padding:16px;margin:14px 0;box-shadow:0 4px 14px #203f3410}button,select{font:inherit;min-height:45px;border:1px solid #bed5c8;border-radius:11px;background:#e7f0e5;color:#24483d;padding:10px 14px}button{font-weight:700;cursor:pointer}button.primary{width:100%;background:#27624f;color:white;border:none}button:disabled,select:disabled{opacity:.45;cursor:default}button:focus-visible,select:focus-visible{outline:3px solid #b18b52}progress{width:100%;height:12px;accent-color:#44836b}.status{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.4;margin:10px 0}canvas{width:100%;height:380px;background:#edf4ec;border-radius:12px;display:block}#checks div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #e2e9dc;padding:9px 0;font-size:13px}#checks strong{text-align:right;overflow-wrap:anywhere}.good{color:#23704f}.bad{color:#a34232}.pending{color:#7c6d42}select{width:100%;margin-top:8px}pre{font:11px ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:220px;overflow:auto;background:#edf3e8;padding:10px;border-radius:8px}.row{display:flex;flex-wrap:wrap;gap:7px}.row button{flex:1}#clipList{font-size:12px;max-height:200px;overflow:auto}.tiny{font-size:12px}
+</style></head><body><main>
+<div class="eyebrow">LANPASU • INDEPENDENT SOCIAL DEVELOPMENT</div><h1>Universal Rig Foundation</h1><p>v002 — read-only inspection of the original creator rig and movement library. No island, clothing simulation, full mesh rendering or save-data changes.</p>
+<div class="card"><h2>Source inspection</h2><p>Reads only the JSON metadata of the original packed GLBs, stopping before geometry and animation keyframe buffers. No replacement character or dummy rig.</p><button id="start" class="primary">Start actual rig scan</button><progress id="progress" max="4" value="0"></progress><div id="status" class="status" role="status" aria-live="polite">Ready. Safari needs a network connection and gzip stream support.</div><button id="export" disabled>Export rig QA JSON</button></div>
+<div class="card"><h2>Rig compatibility</h2><div id="checks"><p>Scan not run.</p></div><p class="tiny">Metadata checks cannot establish skin deformation, physical contact, animation quality, or iPhone 16 gameplay performance.</p></div>
+<div class="card"><h2>Actual rest skeleton</h2><canvas id="rig" aria-label="Projection of original rig joint hierarchy"></canvas><div class="row"><button id="front" disabled>Front projection</button><button id="side" disabled>Side projection</button></div><select id="bone" disabled aria-label="Inspect joint"><option>Scan first</option></select><pre id="detail">No actual joint metadata loaded.</pre><p class="tiny">Positions come from source node transforms, not a generated mannequin. This is a rest-node projection, not a rendered skin or proof of bind-pose correctness.</p></div>
+<div class="card"><h2>Existing locomotion bindings</h2><div id="clipList">Scan first.</div></div>
+<div class="card"><h2>Social animation contract</h2><p>Keep individual rest transforms, joint order, inverse binds, bone lengths, gene morphs and clothing ownership unchanged. Match exact source bone names; reject ambiguous bindings. Use rest-relative rotation tracks and calibrated, per-character contact targets; never copy another character's bone positions or scales. Independent character state, shared immutable clip data. Restore locomotion after interruption. No paired contact without alignment and acceptance.</p><p class="tiny">Next phase: authored individual social clips. IK, contact calibration, clothing fit and live motion remain unvalidated here.</p></div>
+</main><script>
+"use strict";
+const $=id=>document.getElementById(id), EXPECTED=117, MAXJSON=16*1024*1024, MANIFEST="LANPASU_F_FullCustomization_Manifest.json";
+const STYLES=["Casual","Confident","Reserved","Athletic","Elegant","Playful","Grounded","Mysterious"], ACTIONS=["Idle","Walk","Run","Jump"];
+let result=null, graph=null, view="front", active=false;
+function status(s,p){$("status").textContent=s;if(p!==undefined)$("progress").value=p;}
+function assert(x,s){if(!x)throw new Error(s);}
+async function readManifest(){const r=await fetch("./"+MANIFEST,{cache:"no-cache"});assert(r.ok,"Manifest HTTP "+r.status);const m=await r.json();assert(m.format==="lanpasu-f-assetpack-gzip-slices-v1"&&m.partBytes>0&&m.parts&&m.assets,"Wrong manifest");return m;}
+// Pull only needed compressed slices, in order; do not allocate full packed models.
+function packedStream(m,key){
+ const a=m.assets[key];assert(a&&Number.isSafeInteger(a.compressedOffset)&&a.compressedBytes>0&&a.compressedOffset+a.compressedBytes<=m.compressedTotalBytes,"Invalid asset "+key);
+ const start=a.compressedOffset,end=start+a.compressedBytes;
+ let i=Math.floor(start/m.partBytes), reader=null, pos=0, lo=0, hi=0, abort=null, closed=false;
+ async function closePart(){if(reader){try{await reader.cancel()}catch{}reader=null;}if(abort){abort.abort();abort=null;}}
+ return new ReadableStream({
+ async pull(ctrl){try{while(!closed){
+  if(!reader){const base=i*m.partBytes;if(base>=end){closed=true;ctrl.close();return;}const part=m.parts[i];assert(part&&part.name&&part.bytes>0,"Missing part "+i);
+   lo=Math.max(0,start-base);hi=Math.min(part.bytes,end-base);assert(hi>lo,"Invalid part slice");
+   abort=new AbortController();const r=await fetch("./"+part.name,{signal:abort.signal,headers:{Range:"bytes="+lo+"-"+(hi-1)},cache:"no-store"});
+   assert(r.ok&&r.body,"Asset part HTTP "+r.status);
+   if(r.status===206){const range=r.headers.get("Content-Range");assert(range&&range.startsWith("bytes "+lo+"-"+(hi-1)+"/"),"Unexpected range response");pos=lo;}else{assert(r.status===200,"Unexpected HTTP "+r.status);pos=0;}
+   reader=r.body.getReader();
+  }
+  const {done,value}=await reader.read();if(done){assert(pos>=hi,"Truncated packed part");await closePart();i++;continue;}
+  const old=pos;pos+=value.byteLength;
+  const from=Math.max(0,lo-old),to=Math.min(value.byteLength,hi-old);
+  if(pos>=hi){await closePart();i++;}
+  if(to>from){ctrl.enqueue(value.subarray(from,to));return;}
+ }}catch(e){closed=true;await closePart();ctrl.error(e);}},
+ async cancel(){closed=true;await closePart();}
+ },{highWaterMark:0});
+}
+async function glbJSON(m,key){
+ assert(typeof DecompressionStream==="function","Safari gzip stream support unavailable");
+ const stream=packedStream(m,key).pipeThrough(new DecompressionStream("gzip"));
+ const reader=stream.getReader();let carry=new Uint8Array(0);
+ async function exact(n){const out=new Uint8Array(n);let at=0;while(at<n){if(!carry.length){const v=await reader.read();assert(!v.done,"Truncated GLB JSON");carry=v.value;}const k=Math.min(carry.length,n-at);out.set(carry.subarray(0,k),at);at+=k;carry=carry.subarray(k);}return out;}
+ try{const h=new DataView((await exact(20)).buffer);assert(h.getUint32(0,true)===0x46546c67&&h.getUint32(4,true)===2,"Invalid glTF 2 GLB");assert(h.getUint32(8,true)===m.assets[key].rawBytes,"Declared GLB size does not match manifest");const n=h.getUint32(12,true);assert(h.getUint32(16,true)===0x4e4f534a&&n>0&&n<=MAXJSON&&n+20<=h.getUint32(8,true),"Invalid or oversized JSON header");
+ const j=JSON.parse(new TextDecoder().decode(await exact(n)).replace(/\u0000+$/g,"").trim());return {j,jsonBytes:n};}
+ finally{reader.cancel().catch(()=>{});}
+}
+const I=()=>[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
+function mul(a,b){const r=Array(16).fill(0);for(let c=0;c<4;c++)for(let row=0;row<4;row++)for(let k=0;k<4;k++)r[c*4+row]+=a[k*4+row]*b[c*4+k];return r;}
+function local(n){if(n.matrix)return n.matrix;const [x,y,z,w]=n.rotation||[0,0,0,1],s=n.scale||[1,1,1],t=n.translation||[0,0,0];return [(1-2*y*y-2*z*z)*s[0],(2*x*y+2*z*w)*s[0],(2*x*z-2*y*w)*s[0],0,(2*x*y-2*z*w)*s[1],(1-2*x*x-2*z*z)*s[1],(2*y*z+2*x*w)*s[1],0,(2*x*z+2*y*w)*s[2],(2*y*z-2*x*w)*s[2],(1-2*x*x-2*y*y)*s[2],0,t[0],t[1],t[2],1];}
+function inspect(model,motion,m){
+ const j=model.j,k=motion.j,nodes=j.nodes||[],skins=j.skins||[],parent=Array(nodes.length).fill(-1),issues=[];
+ nodes.forEach((n,i)=>(n.children||[]).forEach(c=>{if(!Number.isInteger(c)||!nodes[c]){issues.push("Invalid child index "+c);return;}if(parent[c]!==-1)issues.push("Multiple parents for node "+c);parent[c]=i;}));
+ const skin=skins.find(s=>s.joints?.length===EXPECTED)||skins.slice().sort((a,b)=>(b.joints?.length||0)-(a.joints?.length||0))[0];assert(skin,"No skin found");
+ const ids=skin.joints||[],set=new Set(ids),cache=new Map(),visiting=new Set();
+ function world(i){assert(nodes[i],"Missing node "+i);if(cache.has(i))return cache.get(i);assert(!visiting.has(i),"Cycle at node "+i);visiting.add(i);const l=local(nodes[i]);assert(l.length===16&&l.every(Number.isFinite),"Invalid rest matrix "+i);const w=mul(parent[i]<0?I():world(parent[i]),l);visiting.delete(i);cache.set(i,w);return w;}
+ function nearest(i){let p=parent[i],guard=0;while(p>=0&&!set.has(p)){assert(++guard<=nodes.length,"Parent cycle");p=parent[p];}return p;}
+ const names=new Map(),joints=ids.map((id,index)=>{const n=nodes[id];assert(n,"Missing joint "+id);const name=n.name||"";if(name){if(!names.has(name))names.set(name,[]);names.get(name).push(id);}const w=world(id);return {index,node:id,name,parentNode:nearest(id),localMatrix:local(n),worldPosition:[w[12],w[13],w[14]]};});
+ const dup=[...names].filter(x=>x[1].length!==1).map(x=>x[0]),unnamed=joints.filter(x=>!x.name).length;
+ const ib=j.accessors?.[skin.inverseBindMatrices],inverseBindOK=!!ib&&ib.type==="MAT4"&&ib.componentType===5126&&ib.count===ids.length;
+ const expected=STYLES.flatMap(s=>ACTIONS.map(a=>s+"_"+a)),clips=(k.animations||[]).filter(a=>expected.includes(a.name)).map(a=>{
+ const mapped=[],missing=[],ambiguous=[],invalid=[];
+ for(const ch of a.channels||[]){const name=k.nodes?.[ch.target?.node]?.name||"",path=ch.target?.path,s=a.samplers?.[ch.sampler];if(!s||!k.accessors?.[s.input]||!k.accessors?.[s.output]||!["rotation","translation","scale","weights"].includes(path)){invalid.push({name,path});continue;}
+ const dest=names.get(name)||[];if(!dest.length)missing.push({name,path});else if(dest.length!==1)ambiguous.push({name,path});else mapped.push({name,node:dest[0],path});}
+ return {name:a.name,channelCount:(a.channels||[]).length,mappedCount:mapped.length,mapped,missing,ambiguous,invalid,metadataOK:mapped.length>0&&!missing.length&&!ambiguous.length&&!invalid.length};});
+ const uniqueClips=new Set(clips.map(c=>c.name)),compatible=clips.filter(c=>c.metadataOK).length;
+ const aliases={head:/head/i,neck:/neck/i,leftHand:/(left.*hand|hand.*left|hand[._-]l$|^l[._-]?hand$)/i,rightHand:/(right.*hand|hand.*right|hand[._-]r$|^r[._-]?hand$)/i,leftShoulder:/(left.*shoulder|shoulder.*left|shoulder[._-]l$)/i,rightShoulder:/(right.*shoulder|shoulder.*right|shoulder[._-]r$)/i,pelvis:/(pelvis|hips)/i,leftFoot:/(left.*foot|foot.*left|foot[._-]l$)/i,rightFoot:/(right.*foot|foot.*right|foot[._-]r$)/i};
+ const candidates=Object.fromEntries(Object.entries(aliases).map(([key,rx])=>[key,joints.filter(b=>rx.test(b.name)).map(b=>({name:b.name,node:b.node}))]));
+ const checks=[
+ {label:"Primary skin joint count",pass:ids.length===EXPECTED&&set.size===ids.length,value:ids.length+" / "+EXPECTED},
+ {label:"Named unique joint bindings",pass:!dup.length&&!unnamed,value:dup.length+" duplicate names, "+unnamed+" unnamed"},
+ {label:"Inverse-bind accessor metadata",pass:inverseBindOK,value:ib?ib.type+" × "+ib.count:"Missing"},
+ {label:"Hierarchy index consistency",pass:!issues.length,value:issues.length+" issues"},
+ {label:"Original movement clip coverage",pass:uniqueClips.size===32&&clips.length===32,value:uniqueClips.size+" / 32"},
+ {label:"Movement channel name bindings",pass:compatible===32&&clips.length===32,value:compatible+" / 32 metadata-compatible"}];
+ return {version:"social-v002",createdAt:new Date().toISOString(),scope:"read-only glTF JSON metadata; no mesh or keyframe values decoded",sources:{model:m.assets.model,motions:m.assets.motions,modelJSONBytes:model.jsonBytes,motionsJSONBytes:motion.jsonBytes},checks,skinCount:skins.length,skinJointCounts:skins.map(s=>s.joints?.length||0),jointCount:ids.length,joints,duplicateNames:dup,unnamed,issues,contactCandidates:candidates,contactStatus:"heuristic candidates only; surface calibration and user validation required",expectedMissingClips:expected.filter(x=>!uniqueClips.has(x)),clips,unvalidated:["full binary SHA256","inverse-bind numerical contents","animation keyframe values","skin and garment deformation","body-morph and age variants","IK and synchronized contact","iPhone 16 gameplay performance"],metadataPass:checks.every(c=>c.pass)};
+}
+function render(){if(!result)return;const checks=$("checks");checks.replaceChildren();for(const c of result.checks){const row=document.createElement("div"),label=document.createElement("span"),val=document.createElement("strong");label.textContent=c.label;val.textContent=(c.pass?"PASS · ":"REVIEW · ")+c.value;val.className=c.pass?"good":"bad";row.append(label,val);checks.append(row);}
+ const sel=$("bone");sel.replaceChildren();for(const b of result.joints){const opt=document.createElement("option");opt.value=String(b.node);opt.textContent=b.index+" · "+(b.name||"(unnamed)");sel.append(opt);}sel.disabled=false;for(const id of ["front","side","export"])$(id).disabled=false;
+ const list=$("clipList");list.replaceChildren();for(const c of result.clips){const p=document.createElement("p");p.className=c.metadataOK?"good":"bad";p.textContent=c.name+" · "+c.mappedCount+"/"+c.channelCount+" mapped";list.append(p);}if(!result.clips.length)list.textContent="No expected motion clips found.";showBone();}
+function draw(){const c=$("rig"),r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);c.width=Math.max(1,Math.round(r.width*d));c.height=Math.max(1,Math.round(r.height*d));const ctx=c.getContext("2d");ctx.scale(d,d);ctx.clearRect(0,0,r.width,r.height);if(!result?.joints.length)return;const axis=view==="front"?0:2,j=result.joints,x=j.map(b=>b.worldPosition[axis]),y=j.map(b=>b.worldPosition[1]),xmin=Math.min(...x),xmax=Math.max(...x),ymin=Math.min(...y),ymax=Math.max(...y),scale=Math.min((r.width-42)/Math.max(xmax-xmin,.01),(r.height-42)/Math.max(ymax-ymin,.01));const pts=new Map(j.map(b=>[b.node,[r.width/2+(b.worldPosition[axis]-(xmin+xmax)/2)*scale,r.height/2-(b.worldPosition[1]-(ymin+ymax)/2)*scale]]));ctx.strokeStyle="#729c88";ctx.lineWidth=1.7;for(const b of j){const p=pts.get(b.node),q=pts.get(b.parentNode);if(q){ctx.beginPath();ctx.moveTo(...q);ctx.lineTo(...p);ctx.stroke();}}for(const b of j){const p=pts.get(b.node),selected=String(b.node)===$("bone").value;ctx.fillStyle=selected?"#be8039":"#27624f";ctx.beginPath();ctx.arc(p[0],p[1],selected?5:2.3,0,Math.PI*2);ctx.fill();}ctx.fillStyle="#536d62";ctx.font="12px system-ui";ctx.fillText(view+" · source node transforms",12,18);}
+function showBone(){const b=result?.joints.find(b=>String(b.node)===$("bone").value);$("detail").textContent=b?JSON.stringify(b,null,2):"No joint selected";draw();}
+$("front").onclick=()=>{view="front";draw();};$("side").onclick=()=>{view="side";draw();};$("bone").onchange=showBone;window.addEventListener("resize",draw);
+$("start").onclick=async()=>{if(active)return;active=true;result=null;$("start").disabled=true;for(const id of ["export","front","side","bone"])$(id).disabled=true;$("checks").textContent="Scanning…";$("clipList").textContent="Scanning…";$("detail").textContent="Scanning…";draw();
+ try{status("1/4 · Reading the established asset manifest…",0);const m=await readManifest();status("2/4 · Streaming the character GLB JSON header…",1);const model=await glbJSON(m,"model");status("3/4 · Streaming existing motion GLB JSON header…",2);const motion=await glbJSON(m,"motions");status("4/4 · Checking source hierarchy and animation bindings…",3);result=inspect(model,motion,m);render();status(result.metadataPass?"Metadata checks passed. Physical character validation remains pending.":"Scan complete with review flags. Export the report.",4);}
+ catch(e){status("Scan stopped: "+e.message+"\nNo game or source asset was modified.");$("checks").textContent="Not validated";$("clipList").textContent="Not validated";$("detail").textContent="No validated joint metadata.";}
+ finally{active=false;$("start").disabled=false;$("start").textContent="Run rig scan again";}};
+$("export").onclick=()=>{if(!result)return;const u=URL.createObjectURL(new Blob([JSON.stringify(result,null,2)],{type:"application/json"})),a=document.createElement("a");a.href=u;a.download="LANPASU_Social_Rig_QA_v002.json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);};
+draw();
+</script></body></html>
