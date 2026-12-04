@@ -10963,7 +10963,7 @@ function h79Paint(now){
    if(h79InReach(actor,target)&&h79Clear(actor,target)){n.root.rotation.y=Math.atan2(b.p.x-p.x,b.p.z-p.z);const contact=h79Contact(actor);if(contact?.kind==='crandowz'&&contact.id===b.id){n.mood='idle';if(h79Start(actor,null,performance.now())){n.h165HuntSwing=n.h79Swing;h165Stats.huntAttempts++;}}return {meters:0};}return h165Move(n,b.p,budget,a,skip);}}
   a.kind=null;a.started=null;h165Status='Community awaiting demand or resources';return null;
  }
- function h165LiveTick(n,now){const d=h165Read();if(!d?.enabled||!d.onDuty||![d.cid,d.mid].includes(String(n.data.id))){h157ReleaseMarket(n);return false;}const a=h165StateFor(n);if(a.busy)return true;if(now<a.next)return !!a.working;
+ function h165LiveTick(n,now){const d=h165Read();if(!d?.enabled||![d.cid,d.mid].includes(String(n.data.id)))return false;if(!d.onDuty){if(String(n.data.id)===d.cid)h157ReleaseMarket(n);return false;}const a=h165StateFor(n);if(a.busy)return true;if(now<a.next)return !!a.working;
   a.next=now+330;const result=h165Work(n,d.minute,.24,false);a.working=!!result;if(!result)return false;
   if(result.event){const e=result.event;a.busy=true;Promise.resolve(window.parent.LANPASU_H165_COMMIT?.(e)).then(r=>{if(r?.ok)h165Finish(e,r);else{h165Stats.rejected++;h165Status='Supply deferred: '+(r?.reason||'unverified action');a.started=null;a.kind=null;if(e.kind==='wholesale')h157ReleaseMarket(n);}}).catch(()=>h165Stats.rejected++).finally(()=>{h165Proof.delete(e.id);a.busy=false;});}return true;}
 
