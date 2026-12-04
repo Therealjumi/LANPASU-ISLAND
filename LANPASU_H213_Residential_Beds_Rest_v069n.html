@@ -10894,6 +10894,7 @@ function h79Paint(now){
  let h165Status='Awaiting scheduled work',h165ReadAt=-Infinity,h165ReadCache=null;
  function h165Read(){const now=performance.now();if(now-h165ReadAt>350||h163SleepMode){h165ReadCache=window.parent.LANPASU_H165_READ?.();h165ReadAt=now;}return h165ReadCache;}
  function h165ChildReport(){return {status:h165Status,...h165Stats};}
+ function h177ReleaseDelivery(n){const a=h165States.get(n);if(a?.deliveryQueue){a.deliveryQueue=false;h157ReleaseMarket(n);}}
  function h165StateFor(n){let a=h165States.get(n);if(!a){a={next:0,busy:false,goal:null,journey:{},started:null,kind:null};h165States.set(n,a);}return a;}
  function h165Move(n,t,budget,a,skip=false){
   if(!a.goal||a.goal.distanceTo(t)>.75){a.goal=t.clone();a.journey={failures:0};a.started=null;a.kind=null;}
@@ -10929,12 +10930,12 @@ function h79Paint(now){
   if(e.kind==='gather-fruit')return h165TreeNear(n,d.trees[e.tree?.id]);if(e.kind==='gather-fish')return h165FishReach(n,h121Fish.find(f=>f.id===e.fish));return false;}
  function h165LiveEvidence(e){const q=h165Proof.get(e?.id);return !!q&&JSON.stringify(q.e)===JSON.stringify(e)&&h165Evidence(e,q.n,e.minute);}
  function h165Finish(e,r){if(!r.ok)return;const n=townNPCs.get(e.actor);if(n){const a=h165StateFor(n);a.started=null;a.kind=null;}if(!r.changed&&!r.duplicate)return;
-  if(e.kind==='gather-fish'){const f=h121Fish.find(f=>f.id===e.fish);if(f)h121Retire(f);if(r.changed)h165Stats.fish++;}else if(r.changed&&e.kind==='gather-fruit')h165Stats.fruit++;else if(r.changed)h165Stats[e.kind]++;if(r.changed)h165Stats.committed++;if(e.kind==='wholesale'&&n)h157ReleaseMarket(n);h165ReadAt=-Infinity;}
+  if(e.kind==='gather-fish'){const f=h121Fish.find(f=>f.id===e.fish);if(f)h121Retire(f);if(r.changed)h165Stats.fish++;}else if(r.changed&&e.kind==='gather-fruit')h165Stats.fruit++;else if(r.changed)h165Stats[e.kind]++;if(r.changed)h165Stats.committed++;if(e.kind==='wholesale'&&n)h177ReleaseDelivery(n);h165ReadAt=-Infinity;}
  function h165Work(n,minute,budget,skip=false){
   const d=h165Read();if(!d?.enabled||!d.onDuty||!h164Live(n)||n.h138Sleep?.phase==='sleeping')return null;
   const id=String(n.data.id),a=h165StateFor(n),p=n.root.position;if(a.busy)return {meters:0};
   const ready=k=>minute-(d.last[id+':'+k]??-Infinity)>=15-1e-6;
-  const food=window.parent.LANPASU_H63_FOOD?.decision(id);if(food?.kind==='eat'||food?.kind==='merchant-eat'||food?.kind==='buy'&&food?.pace==='run'){h157ReleaseMarket(n);a.started=null;a.kind=null;return null;}
+  const food=window.parent.LANPASU_H63_FOOD?.decision(id);if(food?.kind==='eat'||food?.kind==='merchant-eat'||food?.kind==='buy'&&(food?.pace==='run'||['travel','buying'].includes(n.h63Food?.phase))){h177ReleaseDelivery(n);a.started=null;a.kind=null;return null;}
   if(id===d.mid&&h47Duty&&h47At(n)&&!h47Conversation&&!h63Sale){
    const raw=Object.keys(H165_RAW).find(k=>(d.merchant?.inventory?.[H165_RAW[k].id]||0)>0&&(d.stock[H165_RAW[k].meal]||0)<12);
    if(raw&&ready('cook')){h165Status='Merchant preparing '+raw;n.mood='idle';return {event:h165Event(n,a,'cook',minute,{raw},skip)};}return null;}
@@ -10942,14 +10943,14 @@ function h79Paint(now){
   const inv=d.community.inventory||{},m=d.merchant,keys=Object.keys(H165_RAW),pipeline=k=>(d.stock[H165_RAW[k].meal]||0)+(m?.inventory?.[H165_RAW[k].id]||0)+(inv[H165_RAW[k].id]||0),demand=k=>pipeline(k)<12;
   const raw=keys.filter(k=>inv[H165_RAW[k].id]>0&&m&&m.balanceMinor>=H165_RAW[k].price&&(m.inventory?.[H165_RAW[k].id]||0)<8&&(d.stock[H165_RAW[k].meal]||0)+(m.inventory?.[H165_RAW[k].id]||0)<12).sort((x,y)=>(d.stock[H165_RAW[x].meal]||0)-(d.stock[H165_RAW[y].meal]||0))[0];
   // Rotate gathering tasks when both are demanded; abandon stalled destinations temporarily.
-  if(a.noProgress>=24){if(a.activeGather)a.avoidGather={kind:a.activeGather,until:minute+60};a.goal=null;a.journey={failures:0};a.route=null;a.shore=null;a.treeGoal=null;a.noProgress=0;a.kind=null;a.started=null;h157ReleaseMarket(n);}
+  if(a.noProgress>=24){if(a.activeGather)a.avoidGather={kind:a.activeGather,until:minute+60};a.goal=null;a.journey={failures:0};a.route=null;a.shore=null;a.treeGoal=null;a.noProgress=0;a.kind=null;a.started=null;h177ReleaseDelivery(n);}
   const canGather=k=>demand(k)&&(inv[H165_RAW[k].id]||0)<8&&!(a.avoidGather?.kind===k&&minute<a.avoidGather.until);
   const choices=keys.filter(canGather).sort((x,y)=>pipeline(x)-pipeline(y));
   if(!a.activeGather||!choices.includes(a.activeGather)||minute>=(a.gatherUntil||0)){a.activeGather=choices.find(k=>k!==a.activeGather)||choices[0]||null;a.gatherUntil=minute+60;a.started=null;a.kind=null;}
   
-  if(raw&&d.marketDuty&&d.marketAt&&ready('wholesale')){const market=h63Market(n);if(market.ok){h165Status='Community delivering '+raw;if(!h157Market(n,performance.now(),market)){n.mood='idle';return {meters:0};}if(h63AtCustomer(n,market)){n.mood='idle';return {event:h165Event(n,a,'wholesale',minute,{raw,merchant:d.mid},skip)};}
+  if(raw&&d.marketDuty&&d.marketAt&&ready('wholesale')){const market=h63Market(n);if(market.ok){h165Status='Community delivering '+raw;a.deliveryQueue=true;if(!h157Market(n,performance.now(),market)){n.mood='idle';return {meters:0};}if(h63AtCustomer(n,market)){n.mood='idle';return {event:h165Event(n,a,'wholesale',minute,{raw,merchant:d.mid},skip)};}
    if(!a.route||a.route.epoch!==h47Epoch)a.route=h63MakeRoute(n,market);const j=a.route;if(j){while(j.index<j.points.length&&h164Near(p,j.points[j.index]))j.index++;if(j.points[j.index])return h165Move(n,j.points[j.index],budget,a,skip);}}}
-  h157ReleaseMarket(n);
+  h177ReleaseDelivery(n);
   if(a.activeGather==='rawGeenaz'&&canGather('rawGeenaz')&&ready('gather-fish')){
    const fish=h121Fish.filter(f=>!f.claimed).sort((x,y)=>p.distanceToSquared(x.p)-p.distanceToSquared(y.p)).slice(0,4),f=fish.find(x=>h165FishReach(n,x));
    if(f){h165Status='Community fishing';n.mood='idle';return {event:h165Event(n,a,'gather-fish',minute,{fish:f.id},skip)};}
@@ -10963,9 +10964,9 @@ function h79Paint(now){
    if(h79InReach(actor,target)&&h79Clear(actor,target)){n.root.rotation.y=Math.atan2(b.p.x-p.x,b.p.z-p.z);const contact=h79Contact(actor);if(contact?.kind==='crandowz'&&contact.id===b.id){n.mood='idle';if(h79Start(actor,null,performance.now())){n.h165HuntSwing=n.h79Swing;h165Stats.huntAttempts++;}}return {meters:0};}return h165Move(n,b.p,budget,a,skip);}}
   a.kind=null;a.started=null;h165Status='Community awaiting demand or resources';return null;
  }
- function h165LiveTick(n,now){const d=h165Read();if(!d?.enabled||![d.cid,d.mid].includes(String(n.data.id)))return false;if(!d.onDuty){if(String(n.data.id)===d.cid)h157ReleaseMarket(n);return false;}const a=h165StateFor(n);if(a.busy)return true;if(now<a.next)return !!a.working;
+ function h165LiveTick(n,now){const d=h165Read();if(!d?.enabled||![d.cid,d.mid].includes(String(n.data.id)))return false;if(!d.onDuty){if(String(n.data.id)===d.cid)h177ReleaseDelivery(n);return false;}const a=h165StateFor(n);if(a.busy)return true;if(now<a.next)return !!a.working;
   a.next=now+330;const result=h165Work(n,d.minute,.24,false);a.working=!!result;if(!result)return false;
-  if(result.event){const e=result.event;a.busy=true;Promise.resolve(window.parent.LANPASU_H165_COMMIT?.(e)).then(r=>{if(r?.ok)h165Finish(e,r);else{h165Stats.rejected++;h165Status='Supply deferred: '+(r?.reason||'unverified action');a.started=null;a.kind=null;if(e.kind==='wholesale')h157ReleaseMarket(n);}}).catch(()=>h165Stats.rejected++).finally(()=>{h165Proof.delete(e.id);a.busy=false;});}return true;}
+  if(result.event){const e=result.event;a.busy=true;Promise.resolve(window.parent.LANPASU_H165_COMMIT?.(e)).then(r=>{if(r?.ok)h165Finish(e,r);else{h165Stats.rejected++;h165Status='Supply deferred: '+(r?.reason||'unverified action');a.started=null;a.kind=null;if(e.kind==='wholesale')h177ReleaseDelivery(n);}}).catch(()=>h165Stats.rejected++).finally(()=>{h165Proof.delete(e.id);a.busy=false;});}return true;}
 
 
  // H166: designated transportation is the primary navigation network.
