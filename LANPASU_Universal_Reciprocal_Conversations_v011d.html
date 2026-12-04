@@ -1,0 +1,371 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>LANPASU v011d · Reciprocal Conversations</title><style>
+*{box-sizing:border-box}body{margin:0;background:#e5e9df;color:#2e4839;font:16px system-ui;padding:14px}main{max-width:690px;margin:auto}h1{font-size:25px;margin:4px 0}h2{font-size:17px;margin:0 0 12px}small{color:#657568}section,details{background:#fffdf4;border:1px solid #c9d1c3;border-radius:16px;padding:14px;margin:12px 0}button,select{font:inherit;min-height:46px;padding:10px;border:1px solid #a7b8a5;border-radius:10px;background:#f2f4eb;color:#304b3c;touch-action:manipulation}button{cursor:pointer}button:disabled{opacity:.45}select{width:100%;margin:5px 0 10px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.row{display:flex;gap:8px;flex-wrap:wrap}.row button{flex:1}.full{width:100%;margin:5px 0;text-align:left}.green{color:#376c48;border-left:6px solid #649c76}.red{color:#9a4444;border-left:6px solid #ba7370}.pink{color:#9b4d78;border-left:6px solid #d68bad}.gray{color:#57615b;border-left:6px solid #999f9b}.score{font-weight:700;font-size:27px}.tile{background:#eff2e8;padding:10px;border-radius:10px}.line{padding:12px;border-radius:10px;background:#edf0e6;white-space:pre-wrap}.entry{border-bottom:1px solid #d9dfd2;padding:10px 0}.entry:last-child{border:0}.entry p{margin:4px 0;font-size:14px}.label{font-size:12px;color:#66776a}.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:7px;font-size:14px}.checks label{display:flex;align-items:center;gap:5px}input[type=checkbox]{width:20px;height:20px}#log{white-space:pre-wrap;overflow-wrap:anywhere;max-height:200px;overflow:auto;font:12px monospace}summary{font-weight:600;cursor:pointer}a{color:#38664a}.note{font-size:13px;color:#657568}
+
+.stage{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:15px;background:#e5ebdf;border-radius:13px;text-align:center}.avatar{font-size:35px}.speaker{font-size:13px;color:#607463;margin-bottom:4px}.bubble{background:#f1f2e8;padding:12px;border-radius:10px;margin:7px 0;white-space:pre-wrap}.bubble strong{display:block;font-size:13px;margin-bottom:4px}.primary{background:#426b55;color:white}.logscroll{max-height:220px;overflow:auto}.outcome{font-size:13px;font-weight:600}.qa{background:#eeefe6}.hint{font-size:13px;color:#657568}button.full{text-align:left}#status{font-weight:700}#controls{display:flex;flex-wrap:wrap;gap:6px}#controls button{flex:1}#endControls{display:flex;gap:6px}#endControls button{flex:1}details[open] summary{margin-bottom:12px}
+</style></head><body><main><small>LANPASU · STANDALONE DEVELOPMENT</small><h1>v011d — Universal Reciprocal Conversations</h1><p>One choice, one response. Continue or leave freely. Same 28 approved interactions.</p>
+<section><h2>Scenario & participants</h2><label>Interaction direction<select id="mode"><option value="pn">Player → NPC</option><option value="np">NPC → Player</option><option value="nn">NPC ↔ NPC</option></select></label><label>Scenario<select id="preset"><option value="stranger">Stranger</option><option value="friend">Friend · Good Friendz ready</option><option value="rival">Disliked · rivalry ready</option><option value="crush">Crush · confession ready</option><option value="lover">Lovers · date / proposal</option><option value="married">Married · affection / children</option><option value="market">Market · neutral</option><option value="mission">Mission · offered</option><option value="report">Mission · verified</option><option value="care">Care · infant simulation</option><option value="teach">Care · teach child</option><option value="season">Season / festival / occupation</option></select></label><div class="grid"><label>Left participant<select id="a"></select></label><label>Right participant<select id="b"></select></label></div><button class="full primary" id="start">Start conversation</button><p class="hint">Scenario change resets test data; changing participants preserves scores and locks.</p></section>
+<section><div class="stage"><div><div class="avatar">●</div><strong id="nameA"></strong></div><div><div class="avatar">●</div><strong id="nameB"></strong></div></div><div class="grid" style="margin-top:10px"><div class="tile"><small>Platonic RP</small><div id="p" class="score">0</div><strong id="ps"></strong></div><div class="tile"><small>Romantic RP</small><div id="r" class="score">0</div><strong id="rs"></strong></div></div><p id="locks"></p><h2 id="status">Conversation closed</h2><div id="speech" aria-live="polite"></div><div id="controls"></div><div id="choices"></div><div id="responses"></div><div id="endControls"></div><p id="notice" class="hint"></p></section>
+<details><summary>QA controls · NPC decisions & directional context</summary><p class="hint">NPC choices are controlled here for testing; no MBTI or autonomous social AI yet. During NPC ↔ NPC, the panel observes internal exchanges only.</p><label>NPC reply policy<select id="npcReply"><option value="good">Good</option><option value="bad">Bad</option><option value="leave">Leave</option></select></label><label>NPC initiation<select id="npcChoice"><option value="auto">Auto eligible choice</option></select></label><label>Context belongs to<select id="ctxSide"><option value="a">Left initiator → right recipient</option><option value="b">Right initiator → left recipient</option></select></label><div id="flags" class="checks"></div><label>Recipient occupation<select id="role"><option value="">None</option><option>Community worker</option><option>Meal / Market worker</option><option>Power Holder</option><option>Commission</option><option>Aceminlah</option><option>Performer</option></select></label><label>Mission state<select id="mission"><option value="none">None</option><option value="offered">Offered</option><option value="active">Active</option></select></label><label>Simulated infant ID<select id="careTarget"><option value="none">None</option><option value="qa_child">QA child</option></select></label><button class="full" id="range">QA: Move out of range</button><button class="full" id="seedP">QA: +20 platonic</button><button class="full" id="seedN">QA: −20 platonic</button><button class="full" id="seedR">QA: +20 romantic</button></details>
+<details><summary>Conversation history</summary><div id="history" class="logscroll"></div></details><section><h2>Validation <span id="qa"></span></h2><details><summary>Show logic checks</summary><div id="checks"></div></details><button class="full" id="export">Export QA report</button></section><details><summary>Phase boundaries</summary><p>NPC decisions are QA-controlled, not autonomous social intelligence.</p><p>Compact menu rotation is a proposed UI policy: up to 4–6 options, infant up to 3; all eligible options remain reachable.</p><p>Context flags and accepted world intents are simulated; actual activities/market/mission adapters follow in v011g.</p><p>Accepted travel invitations close conversation before the future physical activity. Ordinary rejection leaves conversation open.</p><p>Prior RP thresholds, rivalry rule and early romantic RP source remain provisional.</p><p>Original Melayn market and live island untouched. All prior source files remain preserved.</p></details></main><script>
+
+
+const policy={"socialMin":-100,"socialMax":100,"romanticMin":0,"romanticMax":100,"goodFriendzAt":40,"rivalsAt":-40,"crushAt":20,"loversAt":40,"romanticThresholdsProvisional":true,"belowLockDisplay":"permanent lock is the minimum displayed stage in its direction; actual RP stays unrestricted","maxLocksPerResident":3,"breakupAllowed":false,"rivalDeclaration":"explicit QA confirmation only; mutuality unresolved","lockLimitPerResident":3,"lockLimitPerCategory":1,"lockLimitPerPair":1},roster=[{"id":"jumi","name":"Jumi","age":"YA"},{"id":"melayn","name":"Melayn Siasi","age":"YA"},{"id":"altak","name":"Altak Bakstee","age":"YA"},{"id":"vires","name":"Vires Cersur","age":"YA"},{"id":"soola","name":"Soola Vigantow","age":"YA"},{"id":"kul","name":"Kul Hiyds","age":"YA"},{"id":"pasgotte","name":"Pasgotte Hetell","age":"YA"},{"id":"rymbog","name":"Rymbog Exozy","age":"YA"},{"id":"brenidu","name":"Brenidu Mofok","age":"YA"},{"id":"qa_child","name":"QA child","age":"Kid"},{"id":"qa_relative","name":"QA adult relative","age":"Adult"}],reservations={"soola":"kul","kul":"soola","pasgotte":"rymbog","rymbog":"pasgotte"},socialStages=[[-100,"Worst Enemies"],[-79,"Enemies"],[-59,"Rivals"],[-39,"Disliked"],[-19,"Unfriendly"],[0,"Strangers / Neutral"],[1,"Acquaintances"],[20,"Friends"],[40,"Good Friendz"],[60,"Best Friends"],[80,"BFFz"]],meta={"version":"v011b2","basePath":"LANPASU_Clean_Dialogue_Foundation_v011a.html","baseSha":"375fe112b452f069dc9fd8076cb9302405d4b54f","scope":"standalone architecture; no main-game changes","marketSource":{"path":"LANPASU_H213_Residential_Beds_Rest_v069j.html","blobSha":"1cd6517efb0e1707c0dc8d794240ffd2314e736e","checks":[{"label":"Existing dialogue entry","present":true,"line":516},{"label":"Existing dialogue dismissal","present":true,"line":509},{"label":"Existing catalogue browse","present":true,"line":518},{"label":"Role-based worker assignment","present":true,"line":529},{"label":"Finite stock ledger","present":true,"line":1447},{"label":"Purchase receipt signature","present":true,"line":1434},{"label":"Cooking consumes ingredients","present":true,"line":1919},{"label":"Existing market status","present":true,"line":11359},{"label":"First-person market gate","present":true,"line":510}]},"plannedCatalogCount":28,"activeDialogueCount":0,"activePersonalityCount":0,"policy":{"socialMin":-100,"socialMax":100,"romanticMin":0,"romanticMax":100,"goodFriendzAt":40,"rivalsAt":-40,"crushAt":20,"loversAt":40,"romanticThresholdsProvisional":true,"belowLockDisplay":"permanent lock is the minimum displayed stage in its direction; actual RP stays unrestricted","maxLocksPerResident":3,"breakupAllowed":false,"rivalDeclaration":"explicit QA confirmation only; mutuality unresolved","lockLimitPerResident":3,"lockLimitPerCategory":1,"lockLimitPerPair":1},"reservations":{"soola":"kul","kul":"soola","pasgotte":"rymbog","rymbog":"pasgotte"},"provisional":["Romantic RP 0–100 and thresholds 20 Crushes, 40 Lovers","Rival declaration confirmation rule unresolved; QA confirmation is not final mutuality rule","Engagement/ceremony readiness is explicit QA event, not live world verification"],"lockRules":{"maxPerCharacter":3,"maxPerCategory":1,"maxPerPair":1,"release":false,"breakup":false}};
+function createArchitecture(){
+ const people=new Map(roster.map(x=>[x.id,x])), pairs=new Map(), locks={friend:new Map(),rival:new Map(),romantic:new Map()}, events=[], used=new Set();
+ const key=(a,b)=>[a,b].sort().join("|");
+ const valid=(a,b)=>a!==b&&people.has(a)&&people.has(b);
+ const clone=x=>JSON.parse(JSON.stringify(x));
+ const clamp=(x,min,max)=>Math.max(min,Math.min(max,x));
+ const kin=(a,b)=>key(a,b)===key("jumi","qa_relative")||key(a,b)===key("jumi","qa_child");
+ const get=(a,b)=>{if(!valid(a,b))throw Error("Invalid pair");let k=key(a,b);if(!pairs.has(k))pairs.set(k,{a:[a,b].sort()[0],b:[a,b].sort()[1],platonic:0,romantic:0,activeRomance:"none"});return pairs.get(k)};
+ const owns=(type,a,b)=>locks[type].get(a)===b&&locks[type].get(b)===a;
+ const available=(type,a,b)=>valid(a,b)&&!locks[type].has(a)&&!locks[type].has(b)&&Object.keys(locks).every(t=>!owns(t,a,b))&&(type==="romantic"||!(reservations[a]===b&&reservations[b]===a));
+ const romanticAvailable=(a,b)=>owns("romantic",a,b)||(!locks.romantic.has(a)&&!locks.romantic.has(b));
+ function romanticEligible(a,b){
+  return valid(a,b)&&!kin(a,b)&&["YA","Adult","Elder","Oldest"].includes(people.get(a).age)&&["YA","Adult","Elder","Oldest"].includes(people.get(b).age)&&(!reservations[a]||reservations[a]===b)&&(!reservations[b]||reservations[b]===a)&&romanticAvailable(a,b);
+ }
+ function view(a,b){
+  const p=get(a,b),raw=socialStages.filter(x=>p.platonic>=x[0]).slice(-1)[0][1],friend=owns("friend",a,b),rival=owns("rival",a,b),romantic=owns("romantic",a,b),eligible=romanticEligible(a,b);
+  const displayed=friend?(p.platonic>=80?"BFFz":p.platonic>=60?"Best Friends":"Good Friendz"):rival?(p.platonic<=-80?"Worst Enemies":p.platonic<=-60?"Enemies":"Rivals"):p.platonic>=policy.goodFriendzAt?"Friends":p.platonic<=policy.rivalsAt?"Disliked":raw;
+  const romStage=!eligible?"Inactive":p.activeRomance!=="none"?({lovers:"Lovers",engaged:"Engaged",married:"Married"}[p.activeRomance]):p.romantic>=policy.crushAt?"Crushes":p.romantic>0?"Acquaintances":"Strangers";
+  return {...clone(p),rawSocial:raw,social:displayed,romanticStatus:romStage,romanticVisible:eligible,romanticRP:eligible?p.romantic:null,kinship:kin(a,b),locks:{friend,rival,romantic},can:{friend:!friend&&available("friend",a,b)&&p.platonic>=policy.goodFriendzAt,rival:!rival&&available("rival",a,b)&&p.platonic<=policy.rivalsAt,lovers:eligible&&available("romantic",a,b)&&p.activeRomance==="none"&&p.romantic>=policy.loversAt,engage:eligible&&romantic&&p.activeRomance==="lovers",marry:eligible&&romantic&&p.activeRomance==="engaged"},owners:{a:Object.fromEntries(Object.keys(locks).map(t=>[t,locks[t].get(a)||null])),b:Object.fromEntries(Object.keys(locks).map(t=>[t,locks[t].get(b)||null]))}};
+ }
+ function event(id,a,b,kind,fn){
+  if(typeof id!=="string"||!id.trim())return {ok:false,reason:"Event ID required"};
+  if(!valid(a,b))return {ok:false,reason:"Invalid participants"};
+  if(used.has(id))return {ok:false,reason:"Duplicate event; no changes"};
+  used.add(id);let result=fn(get(a,b));const entry={id,a,b,kind,...result};events.push(clone(entry));return clone(entry);
+ }
+ function apply(id,a,b,axis,delta){
+  return event(id,a,b,"rp",p=>{
+   if(!["platonic","romantic","neutral"].includes(axis)||!Number.isInteger(delta)||Math.abs(delta)>100||(axis==="neutral"&&delta!==0))return {ok:false,reason:"Invalid RP effect"};
+   if(axis==="romantic"&&!romanticEligible(a,b))return {ok:false,reason:"Romantic eligibility inactive"};
+   if(axis==="neutral")return {ok:true,axis,requested:0,applied:0};
+   const before=p[axis];p[axis]=clamp(before+delta,axis==="platonic"?policy.socialMin:policy.romanticMin,100);
+   return {ok:true,axis,requested:delta,applied:p[axis]-before,before,after:p[axis]};
+  });
+ }
+ function establish(id,a,b,type,confirmed){
+  return event(id,a,b,"lock",p=>{
+   if(!["friend","rival","romantic"].includes(type)||confirmed!==true)return {ok:false,reason:"Explicit confirmation required"};
+   const v=view(a,b);
+   if(type==="romantic"){
+    if(!v.can.lovers)return {ok:false,reason:"Romantic milestone not eligible"};
+   }else if(!v.can[type])return {ok:false,reason:"Lock unavailable or threshold unmet"};
+   if(!available(type,a,b))return {ok:false,reason:"One lock per category and one category per pair; unavailable"};
+   locks[type].set(a,b);locks[type].set(b,a);
+   if(type==="romantic"){
+    p.activeRomance="lovers";
+    // Deactivate outside romance immediately. Preserve historical RP privately,
+    // but the public view and future writes are blocked.
+   }
+   return {ok:true,type,status:type==="romantic"?"Lovers":type==="friend"?"Good Friendz":"Rivals"};
+  });
+ }
+ function milestone(id,a,b,kind,confirmed){
+  return event(id,a,b,"milestone",p=>{
+   if(confirmed!==true)return {ok:false,reason:"Explicit QA event confirmation required"};
+   const v=view(a,b);
+   if(!["engage","marry"].includes(kind)||!v.can[kind])return {ok:false,reason:"Milestone not available; permanent bonds cannot end"};
+   p.activeRomance=kind==="engage"?"engaged":"married";
+   return {ok:true,kind,activeRomance:p.activeRomance,romanticLockPreserved:owns("romantic",a,b)};
+  });
+ }
+ function report(){return {pairs:[...pairs.values()].map(p=>{const v=view(p.a,p.b);delete v.romantic;return v}),locks:Object.fromEntries(Object.entries(locks).map(([t,m])=>[t,Object.fromEntries(m)])),events:clone(events)}}
+ return Object.freeze({view,apply,establish,milestone,report});
+}
+function runChecks(){
+ const result=[];const test=(name,fn)=>{try{result.push({name,ok:!!fn()})}catch(e){result.push({name,ok:false,error:String(e)})}};
+ const fresh=createArchitecture, p="jumi",n="melayn",o="vires";
+ test("Shared pair state is reciprocal",()=>{let f=fresh();f.apply("1",p,n,"platonic",21);return f.view(n,p).platonic===21});
+ test("All ordinary positive stages are automatic",()=>{let f=fresh();return f.view(p,n).social==="Strangers / Neutral"&&f.apply("1",p,n,"platonic",1).ok&&f.view(p,n).social==="Acquaintances"&&f.apply("2",n,p,"platonic",19).ok&&f.view(p,n).social==="Friends"});
+ test("All ordinary negative stages are automatic",()=>{let f=fresh();f.apply("1",p,n,"platonic",-1);if(f.view(p,n).social!=="Unfriendly")return false;f.apply("2",n,p,"platonic",-19);return f.view(p,n).social==="Disliked"});
+ test("Unlocked +100 still Friends",()=>{let f=fresh();f.apply("1",p,n,"platonic",100);return f.view(p,n).social==="Friends"&&f.view(p,n).rawSocial==="BFFz"});
+ test("Unlocked -100 still Disliked",()=>{let f=fresh();f.apply("1",p,n,"platonic",-100);return f.view(p,n).social==="Disliked"&&f.view(p,n).rawSocial==="Worst Enemies"});
+ test("Good Friendz requires threshold and confirmation",()=>{let f=fresh();if(f.establish("1",p,n,"friend",true).ok)return false;f.apply("2",p,n,"platonic",40);return !f.establish("3",p,n,"friend",false).ok&&f.establish("4",p,n,"friend",true).ok&&f.view(n,p).social==="Good Friendz"});
+ test("Good Friendz advances to Best Friends and BFFz automatically",()=>{let f=fresh();f.apply("1",p,n,"platonic",40);f.establish("2",n,p,"friend",true);f.apply("3",p,n,"platonic",20);if(f.view(p,n).social!=="Best Friends")return false;f.apply("4",p,n,"platonic",20);return f.view(n,p).social==="BFFz"});
+ test("Rivals progresses to Enemies and Worst Enemies",()=>{let f=fresh();f.apply("1",p,n,"platonic",-40);f.establish("2",p,n,"rival",true);if(f.view(p,n).social!=="Rivals")return false;f.apply("3",p,n,"platonic",-20);if(f.view(p,n).social!=="Enemies")return false;f.apply("4",n,p,"platonic",-20);return f.view(p,n).social==="Worst Enemies"});
+ test("Friend lock blocks both participants from second friend lock",()=>{let f=fresh();f.apply("1",p,n,"platonic",40);f.establish("2",p,n,"friend",true);f.apply("3",p,o,"platonic",100);f.apply("4",n,o,"platonic",100);return !f.establish("5",o,p,"friend",true).ok&&!f.establish("6",n,o,"friend",true).ok&&f.view(o,p).social==="Friends"&&f.view(o,n).platonic===100});
+ test("Rival lock blocks second rival lock",()=>{let f=fresh();f.apply("1",p,n,"platonic",-40);f.establish("2",p,n,"rival",true);f.apply("3",p,o,"platonic",-100);return !f.establish("4",p,o,"rival",true).ok&&f.view(p,o).social==="Disliked"});
+ test("Good Friendz category persists even at -100 actual RP",()=>{let f=fresh();f.apply("1",p,n,"platonic",40);f.establish("2",p,n,"friend",true);f.apply("3",p,n,"platonic",-100);f.apply("4",n,p,"platonic",-40);let v=f.view(n,p);return v.platonic===-100&&v.social==="Good Friendz"&&v.locks.friend});
+ test("Rivals category persists even at +100 actual RP",()=>{let f=fresh();f.apply("1",p,n,"platonic",-40);f.establish("2",p,n,"rival",true);f.apply("3",p,n,"platonic",100);f.apply("4",n,p,"platonic",40);let v=f.view(n,p);return v.platonic===100&&v.social==="Rivals"&&v.locks.rival});
+ test("Romantic and platonic RP independent",()=>{let f=fresh();f.apply("1",p,n,"platonic",35);f.apply("2",n,p,"romantic",25);f.apply("3",p,n,"romantic",-5);return f.view(p,n).platonic===35&&f.view(p,n).romanticRP===20});
+ test("Automatic Crush without request",()=>{let f=fresh();f.apply("1",p,n,"romantic",20);return f.view(p,n).romanticStatus==="Crushes"&&!f.view(p,n).locks.romantic});
+ test("Romantic 100 cannot bypass Lovers lock",()=>{let f=fresh();f.apply("1",p,n,"romantic",100);return f.view(p,n).romanticStatus==="Crushes"});
+ test("Romance requires explicit mutual milestone confirmation",()=>{let f=fresh();f.apply("1",p,n,"romantic",40);return !f.establish("2",p,n,"romantic",false).ok&&f.establish("3",n,p,"romantic",true).ok&&f.view(p,n).romanticStatus==="Lovers"});
+ test("Existing outside Crush deactivates on romantic lock, both directions",()=>{let f=fresh();f.apply("1",p,o,"romantic",30);f.apply("2",n,o,"romantic",30);f.apply("3",p,n,"romantic",40);f.establish("4",p,n,"romantic",true);return [f.view(o,p),f.view(n,o)].every(v=>v.romanticStatus==="Inactive"&&v.romanticRP===null&&!v.can.lovers)&&!f.apply("5",o,p,"romantic",6).ok&&!f.apply("6",n,o,"romantic",6).ok});
+ test("Platonic interactions unaffected by romantic exclusivity",()=>{let f=fresh();f.apply("1",p,n,"romantic",40);f.establish("2",p,n,"romantic",true);return f.apply("3",o,p,"platonic",3).ok&&f.view(p,o).platonic===3});
+ test("Engagement and marriage ordered and one-time",()=>{let f=fresh();f.apply("1",p,n,"romantic",40);f.establish("2",p,n,"romantic",true);return !f.milestone("3",p,n,"marry",true).ok&&f.milestone("4",n,p,"engage",true).ok&&!f.milestone("5",p,n,"engage",true).ok&&f.milestone("6",p,n,"marry",true).ok&&f.view(p,n).romanticStatus==="Married"});
+ test("Breakup rejected in both directions and Lovers remains permanent",()=>{let f=fresh();f.apply("1",p,n,"romantic",40);f.establish("2",p,n,"romantic",true);return !f.milestone("3",n,p,"breakup",true).ok&&!f.milestone("4",p,n,"breakup",true).ok&&f.view(p,n).romanticStatus==="Lovers"&&!f.view(o,p).romanticVisible});
+ test("Already established romantic lock cannot be requested again",()=>{let f=fresh();f.apply("1",p,n,"romantic",40);f.establish("2",p,n,"romantic",true);return !f.establish("3",n,p,"romantic",true).ok&&!f.view(p,n).can.lovers});
+ test("Reserved canon pairs exclusive but not auto-lovers",()=>{let f=fresh();return f.view("soola","kul").romanticStatus==="Strangers"&&!f.view("soola","kul").locks.romantic&&!f.view("jumi","soola").romanticVisible&&!f.view("rymbog","kul").romanticVisible&&f.view("pasgotte","rymbog").romanticVisible});
+ test("Age and family romance gated",()=>{let f=fresh();return !f.apply("1",p,"qa_child","romantic",5).ok&&!f.apply("2","qa_relative",p,"romantic",5).ok&&f.apply("3",p,"qa_child","platonic",3).ok});
+ test("Equal opposite RP effects away from bounds",()=>{let f=fresh();f.apply("1",p,n,"platonic",6);f.apply("2",n,p,"platonic",-6);return f.view(p,n).platonic===0});
+ test("Clamp both axes",()=>{let f=fresh();f.apply("1",p,n,"platonic",100);f.apply("2",p,n,"platonic",5);f.apply("3",p,n,"romantic",100);f.apply("4",n,p,"romantic",5);if(f.view(p,n).platonic!==100||f.view(p,n).romanticRP!==100)return false;f.apply("5",p,n,"romantic",-100);f.apply("6",p,n,"romantic",-5);return f.view(p,n).romanticRP===0});
+ test("Neutral and leave zero RP",()=>{let f=fresh();return f.apply("1",p,n,"neutral",0).ok&&f.view(p,n).platonic===0&&f.view(p,n).romanticRP===0&&!f.apply("2",p,n,"neutral",1).ok});
+ test("Same exchange ID cannot apply twice even reversed",()=>{let f=fresh();f.apply("same",p,n,"platonic",3);return !f.apply("same",n,p,"platonic",3).ok&&f.view(p,n).platonic===3});
+ test("Same category cannot be reused by either participant; same pair cannot take another category",()=>{for(const first of ["friend","rival","romantic"]){let f=fresh(),i=0,uid=()=>String(++i),prep=(a,b,t)=>f.apply(uid(),a,b,t==="romantic"?"romantic":"platonic",t==="rival"?-100:100);prep(p,n,first);if(!f.establish(uid(),p,n,first,true).ok)return false;for(const t of ["friend","rival","romantic"]){for(const [a,b] of [[p,n],[n,p]]){prep(a,b,t);if(f.establish(uid(),a,b,t,true).ok)return false;}}for(const [a,b] of [[p,o],[o,p],[n,o],[o,n]]){prep(a,b,first);if(f.establish(uid(),a,b,first,true).ok)return false;}}return true;});
+ test("Self relationship denied",()=>!fresh().apply("1",p,p,"platonic",1).ok);
+ test("Romantic score may fall to zero without losing Lovers",()=>{let f=fresh();f.apply("1",p,n,"romantic",40);f.establish("2",p,n,"romantic",true);f.apply("3",n,p,"romantic",-100);return f.view(p,n).romanticStatus==="Lovers"&&f.view(p,n).romanticRP===0});
+ test("Friend lock leaves romantic and rival slots open with other people",()=>{let f=fresh();f.apply("1",p,n,"platonic",40);f.establish("2",p,n,"friend",true);f.apply("3",p,o,"romantic",100);f.apply("4",p,o,"platonic",-100);let v=f.view(p,o);return v.romanticRP===100&&v.romanticStatus==="Crushes"&&v.can.lovers&&v.can.rival&&v.social==="Disliked"});
+ test("Ordinary conversation exit leaves every lock and score intact",()=>{let f=fresh();f.apply("1",p,n,"romantic",40);f.establish("2",p,n,"romantic",true);let before=f.view(p,n);f.apply("3",n,p,"neutral",0);return JSON.stringify(before)===JSON.stringify(f.view(p,n))});
+ test("Separate unoccupied residents can establish their own locks",()=>{let f=fresh();f.apply("1",p,n,"platonic",40);f.establish("2",p,n,"friend",true);f.apply("3",o,"altak","platonic",-40);return f.establish("4",o,"altak","rival",true).ok&&f.view(p,n).locks.friend});
+ test("No relationship release or lock change API",()=>{let f=fresh();f.apply("1",p,n,"romantic",40);f.establish("2",p,n,"romantic",true);return ["unlock","leave","divorce","breakup"].every((k,i)=>!f.milestone("x"+i,p,n,k,true).ok)&&f.view(p,n).locks.romantic});
+ test("Three distinct partners per resident, reciprocal ownership",()=>{let f=fresh();f.apply("1",p,n,"platonic",40);f.establish("2",p,n,"friend",true);f.apply("3",p,o,"platonic",-40);f.establish("4",o,p,"rival",true);f.apply("5",p,"altak","romantic",40);if(!f.establish("6","altak",p,"romantic",true).ok)return false;let v=f.view(p,n);return v.owners.a.friend===n&&v.owners.a.rival===o&&v.owners.a.romantic==="altak"&&f.view(o,p).owners.a.rival===p&&f.view("altak",p).owners.a.romantic===p;});
+ test("Existing friend and rival locks do not stop a separate resident from being romantically taken",()=>{let f=fresh();f.apply("1",p,n,"platonic",40);f.establish("2",p,n,"friend",true);f.apply("3",p,o,"platonic",-40);f.establish("4",p,o,"rival",true);f.apply("5",p,"altak","romantic",40);f.establish("6",p,"altak","romantic",true);return !f.view(p,n).romanticVisible&&!f.view(p,o).romanticVisible&&f.view(p,n).locks.friend&&f.view(p,o).locks.rival;});
+ test("Reserved romantic pair cannot take conflicting lock with each other",()=>{let f=fresh();f.apply("1","soola","kul","platonic",100);return !f.establish("2","kul","soola","friend",true).ok&&f.view("soola","kul").romanticVisible;});
+ return result;
+}
+
+const catalog=[{"id":"greet","label":"Greetings","axis":"platonic","weight":1,"init":"Eholala!","good":"Eholala! Good to see you!","bad":"Oh… it's you.","gate":"speaking","world":null,"action":false,"nonverbal":false},{"id":"chat","label":"Make small talk","axis":"platonic","weight":2,"init":"How has your Al been?","good":"Quite lovely, actually!","bad":"Why do you care?","gate":"speaking","world":null,"action":false,"nonverbal":false},{"id":"gift","label":"Give a gift","axis":"platonic","weight":3,"init":"Offers an item","good":"For me? How thoughtful!","bad":"Keep it.","gate":"gift","world":"gift","action":true,"nonverbal":false},{"id":"friend_lock","label":"Ask to be Good Friendz","axis":"platonic","weight":6,"init":"You've become quite dear to me. Shall we become Good Friendz?","good":"I'd love that!","bad":"I don't feel that strongly about you.","gate":"friend","world":null,"action":false,"nonverbal":false},{"id":"introduce","label":"Introduce someone","axis":"platonic","weight":2,"init":"There's another islander I'd like you to meet.","good":"I'd love to meet them!","bad":"I'm not interested.","gate":"introduce","world":"introduce","action":false,"nonverbal":false},{"id":"gather","label":"Invite fishing or gathering","axis":"platonic","weight":3,"init":"Shall we catch some Geenaz or gather Wabigan?","good":"That sounds lovely!","bad":"Not with you.","gate":"gather","world":"gather","action":false,"nonverbal":false},{"id":"explore","label":"Invite to explore","axis":"platonic","weight":3,"init":"Shall we explore the island together?","good":"Let's go!","bad":"I'd rather explore alone.","gate":"explore","world":"explore","action":false,"nonverbal":false},{"id":"meal","label":"Invite to eat together","axis":"platonic","weight":3,"init":"Shall we have some Daaimoce together?","good":"I'd love to!","bad":"I'd rather eat alone.","gate":"meal","world":"meal","action":false,"nonverbal":false},{"id":"rival_lock","label":"Declare rivalry","axis":"platonic","weight":6,"init":"From this Al onward, I consider you my rival.","good":"Must it really come to this?","bad":"The feeling is mutual.","gate":"rival","world":null,"action":false,"nonverbal":false},{"id":"confess","label":"Confess feelings / Become Lovers","axis":"romantic","weight":6,"init":"My feelings for you have grown beyond friendship. Will you be with me?","good":"I've been feeling the same.","bad":"I don't share those feelings.","gate":"lovers","world":null,"action":false,"nonverbal":false},{"id":"date","label":"Invite on a date","axis":"romantic","weight":4,"init":"Shall we spend some time together, just us?","good":"I'd love nothing more.","bad":"I'm not interested.","gate":"date","world":"date","action":false,"nonverbal":false},{"id":"propose","label":"Propose marriage","axis":"romantic","weight":8,"init":"Will you spend your life with me?","good":"Yes, I will!","bad":"I cannot promise you that.","gate":"engage","world":null,"action":false,"nonverbal":false},{"id":"affection","label":"Show affection","axis":"romantic","weight":3,"init":"Attempts affection","good":"Reciprocates affection","bad":"Pulls away","gate":"affection","world":"affection","action":true,"nonverbal":false},{"id":"children","label":"Discuss having children","axis":"romantic","weight":5,"init":"Would you like us to have a child?","good":"I'd love to grow our family.","bad":"That's not what I want.","gate":"children","world":"family_discussion","action":false,"nonverbal":false},{"id":"carry","label":"Hold / Carry","axis":"platonic","weight":2,"init":"Reaches toward child","good":"Reaches back happily","bad":"Fusses and resists","gate":"carry","world":"carry","action":true,"nonverbal":true},{"id":"feed","label":"Feed","axis":"platonic","weight":3,"init":"Offers appropriate Daaimoce","good":"Accepts food","bad":"Turns away","gate":"feed","world":"feed","action":true,"nonverbal":true},{"id":"teach","label":"Teach child a skill","axis":"platonic","weight":3,"init":"Shall I show you how to gather Wabigan?","good":"Yes! Teach me!","bad":"I don't want to!","gate":"teach","world":"teach","action":false,"nonverbal":false},{"id":"occupation","label":"Ask about occupation","axis":"neutral","weight":0,"init":"What is your occupation?","good":"I gather resources for our community.","bad":"I'm not able to discuss my work right now.","gate":"occupation","world":null,"action":false,"nonverbal":false},{"id":"season","label":"Ask about season","axis":"neutral","weight":0,"init":"When does Laweson begin?","good":"Laweson begins on Al 135.","bad":"I don't know.","gate":"season","world":null,"action":false,"nonverbal":false},{"id":"festival","label":"Ask about festival","axis":"neutral","weight":0,"init":"What is Awaopo?","good":"It's when we offer a sacrifice to the Deity in exchange for power.","bad":"I don't know the details.","gate":"festival","world":null,"action":false,"nonverbal":false},{"id":"browse","label":"Browse market menu","axis":"neutral","weight":0,"init":"What Daaimoce do you have?","good":"Opens available inventory","bad":"The market is closed.","gate":"browse","world":"market_browse","action":false,"nonverbal":false},{"id":"buy","label":"Buy","axis":"neutral","weight":0,"init":"Selects item to purchase","good":"Completes purchase","bad":"That's unavailable.","gate":"buy","world":"market_buy","action":true,"nonverbal":false},{"id":"sell","label":"Sell","axis":"neutral","weight":0,"init":"Offers resource for sale","good":"Completes sale","bad":"I cannot purchase that.","gate":"sell","world":"market_sell","action":true,"nonverbal":false},{"id":"mission","label":"Ask about mission","axis":"neutral","weight":0,"init":"Is there anything you need?","good":"The community needs more Wabigan.","bad":"I have no available mission.","gate":"mission","world":null,"action":false,"nonverbal":false},{"id":"mission_accept","label":"Accept mission","axis":"neutral","weight":0,"init":"I'll gather some for you.","good":"Your help is appreciated.","bad":"That mission is no longer available.","gate":"mission_accept","world":"mission_accept","action":false,"nonverbal":false},{"id":"mission_leave","label":"Leave mission","axis":"neutral","weight":0,"init":"Perhaps another Al.","good":"Very well.","bad":"Very well.","gate":"mission_leave","world":null,"action":false,"nonverbal":false},{"id":"mission_report","label":"Report finished","axis":"neutral","weight":0,"init":"I've gathered the Wabigan you requested.","good":"Verifies mission completion","bad":"I cannot verify completion yet.","gate":"mission_report","world":"mission_report","action":false,"nonverbal":false},{"id":"exit","label":"It's nothing / Leave","axis":"neutral","weight":0,"init":"Leaves conversation","good":"Conversation ended","bad":"Conversation ended","gate":"exit","world":null,"action":true,"nonverbal":false}],ctxDefault={"gift":false,"third":false,"gather":false,"explore":false,"meal":false,"date":false,"proposal":false,"contact":false,"home":false,"familySlot":false,"caregiver":false,"careTarget":"none","food":false,"carry":false,"teach":false,"role":"","season":false,"festival":false,"market":false,"stock":false,"funds":false,"sell":false,"mission":"none","verified":false},catalogMeta={"version":"v011c","basePath":"LANPASU_Universal_Relationship_Architecture_v011b2.html","baseSha":"9cab759481c0246be875fc66fb59f337e82dc393","planned":28,"provisional":["All RP weights are the latest proposed values, not final balancing.","Rivalry lock preview: mutual hostile response establishes the lock; de-escalating response does not. Final acceptance rule still open.","Romantic thresholds inherited from v011b2; early romantic RP source is unresolved and QA-seeded here. No new interaction invented.","Context gates are QA flags, not live world checks; no actual market, mission, inventory, animation or activity writes.","Ordinary conversation availability includes positive and negative responses, not separate tone variants."]};
+function createCatalogLab(){
+ const arch=createArchitecture(),used=new Set(),log=[];
+ const byId=new Map(catalog.map(x=>[x.id,x]));
+ const age=id=>roster.find(x=>x.id===id)?.age;
+ const adult=id=>["YA","Adult","Elder","Oldest"].includes(age(id));
+ function gate(a,b,x,c){
+  if(a===b||!age(a)||!age(b))return false;
+  const v=arch.view(a,b),speaking=!["Baby","Newborn"].includes(age(a))&&c.careTarget!==a,infant=c.careTarget===b,friend=v.platonic>=20||v.locks.friend||v.kinship;
+  if(x.id==="exit")return speaking;
+  if(!speaking)return false;
+  if(infant&&!["carry","feed"].includes(x.id))return false;
+  if(x.axis==="romantic"&&!v.romanticVisible)return false;
+  switch(x.gate){
+   case "speaking":return !infant;
+   case "gift":return c.gift&&!infant;
+   case "friend":return v.can.friend;
+   case "rival":return v.can.rival;
+   case "introduce":return friend&&c.third&&adult(a)&&adult(b);
+   case "gather":case "explore":return friend&&c[x.gate];
+   case "meal":return friend&&c.meal;
+   case "lovers":return v.can.lovers;
+   case "date":return v.locks.romantic&&c.date;
+   case "engage":return v.can.engage&&c.proposal;
+   case "affection":return v.locks.romantic&&c.contact;
+   case "children":return v.activeRomance==="married"&&c.home&&c.familySlot;
+   case "carry":return adult(a)&&infant&&c.caregiver&&c.home&&c.carry;
+   case "feed":return adult(a)&&infant&&c.caregiver&&c.home&&c.food;
+   case "teach":return adult(a)&&["Kid","Teen"].includes(age(b))&&c.caregiver&&c.home&&c.teach;
+   case "occupation":return !!c.role;
+   case "season":case "festival":return !!c[x.gate];
+   case "browse":return c.market;
+   case "buy":return c.market&&c.stock&&c.funds;
+   case "sell":return c.market&&c.sell&&c.gift;
+   case "mission":case "mission_accept":case "mission_leave":return c.mission==="offered";
+   case "mission_report":return c.mission==="active"&&c.verified;
+  }
+  return false;
+ }
+ function options(a,b,c){return catalog.filter(x=>gate(a,b,x,c))}
+ function preview(x,c,outcome){
+  if(outcome==="leave")return {text:"It's nothing / Leave",color:"gray",delta:0,axis:"neutral"};
+  const good=outcome==="good";
+  let t=good?x.good:x.bad;
+  if(good&&x.id==="occupation")t="I work as "+c.role+".";
+  if(x.id==="exit")t="Conversation ended.";
+  return {text:t,color:x.axis==="platonic"?(good?"green":"red"):x.axis==="romantic"?(good?"pink":"gray"):"gray",delta:(good?1:-1)*x.weight,axis:x.axis};
+ }
+ function resolve(id,a,b,key,outcome,c){
+  if(used.has(id))return {ok:false,reason:"Duplicate exchange ID"};
+  const x=byId.get(key);
+  if(!x||!["good","bad","leave"].includes(outcome)||!gate(a,b,x,c))return {ok:false,reason:"Interaction unavailable"};
+  used.add(id);const r=preview(x,c,outcome),v=arch.view(a,b);
+  let milestone=null;
+  if(outcome==="good"&&key==="friend_lock")milestone=arch.establish(id+":lock",a,b,"friend",true);
+  if(outcome==="bad"&&key==="rival_lock")milestone=arch.establish(id+":lock",a,b,"rival",true);
+  if(outcome==="good"&&key==="confess")milestone=arch.establish(id+":lock",a,b,"romantic",true);
+  if(outcome==="good"&&key==="propose")milestone=arch.milestone(id+":milestone",a,b,"engage",true);
+  if(milestone&&!milestone.ok)return {ok:false,reason:milestone.reason};
+  const rp=arch.apply(id+":rp",a,b,r.axis,r.delta);
+  const result={ok:rp.ok,id,actor:a,recipient:b,interaction:key,init:x.init,initColor:"gray",response:r.text,responseColor:r.color,axis:r.axis,requestedRP:r.delta,appliedRP:rp.applied??0,milestone,worldIntent:outcome==="good"&&x.world?{kind:x.world,status:"preview_only",applied:false}:null,conversationEnded:outcome==="leave"||key==="exit",before:{social:v.social,romance:v.romanticStatus},after:arch.view(a,b)};
+  log.push(JSON.parse(JSON.stringify(result)));return result;
+ }
+ return {arch,options,preview,resolve,report:()=>({architecture:arch.report(),exchanges:JSON.parse(JSON.stringify(log))})};
+}
+function catalogChecks(){
+ const results=[],test=(name,f)=>{try{results.push({name,ok:!!f()})}catch(e){results.push({name,ok:false,error:String(e)})}},p="jumi",n="melayn",o="vires",c={...ctxDefault},fresh=createCatalogLab;
+ test("Exactly 28 unique approved IDs; no breakup or legacy variants",()=>catalog.length===28&&new Set(catalog.map(x=>x.id)).size===28&&!catalog.some(x=>["breakup","warm","cold","repair","friend","close","best"].includes(x.id)));
+ test("9 social + 5 romantic + 3 caregiving + 10 functional + exit",()=>catalog.filter(x=>x.axis==="romantic").length===5&&catalog.filter(x=>x.axis==="neutral").length===11&&catalog.filter(x=>["carry","feed","teach"].includes(x.id)).length===3&&catalog.filter(x=>x.axis==="platonic").length===12);
+ test("Equal opposite weights and prescribed colors for every response",()=>{let f=fresh();return catalog.every(x=>{let g=f.preview(x,c,"good"),b=f.preview(x,c,"bad"),l=f.preview(x,c,"leave");return g.delta===-b.delta&&l.delta===0&&g.color===(x.axis==="platonic"?"green":x.axis==="romantic"?"pink":"gray")&&b.color===(x.axis==="platonic"?"red":"gray")})});
+ test("Greeting works in both directions and exactly once",()=>{let f=fresh();return f.resolve("1",p,n,"greet","good",c).appliedRP===1&&f.resolve("2",n,p,"greet","bad",c).appliedRP===-1&&!f.resolve("2",p,n,"greet","bad",c).ok&&f.arch.view(p,n).platonic===0});
+ test("Leave gives zero RP and no lock",()=>{let f=fresh();let r=f.resolve("1",p,n,"greet","leave",c);return r.conversationEnded&&r.appliedRP===0&&!r.milestone});
+ test("All ordinary speaking stages get greeting and small talk",()=>[-100,-40,-1,0,1,20,40,100].every(v=>{let f=fresh();f.arch.apply("seed",p,n,"platonic",v);let ids=f.options(p,n,c).map(x=>x.id);return ids.includes("greet")&&ids.includes("chat")}));
+ test("Friend milestone accepted only once; refusal does not lock",()=>{let f=fresh();f.arch.apply("seed",p,n,"platonic",50);let b=f.resolve("1",n,p,"friend_lock","bad",c);let g=f.resolve("2",p,n,"friend_lock","good",c);return !b.after.locks.friend&&b.appliedRP===-6&&g.after.locks.friend&&g.appliedRP===6&&!f.options(n,p,c).some(x=>x.id==="friend_lock")});
+ test("Rival mutual hostility preview creates negative lock once",()=>{let f=fresh();f.arch.apply("seed",p,n,"platonic",-50);let r=f.resolve("1",n,p,"rival_lock","bad",c);return r.after.locks.rival&&r.appliedRP===-6&&!f.options(p,n,c).some(x=>x.id==="rival_lock")});
+ test("Romance positive and negative do not alter platonic RP",()=>{let f=fresh();f.arch.apply("s1",p,n,"platonic",30);f.arch.apply("s2",p,n,"romantic",50);let b=f.resolve("1",n,p,"confess","bad",c);let g=f.resolve("2",p,n,"confess","good",c);return b.appliedRP===-6&&b.responseColor==="gray"&&g.after.locks.romantic&&g.after.platonic===30});
+ test("Outside romantic options blocked after lock, both ways",()=>{let f=fresh();f.arch.apply("s1",p,o,"romantic",50);f.arch.apply("s2",p,n,"romantic",50);f.resolve("1",p,n,"confess","good",c);return [f.options(p,o,c),f.options(o,p,c)].every(a=>!a.some(x=>x.axis==="romantic"))});
+ test("Proposal not repeated after acceptance",()=>{let f=fresh();f.arch.apply("s",p,n,"romantic",50);f.resolve("1",p,n,"confess","good",c);let cc={...c,proposal:true};let r=f.resolve("2",n,p,"propose","good",cc);return r.after.romanticStatus==="Engaged"&&!f.options(p,n,cc).some(x=>x.id==="propose")});
+ test("Contextual gift and activity require resources",()=>{let f=fresh();f.arch.apply("s",p,n,"platonic",25);return !f.options(p,n,c).some(x=>x.id==="gift"||x.id==="gather")&&f.options(p,n,{...c,gift:true,gather:true}).some(x=>x.id==="gather")});
+ test("Infant QA context limits care and uses nonverbal responses",()=>{let f=fresh(),cc={...c,careTarget:"qa_child",caregiver:true,home:true,carry:true,food:true};let ids=f.options(p,"qa_child",cc).map(x=>x.id);return ids.join()==="carry,feed,exit"&&f.resolve("1",p,"qa_child","feed","bad",cc).response==="Turns away"});
+ test("Neutral market actions never change RP or commit inventory",()=>{let f=fresh(),cc={...c,market:true,stock:true,funds:true};let r=f.resolve("1",p,n,"buy","good",cc);return r.appliedRP===0&&!r.worldIntent.applied&&r.responseColor==="gray"});
+ test("Functional context gates occupation season festival and mission report",()=>{let f=fresh();return !f.options(p,n,c).some(x=>x.axis==="neutral"&&x.id!=="exit")&&f.options(p,n,{...c,role:"Community worker",season:true,festival:true,mission:"active",verified:true}).filter(x=>x.axis==="neutral").length===5});
+ test("No world action on refused invitation",()=>{let f=fresh();f.arch.apply("s",p,n,"platonic",25);return f.resolve("1",p,n,"gather","bad",{...c,gather:true}).worldIntent===null});
+ return results;
+}
+
+function createConversationLab(){
+ const lab=createCatalogLab(),sessions=[],events=[];let serial=0,current=null;
+ const copy=x=>JSON.parse(JSON.stringify(x)),other=a=>a===current?.a?current.b:current?.a;
+ const exists=a=>roster.some(x=>x.id===a);
+ const record=(kind,detail={})=>{events.push(copy({session:current?.id??null,kind,...detail}));};
+ const state=()=>current?copy(current):null;
+ function open(a,b,mode,contextAB={},contextBA={}){
+  if(current?.active)return {ok:false,reason:"Finish current conversation first."};
+  if(a===b||!exists(a)||!exists(b)||!["pn","np","nn"].includes(mode))return {ok:false,reason:"Invalid participants or mode"};
+  if((mode==="nn"&&(a==="jumi"||b==="jumi"))||(mode!=="nn"&&a!=="jumi"&&b!=="jumi"))return {ok:false,reason:"Mode does not match participant roles"};
+  const player=mode==="nn"?null:"jumi",starter=mode==="pn"?player:mode==="np"?(a===player?b:a):a;
+  current={id:"session-"+(++serial),a,b,mode,player,starter,active:true,inRange:true,pending:null,last:null,preferred:starter,turn:0,rotation:{[a]:0,[b]:0},context:{[a]:{...ctxDefault,...contextAB},[b]:{...ctxDefault,...contextBA}},history:[],endedBy:null,endReason:null};
+  record("open",{a,b,mode,starter});return {ok:true,state:state()};
+ }
+ function close(actor,reason="leave"){
+  if(!current?.active)return {ok:false,reason:"Conversation already closed"};
+  if(actor!==null&&![current.a,current.b].includes(actor))return {ok:false,reason:"Not a participant"};
+  if(actor===null&&reason!=="out_of_range"&&reason!=="activity_departure"&&reason!=="qa_reset")return {ok:false,reason:"Invalid system exit"};
+  const abandoned=current.pending?.id??null;
+  current.active=false;current.pending=null;current.endedBy=actor;current.endReason=reason;
+  record("close",{actor,reason,abandonedExchange:abandoned,rp:0});
+  sessions.push(state());return {ok:true,conversationEnded:true,actor,reason,appliedRP:0};
+ }
+ function context(a,c){if(!current?.active||![current.a,current.b].includes(a))return false;current.context[a]={...ctxDefault,...c};record("context",{actor:a});return true;}
+ function range(v){if(!current?.active)return false;current.inRange=!!v;if(!v)close(null,"out_of_range");return true;}
+ function cap(a){const v=lab.arch.view(a,other(a)),c=current.context[a];if(c.careTarget===other(a))return 3;if(v.locks.romantic||v.locks.friend||v.locks.rival||v.kinship)return 6;if(v.platonic>=20||v.platonic<=-20)return 5;return 4;}
+ function eligible(a){if(!current?.active||!current.inRange||![current.a,current.b].includes(a))return [];return lab.options(a,other(a),current.context[a]);}
+ function menu(a,all=false){
+  let opts=eligible(a);if(all||opts.length<=cap(a))return opts;
+  let exit=opts.find(x=>x.id==="exit"),ordinary=opts.filter(x=>x.id!=="exit"),slots=cap(a)-(exit?1:0),offset=current.rotation[a]%ordinary.length;
+  return [...Array.from({length:slots},(_,i)=>ordinary[(offset+i)%ordinary.length]),...(exit?[exit]:[])];
+ }
+ function rotate(a){if(!current?.active||current.pending||![current.a,current.b].includes(a))return false;current.rotation[a]+=1;return true;}
+ function initiate(a,key){
+  if(!current?.active||!current.inRange||current.pending)return {ok:false,reason:"No available conversation turn"};
+  if(![current.a,current.b].includes(a))return {ok:false,reason:"Not a participant"};
+  if(current.turn===0&&a!==current.starter)return {ok:false,reason:"Opening participant must initiate first"};
+  const x=menu(a).find(x=>x.id===key);
+  if(!x)return {ok:false,reason:"Choice is not currently available"};
+  if(key==="exit")return close(a);
+  current.pending={id:current.id+"-exchange-"+(current.turn+1),actor:a,recipient:other(a),key,init:x.init,action:x.action,nonverbal:x.nonverbal,initColor:"gray"};
+  record("initiate",{...current.pending});return {ok:true,pending:copy(current.pending)};
+ }
+ function responses(actor){
+  if(!current?.active||current.pending?.recipient!==actor)return [];
+  let x=catalog.find(x=>x.id===current.pending.key),c=current.context[current.pending.actor];
+  return ["good","bad","leave"].map(outcome=>({outcome,...lab.preview(x,c,outcome)}));
+ }
+ function respond(actor,id,outcome){
+  if(!current?.active||!current.pending||current.pending.recipient!==actor||current.pending.id!==id)return {ok:false,reason:"Stale exchange or wrong recipient"};
+  if(!["good","bad","leave"].includes(outcome))return {ok:false,reason:"Unknown response"};
+  let p=current.pending;
+  if(outcome==="leave"){let r=close(actor,"recipient_left");return {...r,id,interaction:p.key,response:"It's nothing / Leave",responseColor:"gray",axis:"neutral"};}
+  const r=lab.resolve(id,p.actor,p.recipient,p.key,outcome,current.context[p.actor]);
+  current.pending=null;current.turn++;
+  if(!r.ok){current.preferred=p.recipient;record("blocked",{id,reason:r.reason});return r;}
+  current.last=copy(r);current.history.push(copy(r));current.preferred=p.recipient;current.rotation[p.actor]++;
+  record("response",{id,actor,interaction:p.key,outcome,axis:r.axis,appliedRP:r.appliedRP});
+  // World actions are intents only in this phase. Accepted travel invitations end
+  // dialogue so a later world adapter can begin actual activity; no world mutations.
+  if(r.worldIntent&&["gather","explore","meal","date"].includes(r.worldIntent.kind))close(null,"activity_departure");
+  return {...r,conversationEnded:!current.active};
+ }
+ function npcStep(a,choice="auto",outcome="good"){
+  if(!current?.active||a===current.player||![current.a,current.b].includes(a))return {ok:false,reason:"Not an active NPC"};
+  if(current.pending)return respond(a,current.pending.id,outcome);
+  let opts=menu(a);
+  if(!opts.length)return close(a,"no_eligible_choice");
+  let options=opts.filter(x=>x.id!=="exit"),x=choice==="auto"?options[current.turn%Math.max(1,options.length)]||opts[0]:opts.find(x=>x.id===choice);
+  if(!x)return {ok:false,reason:"NPC choice not eligible"};
+  return initiate(a,x.id);
+ }
+ return Object.freeze({lab,open,state,context,range,menu,rotate,initiate,responses,respond,close,npcStep,report:()=>({catalog:lab.report(),sessions:copy(sessions),current:state(),events:copy(events)})});
+}
+function conversationChecks(){
+ const out=[],test=(name,f)=>{try{out.push({name,ok:!!f()})}catch(e){out.push({name,ok:false,error:String(e)})}},p="jumi",n="melayn",o="altak",fresh=createConversationLab;
+ test("Player initiates, NPC responds, then player can continue without reopening",()=>{let f=fresh();f.open(p,n,"pn");let e=f.initiate(p,"greet").pending;let r=f.npcStep(n,"auto","good");return r.appliedRP===1&&f.state().active&&f.initiate(p,"chat").ok});
+ test("NPC initiates actual line, player has good bad leave",()=>{let f=fresh();f.open(p,n,"np");let r=f.npcStep(n,"greet");return r.pending.init==="Eholala!"&&f.responses(p).map(x=>x.outcome).join()==="good,bad,leave"&&f.respond(p,r.pending.id,"bad").appliedRP===-1&&f.state().active});
+ test("NPC to NPC both directions with one shared pair state",()=>{let f=fresh();f.open(n,o,"nn");f.npcStep(n,"greet");f.npcStep(o,"auto","good");f.npcStep(o,"chat");f.npcStep(n,"auto","bad");return f.lab.arch.view(n,o).platonic===-1&&f.state().turn===2});
+ test("Initiation alone gives zero RP",()=>{let f=fresh();f.open(p,n,"pn");f.initiate(p,"greet");return f.lab.arch.view(p,n).platonic===0&&f.state().pending.initColor==="gray"});
+ test("Only recipient can respond; stale response never applies twice",()=>{let f=fresh();f.open(p,n,"pn");let e=f.initiate(p,"greet").pending;return !f.respond(p,e.id,"good").ok&&f.respond(n,e.id,"good").ok&&!f.respond(n,e.id,"good").ok&&f.lab.arch.view(p,n).platonic===1});
+ test("No concurrent initiation during unanswered exchange",()=>{let f=fresh();f.open(p,n,"pn");f.initiate(p,"greet");return !f.initiate(n,"chat").ok&&!f.initiate(p,"chat").ok});
+ test("Player can leave instead of responding",()=>{let f=fresh();f.open(p,n,"np");let e=f.npcStep(n,"greet").pending;let r=f.respond(p,e.id,"leave");return r.conversationEnded&&!f.state().active&&f.lab.arch.view(p,n).platonic===0});
+ test("NPC can leave instead of responding",()=>{let f=fresh();f.open(p,n,"pn");f.initiate(p,"greet");let r=f.npcStep(n,"auto","leave");return r.conversationEnded&&f.state().endedBy===n&&f.lab.arch.view(p,n).platonic===0});
+ test("Either NPC can leave independent of who opened",()=>[n,o].every(a=>{let f=fresh();f.open(n,o,"nn");return f.close(a).ok&&!f.state().active&&f.state().endedBy===a}));
+ test("Either party can end after good or bad reply; no RP loss on exit",()=>{let f=fresh();f.open(p,n,"pn");let e=f.initiate(p,"chat").pending;f.respond(n,e.id,"bad");let r=f.close(p);return r.appliedRP===0&&f.lab.arch.view(p,n).platonic===-2});
+ test("Leaving range cancels unresolved exchange",()=>{let f=fresh();f.open(p,n,"pn");let e=f.initiate(p,"greet").pending;f.range(false);return !f.respond(n,e.id,"good").ok&&f.lab.arch.view(p,n).platonic===0});
+ test("Independent directional occupation and gift context",()=>{let f=fresh();f.open(p,n,"pn",{gift:true,role:"Meal / Market worker"},{});return f.menu(p,true).some(x=>x.id==="gift")&&!f.menu(n,true).some(x=>x.id==="gift")&&f.menu(p,true).some(x=>x.id==="occupation")&&!f.menu(n,true).some(x=>x.id==="occupation")});
+ test("Context change revalidates before response",()=>{let f=fresh();f.open(p,n,"pn",{gift:true});let e=f.initiate(p,"gift").pending;f.context(p,{});return !f.respond(n,e.id,"good").ok&&f.lab.arch.view(p,n).platonic===0&&f.state().active&&!f.state().pending});
+ test("Permanent milestone refreshes both menus immediately",()=>{let f=fresh();f.lab.arch.apply("seed",p,n,"platonic",45);f.open(p,n,"pn");let e=f.initiate(p,"friend_lock").pending;f.respond(n,e.id,"good");return f.lab.arch.view(n,p).locks.friend&&[p,n].every(a=>!f.menu(a,true).some(x=>x.id==="friend_lock"))});
+ test("Locked romantic rejection is gray and only romantic RP changes",()=>{let f=fresh();f.lab.arch.apply("seed",p,n,"romantic",50);f.open(p,n,"np");let e=f.npcStep(n,"confess").pending;let r=f.respond(p,e.id,"bad");return r.responseColor==="gray"&&r.appliedRP===-6&&f.lab.arch.view(p,n).platonic===0});
+ test("Accepted gathering departs; rejection stays",()=>[true,false].every(g=>{let f=fresh();f.lab.arch.apply("seed",p,n,"platonic",25);f.open(p,n,"pn",{gather:true});let e=f.initiate(p,"gather").pending;let r=f.respond(n,e.id,g?"good":"bad");return f.state().active===!g&&(!g||r.worldIntent.applied===false)}));
+ test("Compact menus retain exit and rotate across full eligible catalog",()=>{let f=fresh();f.lab.arch.apply("seed",p,n,"platonic",45);f.open(p,n,"pn",{gift:true,third:true,gather:true,explore:true,meal:true,role:"Merchant",season:true,festival:true,market:true,stock:true,funds:true,sell:true,mission:"offered"});let seen=new Set;for(let i=0;i<30;i++){let m=f.menu(p);if(m.length>5||!m.some(x=>x.id==="exit"))return false;m.forEach(x=>seen.add(x.id));f.rotate(p)}return f.menu(p,true).every(x=>seen.has(x.id))});
+ test("Closed session can reopen with preserved shared RP",()=>{let f=fresh();f.open(p,n,"pn");let e=f.initiate(p,"greet").pending;f.respond(n,e.id,"good");f.close(n);f.open(n,p,"np");return f.lab.arch.view(p,n).platonic===1&&f.state().history.length===0});
+ test("No outsider can initiate, respond or close",()=>{let f=fresh();f.open(p,n,"pn");let e=f.initiate(p,"greet").pending;return !f.respond(o,e.id,"good").ok&&!f.close(o).ok&&!f.initiate(o,"chat").ok});
+ test("Conversation exit does not release permanent relationship",()=>{let f=fresh();f.lab.arch.apply("seed",p,n,"romantic",50);f.lab.arch.establish("lock",p,n,"romantic",true);f.open(p,n,"pn");f.close(n);return f.lab.arch.view(p,n).locks.romantic&&f.lab.arch.view(p,n).romanticStatus==="Lovers"});
+ test("Market browsing neutral and preview only",()=>{let f=fresh();f.open(p,n,"pn",{market:true});let m=f.menu(p);while(!m.some(x=>x.id==="browse")){f.rotate(p);m=f.menu(p)}let e=f.initiate(p,"browse").pending;let r=f.respond(n,e.id,"good");return r.appliedRP===0&&!r.worldIntent.applied&&f.state().active});
+ test("Infant only gives nonverbal care response",()=>{let f=fresh();f.open(p,"qa_child","pn",{careTarget:"qa_child",caregiver:true,home:true,food:true},{careTarget:"qa_child"});let e=f.initiate(p,"feed").pending;return e.nonverbal&&f.respond("qa_child",e.id,"bad").response==="Turns away"});
+ test("NPC opening is role correct and Player cannot preempt",()=>{let f=fresh();f.open(p,n,"np");return !f.initiate(p,"greet").ok&&f.npcStep(n,"greet").ok});
+ return out;
+}
+const metaD={"version":"v011d","basePath":"LANPASU_Canonical_Interaction_Catalog_v011c.html","baseSha":"34e573304148db75527ae865a8d7c171f4b46387","scope":"standalone reciprocal conversation test","catalogCount":28,"provisional":["NPC decisions are QA-controlled, not autonomous social intelligence.","Compact menu rotation is a proposed UI policy: up to 4–6 options, infant up to 3; all eligible options remain reachable.","Context flags and accepted world intents are simulated; actual activities/market/mission adapters follow in v011g.","Accepted travel invitations close conversation before the future physical activity. Ordinary rejection leaves conversation open.","Prior RP thresholds, rivalry rule and early romantic RP source remain provisional."]};
+const $=id=>document.getElementById(id),name=id=>roster.find(x=>x.id===id)?.name||id;
+let f=createConversationLab(),contexts={a:{...ctxDefault},b:{...ctxDefault}},seedSeq=0,uiActor=null,notice="";
+const pair=()=>[$("a").value,$("b").value],mode=()=>$("mode").value,uid=()=>"seed-"+(++seedSeq);
+const btn=(t,fn,cls="gray")=>{let b=document.createElement("button");b.textContent=t;b.className="full "+cls;b.onclick=fn;return b};
+function fillPeople(){let m=mode(),aa=$("a").value,bb=$("b").value,opts=roster.filter(p=>m==="nn"?p.id!=="jumi":true);for(let k of ["a","b"]){let el=$(k);el.replaceChildren();for(let p of opts)el.add(new Option(p.name,p.id));}
+ $("a").value=m==="nn"?(aa&&aa!=="jumi"&&opts.some(p=>p.id===aa)?aa:"melayn"):"jumi";$("b").value=bb&&bb!==$("a").value&&opts.some(p=>p.id===bb)?bb:(m==="nn"?"altak":"melayn");}
+function clearContext(){contexts={a:{...ctxDefault},b:{...ctxDefault}};}
+function currentContext(){return contexts[$("ctxSide").value];}
+function syncContext(){let s=f.state();if(s?.active){f.context(s.a,contexts.a);f.context(s.b,contexts.b);}render();}
+function show(r){notice=r?.ok===false?r.reason:r?.conversationEnded?"Conversation ended.":r?.worldIntent?"World intent recorded only.":"";render();}
+function bubble(who,t,cls="gray"){let e=document.createElement("div");e.className="bubble "+cls;let h=document.createElement("strong");h.textContent=who;e.append(h,document.createTextNode(t));return e;}
+function actorName(a){return a===f.state()?.player?"You":name(a);}
+function render(){
+ let [a,b]=pair();if(a===b){$("b").value=roster.find(p=>p.id!==a&&(mode()!=="nn"||p.id!=="jumi")).id;return render();}
+ let s=f.state(),v=f.lab.arch.view(a,b),active=s?.active;
+ $("nameA").textContent=name(a);$("nameB").textContent=name(b);$("p").textContent=(v.platonic>0?"+":"")+v.platonic;$("ps").textContent=v.social;$("r").textContent=v.romanticRP??"—";$("rs").textContent=v.romanticStatus;$("locks").textContent=Object.keys(v.locks).filter(k=>v.locks[k]).map(k=>"🔒 "+k).join(" · ")||"No permanent lock for this pair";
+ $("status").textContent=active?(s.pending?"Awaiting "+actorName(s.pending.recipient)+"'s response":"Conversation open · "+s.turn+" exchanges"):"Conversation closed";
+ $("start").disabled=!!active;$("a").disabled=$("b").disabled=$("mode").disabled=!!active;$("range").disabled=!active;
+ for(let k of ["speech","controls","choices","responses","endControls"])$(k).replaceChildren();
+ $("notice").textContent=notice;
+ if(s?.last&&s.a===a&&s.b===b){let r=s.last;$("speech").append(bubble(actorName(r.actor),r.init),bubble(actorName(r.recipient),r.response+" · "+(r.appliedRP>0?"+":"")+r.appliedRP+" "+r.axis+" RP",r.responseColor));}
+ if(active&&s.pending){let e=s.pending;$("speech").replaceChildren(bubble(actorName(e.actor),e.action?"["+e.init+"]":e.init));
+ if(e.recipient===s.player){for(let r of f.responses(e.recipient))$("responses").append(btn(r.text+" · "+(r.delta>0?"+":"")+r.delta+" RP",()=>show(f.respond(e.recipient,e.id,r.outcome)),r.color));}
+ else {$("speech").append(document.createTextNode("NPC is responding internally."));$("controls").append(btn("QA: Resolve NPC response",()=>show(f.npcStep(e.recipient,"auto",$("npcReply").value))));}
+ }
+ if(active&&!s.pending){
+  let possible=s.turn===0?[s.starter]:[s.a,s.b];
+  if(!possible.includes(uiActor))uiActor=possible.includes(s.preferred)?s.preferred:possible[0];
+  if(s.player&&possible.includes(s.player)&&s.turn>0){$("controls").append(btn("You initiate",()=>{uiActor=s.player;render()}),btn("QA: NPC initiates",()=>{uiActor=s.player===a?b:a;render()}));}
+  if(!s.player){for(let actor of possible)$("controls").append(btn("QA: "+name(actor)+" initiates",()=>{uiActor=actor;render()}));}
+  let opts=f.menu(uiActor);
+  if(uiActor===s.player){for(let x of opts)$("choices").append(btn(x.label,()=>show(f.initiate(uiActor,x.id))));}
+  else {$("choices").append(btn("QA: NPC speaks",()=>show(f.npcStep(uiActor,$("npcChoice").value))));}
+  if(f.menu(uiActor,true).length>opts.length)$("choices").append(btn("Rotate available choices",()=>{f.rotate(uiActor);render()}));
+  let el=$("npcChoice"),prev=el.value;el.replaceChildren(new Option("Auto eligible choice","auto"));if(uiActor!==s.player)for(let x of opts)el.add(new Option(x.label,x.id));if([...el.options].some(x=>x.value===prev))el.value=prev;
+ }
+ if(active){for(let actor of [s.a,s.b])if(actor===s.player||actor!==s.player)$("endControls").append(btn(actor===s.player?"Leave conversation":"QA: "+name(actor)+" leaves",()=>show(f.close(actor))));}
+ if(!active&&s?.endReason)$("speech").append(bubble("Conversation ended",s.endReason.replaceAll("_"," ")));
+ $("history").replaceChildren();if(s)for(let r of s.history){$("history").append(bubble(name(r.actor),r.init),bubble(name(r.recipient),r.response+" · "+r.appliedRP+" RP",r.responseColor))}
+ let c=currentContext();for(let i of document.querySelectorAll("[data-key]"))i.checked=!!c[i.dataset.key];for(let k of ["role","mission","careTarget"])$(k).value=c[k];
+}
+for(let k of Object.keys(ctxDefault).filter(k=>typeof ctxDefault[k]==="boolean")){let l=document.createElement("label"),i=document.createElement("input");i.type="checkbox";i.dataset.key=k;i.onchange=()=>{currentContext()[k]=i.checked;syncContext()};l.append(i,document.createTextNode(k));$("flags").append(l)}
+for(let k of ["role","mission","careTarget"])$(k).onchange=()=>{currentContext()[k]=$(k).value;syncContext()};$("ctxSide").onchange=render;
+function preset(){if(f.state()?.active)f.close(null,"qa_reset");f=createConversationLab();seedSeq=0;uiActor=null;notice="";clearContext();fillPeople();let k=$("preset").value;
+ if(k==="care"||k==="teach")$("b").value="qa_child";let [a,b]=pair(),c=contexts.a;
+ if(k==="friend"){f.lab.arch.apply(uid(),a,b,"platonic",45);Object.assign(c,{gift:true,third:true,gather:true,explore:true,meal:true});Object.assign(contexts.b,{gift:true,third:true,gather:true,explore:true,meal:true})}
+ if(k==="rival")f.lab.arch.apply(uid(),a,b,"platonic",-45);
+ if(["crush","lover","married"].includes(k)){f.lab.arch.apply(uid(),a,b,"romantic",50);if(k!=="crush"){f.lab.arch.establish(uid(),a,b,"romantic",true);for(let cc of Object.values(contexts))Object.assign(cc,{date:true,proposal:true,contact:true})}if(k==="married"){f.lab.arch.milestone(uid(),a,b,"engage",true);f.lab.arch.milestone(uid(),a,b,"marry",true);for(let cc of Object.values(contexts))Object.assign(cc,{home:true,familySlot:true})}}
+ if(k==="market")Object.assign(c,{role:"Meal / Market worker",market:true,stock:true,funds:true,sell:true,gift:true});
+ if(k==="mission")c.mission="offered";if(k==="report")Object.assign(c,{mission:"active",verified:true});
+ if(k==="care"||k==="teach"){Object.assign(c,{caregiver:true,home:true,teach:k==="teach",careTarget:k==="care"?"qa_child":"none",carry:k==="care",food:k==="care"});if(k==="care")contexts.b.careTarget="qa_child";}
+ if(k==="season"){Object.assign(c,{role:"Meal / Market worker",season:true,festival:true});Object.assign(contexts.b,{season:true,festival:true});}
+ render();
+}
+$("mode").onchange=()=>{if(!f.state()?.active){clearContext();fillPeople();render()}};$("preset").onchange=preset;
+$("a").onchange=$("b").onchange=()=>{clearContext();notice="";render()};
+$("start").onclick=()=>{notice="";let r=f.open(...pair(),mode(),contexts.a,contexts.b);if(r.ok){uiActor=r.state.starter;if(uiActor!==r.state.player){let first=f.npcStep(uiActor,"auto");show(first);return;}}show(r)};
+$("range").onclick=()=>{f.range(false);notice="Out of range.";render()};
+for(let [id,axis,d] of [["seedP","platonic",20],["seedN","platonic",-20],["seedR","romantic",20]])$(id).onclick=()=>show(f.lab.arch.apply(uid(),...pair(),axis,d));
+const qa={architecture:runChecks(),catalog:catalogChecks(),conversation:conversationChecks()},all=[...qa.architecture,...qa.catalog,...qa.conversation];
+$("qa").textContent=all.filter(x=>x.ok).length+"/"+all.length+" passed";for(let x of all){let p=document.createElement("p");p.textContent=(x.ok?"✓ ":"✗ ")+x.name;$("checks").append(p)}
+$("export").onclick=()=>{let b=new Blob([JSON.stringify({meta:metaD,qa,catalog,contexts,session:f.report()},null,2)],{type:"application/json"}),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download="LANPASU_Reciprocal_Conversations_QA_v011d.json";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+fillPeople();preset();
+</script></body></html>
