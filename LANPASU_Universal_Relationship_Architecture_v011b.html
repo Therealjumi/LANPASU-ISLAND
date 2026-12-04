@@ -1,0 +1,136 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>LANPASU v011b · Relationship Architecture</title><style>
+*{box-sizing:border-box}body{margin:0;background:#e5e9df;color:#2e4839;font:16px system-ui,-apple-system,sans-serif;padding:15px}main{max-width:650px;margin:auto}h1{font-size:26px;margin:4px 0}h2{font-size:17px;margin:0 0 12px}small,.muted{color:#627567}p{line-height:1.45}section,details{border:1px solid #c9d1c3;border-radius:16px;background:#fffdf4;padding:15px;margin:12px 0}button,select,input{font:inherit;color:#29483a;border:1px solid #a7b8a5;background:#f3f4eb;border-radius:10px;padding:10px;min-height:46px;touch-action:manipulation}button{cursor:pointer}button:disabled{opacity:.42}select{width:100%;margin:5px 0 10px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.card{background:#eff1e7;border-radius:11px;padding:12px;min-width:0}.score{font-size:30px;font-weight:700}.pink{color:#9a5179}.green{color:#3e7651}.red{color:#a14b4b}.bar{height:9px;border-radius:6px;background:#d8dfd3;overflow:hidden;margin:10px 0}.bar span{display:block;height:100%;background:#6b9a74}.bar.rom span{background:#d38cb1}.full{width:100%;margin:6px 0}.status{padding:9px 0;border-bottom:1px solid #e0e5db}.status:last-child{border:none}.log{white-space:pre-wrap;overflow-wrap:anywhere;background:#edf1e6;border-radius:10px;padding:10px;max-height:230px;overflow:auto;font:13px ui-monospace,monospace}.lock{font-size:13px;margin:5px 0}.warn{background:#f0ede1;padding:10px;border-radius:10px;font-size:13px}summary{cursor:pointer;font-weight:600}label{font-size:14px}.row{display:flex;gap:8px;flex-wrap:wrap}.row button{flex:1}a{color:#385f47}input[type=number]{width:100%}
+</style></head><body><main><small>LANPASU · STANDALONE RECONSTRUCTION</small><h1>v011b — Relationship Architecture</h1><p>One shared pair record, independent RP tracks, three permanent lock types. Dialogue catalog remains empty.</p>
+<section><h2>Choose a pair</h2><div class="grid"><label>Initiator A<select id="a"></select></label><label>Recipient B<select id="b"></select></label></div><button class="full" id="swap">Reverse initiator / recipient</button><label>QA scenario<select id="preset"><option value="">Choose a test scenario</option><option value="friend">+40 platonic · lock ready</option><option value="rival">−40 platonic · lock ready</option><option value="romantic">40 romantic · lock ready</option><option value="outside">Existing outside Crush → lock with another resident</option><option value="reserved">Soola / Kul reserved pairing</option></select></label><p class="muted">Changing pairs preserves their scores and locks. Scenarios reset the lab only.</p></section>
+<section><h2 id="pair">Pair</h2><div class="grid"><div class="card"><small>Platonic RP</small><div id="plat" class="score green">0</div><div class="bar"><span id="pbar"></span></div><strong id="social">Strangers</strong><div class="muted" id="raw"></div></div><div class="card"><small>Romantic RP</small><div id="rom" class="score pink">0</div><div class="bar rom"><span id="rbar"></span></div><strong id="romStatus">Strangers</strong></div></div><div id="locks"></div><p class="warn" id="eligibility"></p></section>
+<section><h2>Apply one resolved QA exchange</h2><label>Weight (QA only; dialogue weights in v011c)<select id="weight"><option value="1">1 RP</option><option value="2">2 RP</option><option value="3">3 RP</option><option value="4">4 RP</option><option value="5">5 RP</option><option value="6">6 RP</option><option value="8">8 RP</option><option value="20">20 RP · stress test</option><option value="40">40 RP · stress test</option><option value="60">60 RP · stress test</option><option value="100">100 RP · stress test</option></select></label><div class="grid"><button id="pg" class="green">Good platonic +</button><button id="pb" class="red">Bad platonic −</button><button id="rg" class="pink">Good romantic +</button><button id="rb" class="muted">Bad romantic −</button></div><button class="full" id="neutral">Neutral / Leave · 0 RP</button><button class="full" id="repeat">Replay last exchange ID (must not apply twice)</button></section>
+<section><h2>Permanent locks & milestones</h2><p><small>These controls simulate explicitly confirmed outcomes, not dialogue choices.</small></p><button class="full" id="friend">Confirm Good Friendz lock</button><button class="full" id="rival">QA confirm Rivals lock</button><button class="full" id="lovers">Confirm mutual Lovers relationship</button><button class="full" id="engage">Confirm accepted proposal</button><button class="full" id="marry">Confirm completed wedding</button><button class="full" id="breakup">End active romantic relationship</button><div id="owners"></div></section>
+<details><summary>All social stages and thresholds</summary><div class="status">Worst Enemies: -100 to -80</div><div class="status">Enemies: -79 to -60</div><div class="status">Rivals: -59 to -40</div><div class="status">Disliked: -39 to -20</div><div class="status">Unfriendly: -19 to -1</div><div class="status">Strangers / Neutral: 0 to 0</div><div class="status">Acquaintances: +1 to 19</div><div class="status">Friends: +20 to 39</div><div class="status">Good Friendz: +40 to 59</div><div class="status">Best Friends: +60 to 79</div><div class="status">BFFz: +80 to 100</div><p>Rivals and Good Friendz require their locks. Higher stages develop automatically.</p></details>
+<details><summary>Provisional rules awaiting approval</summary><p>Romantic RP 0–100; 1–19 Acquaintances, 20+ Crushes, 40+ eligible Lovers request. A permanent lock marker stays even when the displayed point-based stage falls below its threshold. Rival declaration is an explicit QA confirmation only; mutual acceptance is unresolved. Engagement and marriage are confirmed QA events. Separate lock categories may coexist. Existing Soola/Kul and Pasgotte/Rymbog reservations do not automatically create Lovers status.</p></details>
+<section><h2>Validation · <span id="qacount"></span></h2><div id="checks"></div><h2>Event log</h2><div class="log" id="log">Ready.</div><button class="full" id="export">Export QA report</button><button class="full" id="reset">Reset entire lab</button></section><p><small>Original market source and v011a remain unchanged. No game saves, live market, dialogue, MBTI, animation or NPC decisions are modified.</small></p></main><script>
+const policy={"socialMin":-100,"socialMax":100,"romanticMin":0,"romanticMax":100,"goodFriendzAt":40,"rivalsAt":-40,"crushAt":20,"loversAt":40,"romanticThresholdsProvisional":true,"belowLockDisplay":"point stage plus permanent lock marker","rivalDeclaration":"explicit QA confirmation only; mutuality unresolved"},roster=[{"id":"jumi","name":"Jumi","age":"YA"},{"id":"melayn","name":"Melayn Siasi","age":"YA"},{"id":"altak","name":"Altak Bakstee","age":"YA"},{"id":"vires","name":"Vires Cersur","age":"YA"},{"id":"soola","name":"Soola Vigantow","age":"YA"},{"id":"kul","name":"Kul Hiyds","age":"YA"},{"id":"pasgotte","name":"Pasgotte Hetell","age":"YA"},{"id":"rymbog","name":"Rymbog Exozy","age":"YA"},{"id":"brenidu","name":"Brenidu Mofok","age":"YA"},{"id":"qa_child","name":"QA child","age":"Kid"},{"id":"qa_relative","name":"QA adult relative","age":"Adult"}],reservations={"soola":"kul","kul":"soola","pasgotte":"rymbog","rymbog":"pasgotte"},socialStages=[[-100,"Worst Enemies"],[-79,"Enemies"],[-59,"Rivals"],[-39,"Disliked"],[-19,"Unfriendly"],[0,"Strangers / Neutral"],[1,"Acquaintances"],[20,"Friends"],[40,"Good Friendz"],[60,"Best Friends"],[80,"BFFz"]],meta={"version":"v011b","basePath":"LANPASU_Clean_Dialogue_Foundation_v011a.html","baseSha":"375fe112b452f069dc9fd8076cb9302405d4b54f","scope":"standalone architecture; no main-game changes","marketSource":{"path":"LANPASU_H213_Residential_Beds_Rest_v069j.html","blobSha":"1cd6517efb0e1707c0dc8d794240ffd2314e736e","checks":[{"label":"Existing dialogue entry","present":true,"line":516},{"label":"Existing dialogue dismissal","present":true,"line":509},{"label":"Existing catalogue browse","present":true,"line":518},{"label":"Role-based worker assignment","present":true,"line":529},{"label":"Finite stock ledger","present":true,"line":1447},{"label":"Purchase receipt signature","present":true,"line":1434},{"label":"Cooking consumes ingredients","present":true,"line":1919},{"label":"Existing market status","present":true,"line":11359},{"label":"First-person market gate","present":true,"line":510}]},"plannedCatalogCount":29,"activeDialogueCount":0,"activePersonalityCount":0,"policy":{"socialMin":-100,"socialMax":100,"romanticMin":0,"romanticMax":100,"goodFriendzAt":40,"rivalsAt":-40,"crushAt":20,"loversAt":40,"romanticThresholdsProvisional":true,"belowLockDisplay":"point stage plus permanent lock marker","rivalDeclaration":"explicit QA confirmation only; mutuality unresolved"},"reservations":{"soola":"kul","kul":"soola","pasgotte":"rymbog","rymbog":"pasgotte"},"provisional":["Romantic RP 0–100 and thresholds 20 Crushes, 40 Lovers","Below-lock displayed stage follows points while permanent marker remains","Rival declaration confirmation rule unresolved; QA confirmation is not final mutuality rule","Engagement/ceremony readiness is explicit QA event, not live world verification","Cross-category lock compatibility not restricted unless canon specifies"]};
+function createArchitecture(){
+ const people=new Map(roster.map(x=>[x.id,x])), pairs=new Map(), locks={friend:new Map(),rival:new Map(),romantic:new Map()}, events=[], used=new Set();
+ const key=(a,b)=>[a,b].sort().join("|");
+ const valid=(a,b)=>a!==b&&people.has(a)&&people.has(b);
+ const clone=x=>JSON.parse(JSON.stringify(x));
+ const clamp=(x,min,max)=>Math.max(min,Math.min(max,x));
+ const kin=(a,b)=>key(a,b)===key("jumi","qa_relative")||key(a,b)===key("jumi","qa_child");
+ const get=(a,b)=>{if(!valid(a,b))throw Error("Invalid pair");let k=key(a,b);if(!pairs.has(k))pairs.set(k,{a:[a,b].sort()[0],b:[a,b].sort()[1],platonic:0,romantic:0,activeRomance:"none"});return pairs.get(k)};
+ const owns=(type,a,b)=>locks[type].get(a)===b&&locks[type].get(b)===a;
+ const available=(type,a,b)=>valid(a,b)&&(!locks[type].has(a)||owns(type,a,b))&&(!locks[type].has(b)||owns(type,a,b));
+ function romanticEligible(a,b){
+  return valid(a,b)&&!kin(a,b)&&["YA","Adult","Elder","Oldest"].includes(people.get(a).age)&&["YA","Adult","Elder","Oldest"].includes(people.get(b).age)&&(!reservations[a]||reservations[a]===b)&&(!reservations[b]||reservations[b]===a)&&available("romantic",a,b);
+ }
+ function view(a,b){
+  const p=get(a,b),raw=socialStages.filter(x=>p.platonic>=x[0]).slice(-1)[0][1],friend=owns("friend",a,b),rival=owns("rival",a,b),romantic=owns("romantic",a,b),eligible=romanticEligible(a,b);
+  const displayed=p.platonic>=policy.goodFriendzAt&&!friend?"Friends":p.platonic<=policy.rivalsAt&&!rival?"Disliked":raw;
+  const romStage=!eligible?"Inactive":p.activeRomance!=="none"?({lovers:"Lovers",engaged:"Engaged",married:"Married"}[p.activeRomance]):p.romantic>=policy.crushAt?"Crushes":p.romantic>0?"Acquaintances":"Strangers";
+  return {...clone(p),rawSocial:raw,social:displayed,romanticStatus:romStage,romanticVisible:eligible,romanticRP:eligible?p.romantic:null,kinship:kin(a,b),locks:{friend,rival,romantic},can:{friend:!friend&&available("friend",a,b)&&p.platonic>=policy.goodFriendzAt,rival:!rival&&available("rival",a,b)&&p.platonic<=policy.rivalsAt,lovers:eligible&&p.activeRomance==="none"&&p.romantic>=policy.loversAt,engage:eligible&&romantic&&p.activeRomance==="lovers",marry:eligible&&romantic&&p.activeRomance==="engaged",breakup:eligible&&romantic&&p.activeRomance!=="none"},owners:{a:Object.fromEntries(Object.keys(locks).map(t=>[t,locks[t].get(a)||null])),b:Object.fromEntries(Object.keys(locks).map(t=>[t,locks[t].get(b)||null]))}};
+ }
+ function event(id,a,b,kind,fn){
+  if(typeof id!=="string"||!id.trim())return {ok:false,reason:"Event ID required"};
+  if(!valid(a,b))return {ok:false,reason:"Invalid participants"};
+  if(used.has(id))return {ok:false,reason:"Duplicate event; no changes"};
+  used.add(id);let result=fn(get(a,b));const entry={id,a,b,kind,...result};events.push(clone(entry));return clone(entry);
+ }
+ function apply(id,a,b,axis,delta){
+  return event(id,a,b,"rp",p=>{
+   if(!["platonic","romantic","neutral"].includes(axis)||!Number.isInteger(delta)||Math.abs(delta)>100||(axis==="neutral"&&delta!==0))return {ok:false,reason:"Invalid RP effect"};
+   if(axis==="romantic"&&!romanticEligible(a,b))return {ok:false,reason:"Romantic eligibility inactive"};
+   if(axis==="neutral")return {ok:true,axis,requested:0,applied:0};
+   const before=p[axis];p[axis]=clamp(before+delta,axis==="platonic"?policy.socialMin:policy.romanticMin,100);
+   return {ok:true,axis,requested:delta,applied:p[axis]-before,before,after:p[axis]};
+  });
+ }
+ function establish(id,a,b,type,confirmed){
+  return event(id,a,b,"lock",p=>{
+   if(!["friend","rival","romantic"].includes(type)||confirmed!==true)return {ok:false,reason:"Explicit confirmation required"};
+   const v=view(a,b);
+   if(type==="romantic"){
+    if(!v.can.lovers)return {ok:false,reason:"Romantic milestone not eligible"};
+   }else if(!v.can[type])return {ok:false,reason:"Lock unavailable or threshold unmet"};
+   if(!owns(type,a,b)){locks[type].set(a,b);locks[type].set(b,a);}
+   if(type==="romantic"){
+    p.activeRomance="lovers";
+    // Deactivate outside romance immediately. Preserve historical RP privately,
+    // but the public view and future writes are blocked.
+   }
+   return {ok:true,type,status:type==="romantic"?"Lovers":type==="friend"?"Good Friendz":"Rivals",reused:type==="romantic"&&v.locks.romantic};
+  });
+ }
+ function milestone(id,a,b,kind,confirmed){
+  return event(id,a,b,"milestone",p=>{
+   if(confirmed!==true)return {ok:false,reason:"Explicit QA event confirmation required"};
+   const v=view(a,b);
+   if(!["engage","marry","breakup"].includes(kind)||!v.can[kind])return {ok:false,reason:"Milestone not available"};
+   p.activeRomance=kind==="engage"?"engaged":kind==="marry"?"married":"none";
+   return {ok:true,kind,activeRomance:p.activeRomance,romanticLockPreserved:owns("romantic",a,b)};
+  });
+ }
+ function report(){return {pairs:[...pairs.values()].map(p=>{const v=view(p.a,p.b);delete v.romantic;return v}),locks:Object.fromEntries(Object.entries(locks).map(([t,m])=>[t,Object.fromEntries(m)])),events:clone(events)}}
+ return Object.freeze({view,apply,establish,milestone,report});
+}
+function runChecks(){
+ const result=[];const test=(name,fn)=>{try{result.push({name,ok:!!fn()})}catch(e){result.push({name,ok:false,error:String(e)})}};
+ const fresh=createArchitecture, p="jumi",n="melayn",o="vires";
+ test("Shared pair state is reciprocal",()=>{let f=fresh();f.apply("1",p,n,"platonic",21);return f.view(n,p).platonic===21});
+ test("All ordinary positive stages are automatic",()=>{let f=fresh();return f.view(p,n).social==="Strangers / Neutral"&&f.apply("1",p,n,"platonic",1).ok&&f.view(p,n).social==="Acquaintances"&&f.apply("2",n,p,"platonic",19).ok&&f.view(p,n).social==="Friends"});
+ test("All ordinary negative stages are automatic",()=>{let f=fresh();f.apply("1",p,n,"platonic",-1);if(f.view(p,n).social!=="Unfriendly")return false;f.apply("2",n,p,"platonic",-19);return f.view(p,n).social==="Disliked"});
+ test("Unlocked +100 still Friends",()=>{let f=fresh();f.apply("1",p,n,"platonic",100);return f.view(p,n).social==="Friends"&&f.view(p,n).rawSocial==="BFFz"});
+ test("Unlocked -100 still Disliked",()=>{let f=fresh();f.apply("1",p,n,"platonic",-100);return f.view(p,n).social==="Disliked"&&f.view(p,n).rawSocial==="Worst Enemies"});
+ test("Good Friendz requires threshold and confirmation",()=>{let f=fresh();if(f.establish("1",p,n,"friend",true).ok)return false;f.apply("2",p,n,"platonic",40);return !f.establish("3",p,n,"friend",false).ok&&f.establish("4",p,n,"friend",true).ok&&f.view(n,p).social==="Good Friendz"});
+ test("Good Friendz advances to Best Friends and BFFz automatically",()=>{let f=fresh();f.apply("1",p,n,"platonic",40);f.establish("2",n,p,"friend",true);f.apply("3",p,n,"platonic",20);if(f.view(p,n).social!=="Best Friends")return false;f.apply("4",p,n,"platonic",20);return f.view(n,p).social==="BFFz"});
+ test("Rivals progresses to Enemies and Worst Enemies",()=>{let f=fresh();f.apply("1",p,n,"platonic",-40);f.establish("2",p,n,"rival",true);if(f.view(p,n).social!=="Rivals")return false;f.apply("3",p,n,"platonic",-20);if(f.view(p,n).social!=="Enemies")return false;f.apply("4",n,p,"platonic",-20);return f.view(p,n).social==="Worst Enemies"});
+ test("Friend lock blocks both participants from second friend lock",()=>{let f=fresh();f.apply("1",p,n,"platonic",40);f.establish("2",p,n,"friend",true);f.apply("3",p,o,"platonic",100);f.apply("4",n,o,"platonic",100);return !f.establish("5",o,p,"friend",true).ok&&!f.establish("6",n,o,"friend",true).ok&&f.view(o,p).social==="Friends"&&f.view(o,n).platonic===100});
+ test("Rival lock blocks second rival lock",()=>{let f=fresh();f.apply("1",p,n,"platonic",-40);f.establish("2",p,n,"rival",true);f.apply("3",p,o,"platonic",-100);return !f.establish("4",p,o,"rival",true).ok&&f.view(p,o).social==="Disliked"});
+ test("Point loss never deletes friend lock",()=>{let f=fresh();f.apply("1",p,n,"platonic",40);f.establish("2",p,n,"friend",true);f.apply("3",p,n,"platonic",-70);return f.view(p,n).locks.friend&&f.view(p,n).owners.a.friend===n});
+ test("Point gain never deletes rival lock",()=>{let f=fresh();f.apply("1",p,n,"platonic",-40);f.establish("2",p,n,"rival",true);f.apply("3",p,n,"platonic",100);return f.view(n,p).locks.rival});
+ test("Romantic and platonic RP independent",()=>{let f=fresh();f.apply("1",p,n,"platonic",35);f.apply("2",n,p,"romantic",25);f.apply("3",p,n,"romantic",-5);return f.view(p,n).platonic===35&&f.view(p,n).romanticRP===20});
+ test("Automatic Crush without request",()=>{let f=fresh();f.apply("1",p,n,"romantic",20);return f.view(p,n).romanticStatus==="Crushes"&&!f.view(p,n).locks.romantic});
+ test("Romantic 100 cannot bypass Lovers lock",()=>{let f=fresh();f.apply("1",p,n,"romantic",100);return f.view(p,n).romanticStatus==="Crushes"});
+ test("Romance requires explicit mutual milestone confirmation",()=>{let f=fresh();f.apply("1",p,n,"romantic",40);return !f.establish("2",p,n,"romantic",false).ok&&f.establish("3",n,p,"romantic",true).ok&&f.view(p,n).romanticStatus==="Lovers"});
+ test("Existing outside Crush deactivates on romantic lock, both directions",()=>{let f=fresh();f.apply("1",p,o,"romantic",30);f.apply("2",n,o,"romantic",30);f.apply("3",p,n,"romantic",40);f.establish("4",p,n,"romantic",true);return [f.view(o,p),f.view(n,o)].every(v=>v.romanticStatus==="Inactive"&&v.romanticRP===null&&!v.can.lovers)&&!f.apply("5",o,p,"romantic",6).ok&&!f.apply("6",n,o,"romantic",6).ok});
+ test("Platonic interactions unaffected by romantic exclusivity",()=>{let f=fresh();f.apply("1",p,n,"romantic",40);f.establish("2",p,n,"romantic",true);return f.apply("3",o,p,"platonic",3).ok&&f.view(p,o).platonic===3});
+ test("Engagement and marriage ordered and one-time",()=>{let f=fresh();f.apply("1",p,n,"romantic",40);f.establish("2",p,n,"romantic",true);return !f.milestone("3",p,n,"marry",true).ok&&f.milestone("4",n,p,"engage",true).ok&&!f.milestone("5",p,n,"engage",true).ok&&f.milestone("6",p,n,"marry",true).ok&&f.view(p,n).romanticStatus==="Married"});
+ test("Breakup preserves permanent exclusivity",()=>{let f=fresh();f.apply("1",p,n,"romantic",40);f.establish("2",p,n,"romantic",true);f.milestone("3",n,p,"breakup",true);return f.view(p,n).locks.romantic&&f.view(n,p).activeRomance==="none"&&!f.view(o,p).romanticVisible&&!f.view(p,o).can.lovers});
+ test("Reconnection reuses same permanent pairing",()=>{let f=fresh();f.apply("1",p,n,"romantic",40);f.establish("2",p,n,"romantic",true);f.milestone("3",p,n,"breakup",true);return f.establish("4",n,p,"romantic",true).reused&&f.view(p,n).romanticStatus==="Lovers"});
+ test("Reserved canon pairs exclusive but not auto-lovers",()=>{let f=fresh();return f.view("soola","kul").romanticStatus==="Strangers"&&!f.view("soola","kul").locks.romantic&&!f.view("jumi","soola").romanticVisible&&!f.view("rymbog","kul").romanticVisible&&f.view("pasgotte","rymbog").romanticVisible});
+ test("Age and family romance gated",()=>{let f=fresh();return !f.apply("1",p,"qa_child","romantic",5).ok&&!f.apply("2","qa_relative",p,"romantic",5).ok&&f.apply("3",p,"qa_child","platonic",3).ok});
+ test("Equal opposite RP effects away from bounds",()=>{let f=fresh();f.apply("1",p,n,"platonic",6);f.apply("2",n,p,"platonic",-6);return f.view(p,n).platonic===0});
+ test("Clamp both axes",()=>{let f=fresh();f.apply("1",p,n,"platonic",100);f.apply("2",p,n,"platonic",5);f.apply("3",p,n,"romantic",100);f.apply("4",n,p,"romantic",5);if(f.view(p,n).platonic!==100||f.view(p,n).romanticRP!==100)return false;f.apply("5",p,n,"romantic",-100);f.apply("6",p,n,"romantic",-5);return f.view(p,n).romanticRP===0});
+ test("Neutral and leave zero RP",()=>{let f=fresh();return f.apply("1",p,n,"neutral",0).ok&&f.view(p,n).platonic===0&&f.view(p,n).romanticRP===0&&!f.apply("2",p,n,"neutral",1).ok});
+ test("Same exchange ID cannot apply twice even reversed",()=>{let f=fresh();f.apply("same",p,n,"platonic",3);return !f.apply("same",n,p,"platonic",3).ok&&f.view(p,n).platonic===3});
+ test("Different lock categories remain independent",()=>{let f=fresh();f.apply("1",p,n,"platonic",40);f.establish("2",p,n,"friend",true);f.apply("3",p,o,"platonic",-40);return f.establish("4",p,o,"rival",true).ok&&f.view(p,n).locks.friend&&f.view(p,o).locks.rival});
+ test("Self relationship denied",()=>!fresh().apply("1",p,p,"platonic",1).ok);
+ return result;
+}
+const $=id=>document.getElementById(id);let f=createArchitecture(),seq=0,last=null;
+for(const p of roster){$("a").add(new Option(p.name,p.id));$("b").add(new Option(p.name,p.id));}
+$("a").value="jumi";$("b").value="melayn";
+const name=id=>roster.find(p=>p.id===id)?.name||"None",id=()=>"qa-"+(++seq);
+function pair(){return [$("a").value,$("b").value]}
+function render(){
+ const [a,b]=pair();if(a===b){$("b").value=roster.find(p=>p.id!==a).id;return render();}
+ const v=f.view(a,b);$("pair").textContent=name(a)+" ↔ "+name(b);$("plat").textContent=(v.platonic>0?"+":"")+v.platonic;$("plat").className="score "+(v.platonic<0?"red":"green");$("pbar").style.width=Math.abs(v.platonic)+"%";$("pbar").style.background=v.platonic<0?"#b86767":"#6b9a74";$("social").textContent=v.social;$("raw").textContent=v.rawSocial===v.social?"":"Point tier: "+v.rawSocial+" · locked";
+ $("rom").textContent=v.romanticVisible?v.romanticRP:"—";$("rbar").style.width=(v.romanticRP||0)+"%";$("romStatus").textContent=v.romanticStatus;
+ $("locks").textContent=Object.entries(v.locks).filter(x=>x[1]).map(([k])=>"🔒 "+({friend:"Good Friendz",rival:"Rivals",romantic:"Romantic Pair"}[k])).join(" · ")||"No permanent lock between this pair.";
+ $("eligibility").textContent=v.romanticVisible?"Romantic eligibility active.":v.kinship?"Romance inactive: family relationship.":"Romance inactive: age, reservation or permanent exclusivity.";
+ $("rg").disabled=$("rb").disabled=!v.romanticVisible;
+ for(const k of ["friend","rival","lovers","engage","marry","breakup"])$(k).disabled=!v.can[k];
+ $("owners").replaceChildren();for(const [who,ls] of [[a,v.owners.a],[b,v.owners.b]]){const p=document.createElement("p");p.className="lock";p.textContent=name(who)+" · Good Friendz: "+name(ls.friend)+" · Rivals: "+name(ls.rival)+" · Romantic: "+name(ls.romantic);$("owners").append(p);}
+}
+function show(r){$("log").textContent=JSON.stringify(r,null,2)+"\n\n"+$("log").textContent.slice(0,3500);render()}
+function apply(axis,sign){const [a,b]=pair(),e=id(),delta=axis==="neutral"?0:Number($("weight").value)*sign;last={e,a,b,axis,delta};show(f.apply(e,a,b,axis,delta));}
+$("pg").onclick=()=>apply("platonic",1);$("pb").onclick=()=>apply("platonic",-1);$("rg").onclick=()=>apply("romantic",1);$("rb").onclick=()=>apply("romantic",-1);$("neutral").onclick=()=>apply("neutral",0);
+$("repeat").onclick=()=>{if(last)show(f.apply(last.e,last.b,last.a,last.axis,last.delta));else show({ok:false,reason:"No prior exchange"});};
+for(const k of ["friend","rival","lovers"])$(k).onclick=()=>show(f.establish(id(),...pair(),k==="lovers"?"romantic":k,true));
+for(const k of ["engage","marry","breakup"])$(k).onclick=()=>show(f.milestone(id(),...pair(),k,true));
+$("a").onchange=$("b").onchange=render;$("swap").onclick=()=>{let [a,b]=pair();$("a").value=b;$("b").value=a;render()};
+function reset(){f=createArchitecture();seq=0;last=null;$("log").textContent="Ready.";$("a").value="jumi";$("b").value="melayn";render()}
+$("reset").onclick=()=>{reset();$("preset").value=""};
+$("preset").onchange=()=>{const k=$("preset").value;if(!k)return;reset();if(k==="friend"||k==="rival")f.apply(id(),"jumi","melayn","platonic",k==="friend"?40:-40);if(k==="romantic")f.apply(id(),"jumi","melayn","romantic",40);if(k==="outside"){f.apply(id(),"jumi","vires","romantic",30);f.apply(id(),"jumi","melayn","romantic",40);}if(k==="reserved"){$("a").value="soola";$("b").value="kul";}render();};
+const qa=runChecks();$("qacount").textContent=qa.filter(q=>q.ok).length+"/"+qa.length+" passed";for(const q of qa){let p=document.createElement("p");p.textContent=(q.ok?"✓ ":"✗ ")+q.name;$("checks").append(p)}
+$("export").onclick=()=>{let b=new Blob([JSON.stringify({meta,qa,session:f.report()},null,2)],{type:"application/json"}),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download="LANPASU_Universal_Relationship_QA_v011b.json";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+render();
+</script></body></html>
