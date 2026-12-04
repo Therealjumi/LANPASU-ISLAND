@@ -546,7 +546,7 @@ window.addEventListener('error',e=>h30Record('parent JavaScript error',String(e.
 window.addEventListener('unhandledrejection',e=>h30Record('parent promise rejection',String(e.reason?.message||e.reason),true));
 window.addEventListener('pagehide',()=>{if(h30Run&&h30Run.status==='running')h30Record('pagehide','Page left or suspended; not evidence of a crash',true);});
 
-let g27LoadValue=0,g27ResidentIndex=0,g27ResidentTotal=0,g27ResidentLabel='',g180Displayed=0,g180ProgressFrame=0;const g180Prepared=new Set();
+let g27LoadValue=0,g27ResidentIndex=0,g27ResidentTotal=0,g27ResidentLabel='';const g180Prepared=new Set();
 function LANPASU_G27_SET(value,title,detail='',force=false){
  const next=Math.max(0,Math.min(100,Math.round(Number(value)||0)));
  const evidence=[next,title,detail].join('|');if(evidence!==g27Evidence){g27Evidence=evidence;g27LastEvidence=performance.now();}
@@ -3759,9 +3759,9 @@ function h16DisposeProxy(n){if(!n.proxy)return;n.root.remove(n.proxy);h23Dispose
 function h16Unload(n){if(!n.streamed||!n.rig)return;const rig=n.rig;h32ClearPose(n);n.rig=null;h23DisposeRig(rig,'stream eviction: '+n.name);h32Stats.evictions++;h16Proxy(n);townDiag('H16 EVICT',n.name);}
 function h36UniqueLiveBytes(){const buffers=new Set(),textures=new Set();let bytes=0;const rigs=[...townNPCs.values()].map(n=>n.rig).filter(Boolean);if(townPlayer?.rig)rigs.push(townPlayer.rig);for(const rig of rigs)rig.traverse(o=>{if(!o.isMesh)return;for(const a of h36Attrs(o.geometry)){const b=a.array?.buffer;if(b&&!buffers.has(b)){buffers.add(b);bytes+=b.byteLength;}}for(const m of (Array.isArray(o.material)?o.material:[o.material]))for(const t of Object.values(m||{}))if(t?.isTexture&&!textures.has(t)){textures.add(t);const im=t.image;bytes+=im?.data?.byteLength||((im?.width||0)*(im?.height||0)*4);}});return bytes;}
 function h16Usage(){let bytes=0,loaded=0;for(const n of townNPCs.values())if(n.streamed&&n.rig){bytes+=n.streamBytes;loaded++;}return {bytes,uniqueLiveModelBytesEstimate:h125MeasuredBytes(),loaded,total:townNPCs.size,loading:h16StreamBusy,cache:{...h31Stats,preparing:h31Preparing},resources:h32Usage(),optimization:{...h33Stats},residency:h180Usage(),sharedGraphics:h36Usage(),simulation:h34Usage()};}
-async function h16Hydrate(n){h16StreamBusy=true;let rig=null;
+async function h16Hydrate(n){h16StreamBusy=true;n.h180Deferred=null;let rig=null;
  try{h32FlushRenderLists();townDiag('H16 STREAM START',n.name);rig=await h31GetRig(n.h35SourceId||n.data.id,n.profile,n.name);townCheckCrossResidentIsolation(rig);
-  const bytes=h16Bytes(rig);if(h180StreamOnly&&!h180MakeRoom(bytes,n)){n.streamRetry=performance.now()+8000;h23DisposeRig(rig,'NPC memory budget');rig=null;return false;}window.parent.LANPASU_H18_MODEL?.({role:'npc',id:n.data.id,name:n.name,hair:n.profile?.hair,estimatedBytes:bytes,capture:rig.userData.lanpasuCapture,optimization:rig.userData.h33Optimization});n.estimatedBytes=bytes;h16MeanBytes=Math.max(4*1048576,Math.round(h16MeanBytes*.7+bytes*.3));
+  const bytes=h16Bytes(rig);n.estimatedBytes=bytes;if(h180StreamOnly&&!h180MakeRoom(bytes,n)){n.h180Deferred='budget';n.streamRetry=performance.now()+8000;h23DisposeRig(rig,'NPC memory budget');rig=null;return false;}window.parent.LANPASU_H18_MODEL?.({role:'npc',id:n.data.id,name:n.name,hair:n.profile?.hair,estimatedBytes:bytes,capture:rig.userData.lanpasuCapture,optimization:rig.userData.h33Optimization});n.estimatedBytes=bytes;h16MeanBytes=Math.max(4*1048576,Math.round(h16MeanBytes*.7+bytes*.3));
   if(townNPCs.get(n.data.id)!==n||!active||(!h17Preloading&&!h17Wanted(n))){n.streamRetry=performance.now()+12000;h23DisposeRig(rig);rig=null;return;}
   const rest=townSavedBodyPose(rig);n.rig=rig;n.rest=rest;n.exact=true;n.animOn=townMotionEnabled;n.safeClips=new Map();n.clip='';n.action=null;n.poseBlend=null;n.streamBytes=bytes;n.motionFailed=false;
   if(n.animOn){townSwitchClip(n,n.mood==='jump'?'Jump':n.mood==='run'?'Run':n.mood==='walk'?'Walk':'Idle');townAdvancePose(n,0);}
@@ -3771,11 +3771,11 @@ async function h16Hydrate(n){h16StreamBusy=true;let rig=null;
 function h17Wanted(n){const d2=n.root.position.distanceToSquared(foot);return d2<=H16_LOAD_RADIUS**2||(n._townVisible&&d2<=H16_VIEW_RADIUS**2);}
 
 function h180ResidentRigs(){return [...townNPCs.values()].filter(n=>n.streamed&&n.rig);}
-function h180Usage(){const a=h180ResidentRigs(),bytes=a.reduce((v,n)=>v+(n.streamBytes||0),0);h180Stats.peakResidentRigs=Math.max(h180Stats.peakResidentRigs,a.length);h180Stats.peakNPCBytes=Math.max(h180Stats.peakNPCBytes,bytes);return {...h180Stats,residentRigs:a.length,npcBytes:bytes,rigCap:H180_MAX_RIGS,npcBudgetBytes:H180_NPC_BUDGET,policy:'Exact cached assets; bounded nearby rig residency; all identities remain simulated'};}
+function h180Usage(){const a=h180ResidentRigs(),bytes=a.reduce((v,n)=>v+(n.streamBytes||0),0);h180Stats.peakResidentRigs=Math.max(h180Stats.peakResidentRigs,a.length);h180Stats.peakNPCBytes=Math.max(h180Stats.peakNPCBytes,bytes);return {...h180Stats,residentRigs:a.length,npcBytes:bytes,rigCap:H180_MAX_RIGS,npcBudgetBytes:H180_NPC_BUDGET,policy:'Exact cached assets; bounded nearby rig residency; all identities remain simulated; one oversized rig may exceed soft byte budget'};}
 function h180Rank(n){return n.root.position.distanceToSquared(foot)+(n._townVisible?0:100);}
 function h180MakeRoom(bytes,wanted){
  const a=h180ResidentRigs().filter(n=>n!==wanted).sort((x,y)=>h180Rank(y)-h180Rank(x));let sum=a.reduce((v,n)=>v+(n.streamBytes||0),0);
- while(a.length&&(a.length>=H180_MAX_RIGS||sum+bytes>H180_NPC_BUDGET)){const n=a[0];if(!h17Preloading&&h180Rank(n)<h180Rank(wanted)+9)return false;a.shift();sum-=n.streamBytes||0;h16Unload(n);n.streamRetry=performance.now()+5000;h180Stats.budgetEvictions++;}
+ while(a.length&&(a.length>=H180_MAX_RIGS||sum+bytes>H180_NPC_BUDGET)){const n=a[0];if(h17Preloading||h180Rank(n)<h180Rank(wanted)+9)return false;a.shift();sum-=n.streamBytes||0;h16Unload(n);n.streamRetry=performance.now()+5000;h180Stats.budgetEvictions++;}
  return sum+bytes<=H180_NPC_BUDGET||a.length===0;
 }
 async function h17PreloadNearby(report){
@@ -3791,7 +3791,7 @@ async function h17PreloadNearby(report){
     h180Stats.prepared++;
     const u=h180Usage(),eligible=['A','B'].includes(mode)||h17Wanted(n);
     if(eligible&&u.residentRigs<H180_MAX_RIGS&&u.npcBytes<H180_NPC_BUDGET){
-     if(!n.rig){report?.(done,nearby.length,n.name);const ok=await h16Hydrate(n);if(!ok&&!n.streamRetry)failed++;}
+     if(!n.rig){report?.(done,nearby.length,n.name);const ok=await h16Hydrate(n);if(!ok&&n.h180Deferred!=='budget')failed++;}
      if(n.rig)h180Stats.preloaded++;
     }
     models.push({name:n.name,prepared:true,loaded:!!n.rig,wardrobe:n.rig?.userData?.h142Wardrobe||null,bytes:n.streamBytes||null});
@@ -3807,9 +3807,9 @@ function h16StreamTick(now){
  h16LastStream=now;h125Stats.streamScans++;
  const a=h180ResidentRigs();for(const n of a){const d=n.root.position.distanceToSquared(foot);if(d>H16_EVICT_RADIUS**2){h16Unload(n);h180Stats.budgetEvictions++;}}
  const candidates=[...townNPCs.values()].filter(n=>n.streamed&&!n.rig&&now>=n.streamRetry&&h17Wanted(n)).sort((a,b)=>h180Rank(a)-h180Rank(b));const wanted=candidates[0];if(!wanted)return;
- const estimate=wanted.estimatedBytes||h16MeanBytes;if(!h180MakeRoom(estimate,wanted))return;
+ const estimate=wanted.estimatedBytes||h16MeanBytes;if(!h180MakeRoom(estimate,wanted)){wanted.streamRetry=now+5000;return;}
  if(!window.parent.LANPASU_H180_PREPARED?.(wanted.h35SourceId||wanted.data.id,wanted.profile)){wanted.streamRetry=now+30000;return;}
- h180StreamOnly=true;h16Hydrate(wanted).then(ok=>{if(ok)h180Stats.streamLoads++;else h180Stats.streamFailures++;});
+ h180StreamOnly=true;h16Hydrate(wanted).then(ok=>{if(ok)h180Stats.streamLoads++;else if(wanted.h180Deferred!=='budget')h180Stats.streamFailures++;});
 }
 function townPerfRefreshVisibility(){
  if(!camera)return;
