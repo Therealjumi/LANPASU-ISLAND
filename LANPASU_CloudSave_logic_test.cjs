@@ -1,0 +1,24 @@
+const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/strict'),{webcrypto}=require('node:crypto');
+const lib='LANPASU_G_CHARACTER_LIBRARY_V1';
+const uid='00000000-0000-4000-8000-000000000001';
+const user={id:uid,email:'player@example.com',email_confirmed_at:'2026-12-18T00:00:00Z'};
+const seed={schema:'LANPASU_SAVE_VAULT_V1',createdAt:'2026-12-18T00:00:00Z',local:{[lib]:JSON.stringify({version:1,characters:Array.from({length:9},(_,i)=>({id:'id'+i,profile:{firstName:'Character'+i,lastName:'Test'}})),activeId:null})},db:{world:null,economy:null}};
+const clone=x=>JSON.parse(JSON.stringify(x));
+let head=null;
+function storage(){const m=new Map();return {getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,String(v)),removeItem:k=>m.delete(k),clear:()=>m.clear()};}
+function rig(){const localStorage=storage(),sessionStorage=storage();let cache=null;const statuses=[];const R={console,crypto:webcrypto,TextEncoder,URL,URLSearchParams,AbortController,setTimeout,clearTimeout,localStorage,sessionStorage,location:{origin:'https://example.test',pathname:'/LANPASU_Cloud.html',hash:'',search:''},navigator:{onLine:true},fetch:async(url,opt)=>{
+const u=new URL(url),p=u.pathname,d=opt.body?JSON.parse(opt.body):{};let s=200,v;
+if(p==='/auth/v1/otp')v={};else if(p==='/auth/v1/verify'||p==='/auth/v1/token')v={access_token:'mock-user-access',refresh_token:'mock-refresh',expires_in:3600,user};else if(p==='/auth/v1/user')v=user;
+else if(p==='/rest/v1/lanpasu_save_heads')v=head?[head]:[];else if(p==='/rest/v1/rpc/lanpasu_starting_library')v=seed;
+else if(p==='/rest/v1/rpc/lanpasu_write_save'){if((head?.revision||0)!==d.p_expected){s=409;v={code:'40001',message:'SAVE_CONFLICT'};}else{head={revision:(head?.revision||0)+1,payload:clone(d.p_payload),saved_at:new Date().toISOString()};v={revision:head.revision,saved_at:head.saved_at};}}else throw Error('unrecognized path '+p);
+return {ok:s<400,status:s,text:async()=>JSON.stringify(v)};}};vm.createContext(R);vm.runInContext(fs.readFileSync('LANPASU_Save_Vault_v001.js','utf8'),R);const vault=R.LANPASUSaveVault;R.LANPASUSaveVault={...vault,collect:async()=>{if(!cache)throw Error('No character or gameplay save found');return clone(cache);},restore:async p=>{cache=clone(vault.validate(p));}};
+vm.runInContext(fs.readFileSync('LANPASU_CloudSave_v001.js','utf8'),R);
+const auth=new R.LANPASUCloud.Auth(),sync=new R.LANPASUCloud.Sync(auth,s=>statuses.push(s));return {R,auth,sync,cache:()=>cache,modify(fn){fn(cache);},statuses};}
+(async()=>{const a=rig();await a.auth.start(user.email);await a.auth.verify(user.email,'123456');assert.equal(await a.sync.prepare(user),true);assert.equal(JSON.parse(a.cache().local[lib]).characters.length,9);assert.equal(head.revision,1);console.log('PASS seeded nine profiles, first cloud revision');
+a.modify(p=>{const c=JSON.parse(p.local[lib]);c.characters.push({id:'new',profile:{firstName:'Created'}});p.local[lib]=JSON.stringify(c);p.local.LANPASU_H11_SHARED_WORLD_V1=JSON.stringify({schema:'LANPASU_H11_SHARED_WORLD_V1',elapsedMinutes:1234,ages:{},mode:'Normal'});p.db.economy={schema:'LANPASU_COIN_WALLETS_V1',currency:'Coin',unitScale:100,revision:2,wallets:{a:{balanceMinor:1200}},receipts:{}};});
+assert.equal(await a.sync.run(),true);assert.equal(head.revision,2);assert.equal(head.payload.db.economy.wallets.a.balanceMinor,1200);console.log('PASS character/world/economy cloud snapshot');
+const b=rig();await b.auth.verify(user.email,'123456');assert.equal(await b.sync.prepare(user),true);assert.equal(JSON.parse(b.cache().local[lib]).characters.length,10);assert.equal(JSON.parse(b.cache().local.LANPASU_H11_SHARED_WORLD_V1).elapsedMinutes,1234);assert.equal(b.cache().db.economy.wallets.a.balanceMinor,1200);console.log('PASS fresh empty browser cache recovers cloud snapshot');
+b.modify(p=>{const x=JSON.parse(p.local[lib]);x.characters.push({id:'offline',profile:{firstName:'Offline'}});p.local[lib]=JSON.stringify(x);});b.R.navigator.onLine=false;assert.equal(await b.sync.run(),false);assert.equal(head.revision,2);assert.equal(b.statuses.at(-1).kind,'offline');b.R.navigator.onLine=true;assert.equal(await b.sync.run(),true);assert.equal(head.revision,3);console.log('PASS offline changes synchronize on reconnect');
+a.modify(p=>{p.local.LANPASU_F_PROFILE='{"draft":"different"}';});assert.equal(await a.sync.run(),false);assert.ok(a.sync.conflict);assert.equal(head.revision,3);assert.equal(JSON.parse(head.payload.local[lib]).characters.length,11);console.log('PASS stale device cannot overwrite newer revision');
+assert.ok(!Object.keys(head.payload.local).some(k=>k.includes('Auth')));assert.ok(!JSON.stringify(head.payload).includes('mock-user-access'));console.log('PASS auth credentials excluded from save payload');
+})().catch(e=>{console.error(e);process.exitCode=1;});

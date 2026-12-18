@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#dbeadf"><title>LANPASU · Cloud Save</title>
+<style>
+:root{color-scheme:light;--ink:#214940;--dark:#28564a;--cream:#fbfaf2;--line:#d3ded0;--muted:#60796e}*{box-sizing:border-box}html,body{margin:0;height:100%;font:15px system-ui,-apple-system,sans-serif;color:var(--ink);background:#dbeadf}button,input{font:inherit}button{background:#edf2e7;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 13px;cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #6eae9d;outline-offset:2px}button:disabled{opacity:.55;cursor:wait}button.primary{background:var(--dark);color:white;border-color:var(--dark)}[hidden]{display:none!important}#shell{height:100%;height:100dvh;display:flex;flex-direction:column;overflow:hidden}#toolbar{background:#f7f8ef;padding:max(5px,env(safe-area-inset-top)) max(7px,env(safe-area-inset-right)) 5px max(7px,env(safe-area-inset-left));border-bottom:1px solid var(--line);display:flex;align-items:center;gap:6px;flex-wrap:wrap}#toolbar button{padding:6px 9px;font-size:12px;min-height:34px}#status{flex:1;min-width:100px;font-size:12px;font-weight:650;line-height:1.2}#status[data-kind=saved]{color:#2b693d}#status[data-kind=error],#status[data-kind=conflict]{color:#9b462f}#status[data-kind=offline]{color:#9b6b20}#gameFrame{flex:1;width:100%;min-height:0;border:0;background:#dbeadf;display:block}#front{flex:1;overflow:auto;display:grid;place-items:center;padding:24px 16px;background:linear-gradient(155deg,#dbeadf,#edf1e0 60%,#bed8c7)}.panel{width:min(450px,100%);padding:28px;border:1px solid #bacebd;border-radius:22px;background:var(--cream);box-shadow:0 12px 40px #47654f1a}.brand{font-size:12px;letter-spacing:3px;color:#618371;font-weight:750}h1{margin:9px 0;font-size:32px;letter-spacing:-1px}h2{margin:0 0 9px;font-size:20px}p{line-height:1.55;margin:9px 0 17px;color:var(--muted)}label{display:block;font-size:13px;font-weight:650;margin:13px 0 6px}input{display:block;width:100%;border-radius:10px;border:1px solid #becfc1;background:white;color:var(--ink);padding:12px}.wide{width:100%;margin-top:10px}.small{font-size:12px;color:var(--muted);line-height:1.5}#notice{font-size:13px;min-height:19px;margin-top:10px;color:#805244;overflow-wrap:anywhere}.history{position:fixed;inset:0;background:#142d295e;z-index:8;display:grid;place-items:center;padding:16px}.history .panel{max-height:82vh;overflow:auto}.history ul{padding:0;list-style:none}.history li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}.history li small{color:var(--muted);display:block}
+</style>
+<script src="LANPASU_Save_Vault_v001.js"></script><script src="LANPASU_CloudSave_v001.js"></script>
+</head>
+<body><main id="shell">
+<div id="toolbar" hidden><span id="status" role="status" aria-live="polite">Connecting…</span><button id="playBtn" type="button">Play</button><button id="charactersBtn" type="button">Characters</button><button id="saveBtn" type="button">Save now</button><button id="historyBtn" type="button">History</button><button id="signoutBtn" type="button">Account</button></div>
+<div id="front"><div class="panel">
+<div class="brand">LANPASU ISLAND</div><h1 id="headText">Your world, saved.</h1>
+<p id="introText">Sign in with your email to keep your characters and island progress independent of your browser.</p>
+<form id="loginForm">
+<label for="email">Email</label><input id="email" type="email" autocomplete="email" required placeholder="Your email">
+<button class="primary wide" id="send" type="submit">Send sign-in link</button>
+</form>
+<form id="verifyForm" hidden><label for="proof">Verification code or original email link</label><input id="proof" type="text" autocomplete="one-time-code" autocapitalize="off" spellcheck="false" placeholder="Paste the code or link" required>
+<p class="small">Copy the original link from the email into this field. This also works if Safari cannot return from the email link. Do not share your sign-in link with anyone.</p>
+<button type="submit" id="verify" class="primary wide">Verify and open LANPASU</button><button id="resend" type="button" class="wide">Send a new email</button></form>
+<div id="recover" hidden><p id="recoveryText"></p><button id="cloudChoice" class="primary wide">Download local copy and recover cloud save</button><button id="localChoice" class="wide">Use local save (first sign-in only)</button><button id="recoverRetry" class="wide">Check again</button></div>
+<button id="retry" class="wide" hidden>Retry connection</button>
+<p id="notice" role="status" aria-live="polite"></p><p class="small">Synchronized saves survive browser storage clearing. Offline changes still need to synchronize.</p>
+</div></div>
+<iframe id="gameFrame" title="LANPASU game and character creator" src="about:blank" allow="fullscreen" allowfullscreen hidden></iframe>
+<div class="history" id="history" hidden><section class="panel"><h2>Cloud save history</h2><p>Recent versions and daily recovery copies. Download a revision without overwriting your live game.</p><ul id="versionList"></ul><button class="wide" id="closeHistory">Close</button></section></div>
+</main>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id), C=window.LANPASUCloud, V=window.LANPASUSaveVault;
+const auth=new C.Auth(), frame=$('gameFrame');let sync=null,booting=false,interval=null,debounce=null,liveMode=null;
+const msg=t=>{$('notice').textContent=t||'';};
+function screen(title,intro){$('headText').textContent=title;$('introText').textContent=intro;$('front').hidden=false;}
+function status(s){$('status').textContent=s.message;$('status').dataset.kind=s.kind;$('status').title=s.savedAt?'Last verified: '+new Date(s.savedAt).toLocaleString():s.message;if(s.kind==='conflict'&&sync?.conflict&&!$('front').hidden)showConflict();}
+function showLogin(){screen('Your world, saved.','Sign in with your email to keep your characters and island progress independent of your browser.');$('loginForm').hidden=false;$('verifyForm').hidden=true;$('retry').hidden=true;$('recover').hidden=true;$('toolbar').hidden=true;frame.hidden=true;}
+function showConflict(){screen('Save recovery','The game will not overwrite a different save automatically.');$('loginForm').hidden=true;$('verifyForm').hidden=true;$('retry').hidden=true;$('recover').hidden=false;$('localChoice').hidden=!!sync?.conflict?.head;$('recoveryText').textContent=sync?.conflict?.head?'Your cloud save and local progress differ. Download the local copy before loading the verified online save.':'Both your local save and recovered starting library exist. Choose the starting copy; the other remains protected.';}
+function launch(mode='game'){$('front').hidden=true;$('recover').hidden=true;$('toolbar').hidden=false;frame.hidden=false;sync.frame=frame;liveMode=mode;frame.src=C.paths[mode]||C.paths.game;if(interval)clearInterval(interval);interval=setInterval(()=>sync?.run(),30000);}
+function stopGame(){if(interval)clearInterval(interval);clearTimeout(debounce);frame.src='about:blank';frame.hidden=true;liveMode=null;}
+async function begin(){if(booting)return;booting=true;msg('Connecting to the LANPASU cloud…');$('retry').hidden=true;try{
+ await auth.callback();if(!auth.session){showLogin();return;}let user;
+ try{user=await auth.user();}catch(e){if(auth.session?.user?.id&&(!navigator.onLine||/failed to fetch|network|timed out/i.test(e.message))){sync=new C.Sync(auth,status);sync.offline(auth.session.user);if(!(await C.collect()))throw Error('No offline save on this device. Reconnect to recover your account.');launch();return;}throw e;}
+ sync=new C.Sync(auth,status);$('loginForm').hidden=true;$('verifyForm').hidden=true;
+ if(await sync.prepare(user)){msg('');{const mode=new URLSearchParams(location.search).get('mode');launch(['library','creator'].includes(mode)?mode:'game');}}else{showConflict();}}
+ catch(e){if(auth.session?.user?.id&&(!navigator.onLine||/failed to fetch|network|timed out/i.test(String(e.message)))){try{sync=new C.Sync(auth,status);sync.offline(auth.session.user);if(await C.collect()){launch();return;}}catch(_){} }if(e.status===401||e.status===403){try{auth.store(null);}catch(_){}showLogin();msg('Please sign in again.');}else{screen('Cloud connection','Your saved world has not been overwritten.');$('loginForm').hidden=!!auth.session;$('retry').hidden=false;msg(e.message||String(e));}}finally{booting=false;}}
+async function sendEmail(){const email=$('email').value.trim().toLowerCase();if(!email||!$('email').checkValidity())return;const b=$('send');b.disabled=true;$('resend').disabled=true;msg('Sending a sign-in email…');try{await auth.start(email);sessionStorage.setItem('lpCloudPendingEmail-v1',email);$('verifyForm').hidden=false;msg('Check your inbox for the LANPASU verification link or code.');}catch(e){msg(e.message);}finally{b.disabled=false;$('resend').disabled=false;}}
+$('loginForm').onsubmit=e=>{e.preventDefault();sendEmail();};$('resend').onclick=sendEmail;
+$('verifyForm').onsubmit=async e=>{e.preventDefault();$('verify').disabled=true;msg('Verifying…');try{await auth.verify($('email').value.trim(),$('proof').value);$('proof').value='';await begin();}catch(err){msg(err.message);}finally{$('verify').disabled=false;}};
+$('retry').onclick=begin;$('recoverRetry').onclick=begin;
+$('cloudChoice').onclick=async()=>{if(!sync?.conflict)return;const b=$('cloudChoice');b.disabled=true;try{if(sync.conflict.local){const p=sync.conflict.local;V.download(await V.encode(p),p.createdAt);}await sync.useCloud();launch();}catch(e){msg(e.message);}finally{b.disabled=false;}};
+$('localChoice').onclick=async()=>{try{if(await sync.useLocal())launch();}catch(e){msg(e.message);}};
+async function navigate(mode){if(!sync)return;if(liveMode===mode)return;$('saveBtn').disabled=true;try{await sync.run();if(sync.conflict){await pauseForConflict();return;}launch(mode);}finally{$('saveBtn').disabled=false;}}
+$('playBtn').onclick=()=>navigate('game');$('charactersBtn').onclick=()=>navigate('library');$('saveBtn').onclick=async()=>{$('saveBtn').disabled=true;try{await sync?.run();if(sync?.conflict)await pauseForConflict();}finally{$('saveBtn').disabled=false;}};
+async function pauseForConflict(){if(!sync?.conflict)return;const p=await C.collect(frame).catch(()=>sync.conflict.local);stopGame();sync.conflict.local=p;$('toolbar').hidden=true;showConflict();}
+$('historyBtn').onclick=async()=>{$('history').hidden=false;$('versionList').textContent='Loading…';try{const rows=await C.readVersions(auth);$('versionList').textContent='';if(!rows.length){$('versionList').textContent='No cloud revisions yet.';return;}for(const r of rows){const li=document.createElement('li'),info=document.createElement('div'),date=document.createElement('small'),button=document.createElement('button');info.textContent='Revision '+r.revision;date.textContent=new Date(r.saved_at).toLocaleString();info.append(date);button.textContent='Download';button.onclick=async()=>{button.disabled=true;try{const old=await C.version(auth,r.revision);if(!old)throw Error('Revision is no longer available.');V.download(await V.encode(V.validate(old.payload)),old.payload.createdAt);}catch(e){alert(e.message);}finally{button.disabled=false;}};li.append(info,button);$('versionList').append(li);}}catch(e){$('versionList').textContent=e.message;}};
+$('closeHistory').onclick=()=>{$('history').hidden=true;};
+$('signoutBtn').onclick=async()=>{if(!confirm('Sign out of LANPASU? Your synchronized progress remains in your account.'))return;const saved=await sync?.run();if(sync?.conflict){await pauseForConflict();return;}if(!saved&&sync?.rev>0&&!confirm('The latest local changes have not been confirmed in the cloud. Sign out anyway?'))return;stopGame();try{await auth.signout();}catch(_){}location.reload();};
+frame.addEventListener('load',()=>{if(sync?.ready&&liveMode)setTimeout(()=>sync.run(),1200);});
+window.addEventListener('storage',e=>{if(!sync?.ready||!e.key||!/^LANPASU_/.test(e.key)||/(DIAG|TRACE|RUNTIME|LIVE_REPORT|STABILITY|CHECKPOINT|SAVE_VAULT)/i.test(e.key))return;sync.status('syncing','Unsynced changes — saving shortly');clearTimeout(debounce);debounce=setTimeout(()=>sync.run(),3000);});
+window.addEventListener('online',()=>sync?.run());window.addEventListener('offline',()=>{if(sync)sync.status('offline','Offline — local changes are waiting to sync');});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&sync?.ready)sync.run();else if(!document.hidden&&sync?.ready)sync.run();});
+begin();
+})();
+</script>
+</body></html>
