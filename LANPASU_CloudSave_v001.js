@@ -35,10 +35,19 @@ async function request(path,{method='GET',access=null,data=null,timeout=16000}={
  }catch(e){if(e.name==='AbortError')throw new Error('Cloud request timed out. Local data remains intact.');throw e;}finally{clearTimeout(timer);}
 }
 function formSession(v){if(!v?.access_token||!v?.refresh_token)throw Error('Sign-in did not return a session. Request a new email link.');return {access_token:v.access_token,refresh_token:v.refresh_token,expires_at:Number(v.expires_at)||Math.floor(Date.now()/1000)+(Number(v.expires_in)||3600),user:v.user||null};}
+const PENDING='lpCloudRequest-v2';
+async function emailTag(email){
+ const bytes=new TextEncoder().encode('LANPASU:'+email.trim().toLowerCase());
+ return Array.from(new Uint8Array(await root.crypto.subtle.digest('SHA-256',bytes)),n=>n.toString(16).padStart(2,'0')).join('');
+}
+function forgetRequest(){
+ try{set(PENDING,null);sessionStorage.removeItem('lpCloudPendingEmail-v1');}catch(_){}
+}
 class Auth {
  constructor(){this.session=get(SESSION);this.refreshing=null;}
  store(s){this.session=s;set(SESSION,s);}
- async start(email){const redirect=location.origin+location.pathname;return request('/auth/v1/otp?redirect_to='+encodeURIComponent(redirect),{method:'POST',data:{email,create_user:true}});}
+ async start(email){const redirect=location.origin+location.pathname;const result=await request('/auth/v1/otp?redirect_to='+encodeURIComponent(redirect),{method:'POST',data:{email,create_user:true}});
+ try{set(PENDING,{tag:await emailTag(email),expires:Date.now()+3600000});}catch(_){}return result;}
  async verify(email,proof){
  let data;proof=proof.trim();if(/^\d{6,8}$/.test(proof)){data={email,token:proof,type:'email'};}
  else {let u;try{u=new URL(proof);}catch(_){throw Error('Paste the complete sign-in link or the email verification code.');}
@@ -48,16 +57,18 @@ class Auth {
  }
  const res=await request('/auth/v1/verify',{method:'POST',data});const session=formSession(res);
  const user=await request('/auth/v1/user',{access:session.access_token});if(!user?.id||String(user.email).toLowerCase()!==email.toLowerCase()||!user.email_confirmed_at)throw Error('The verified email did not match. Request a new sign-in link.');
- session.user=user;this.store(session);return user;
+ session.user=user;this.store(session);forgetRequest();return user;
  }
  async callback(){
  const params=new URLSearchParams(location.hash.slice(1));const access=params.get('access_token'),refresh=params.get('refresh_token');
  if(!access||!refresh)return false;
  history.replaceState(null,'',location.pathname+location.search);
- const expected=sessionStorage.getItem('lpCloudPendingEmail-v1');if(!expected)throw Error('Open LANPASU in the original sign-in tab and paste the email link there.');
+ // Mail can open a fresh Safari tab. Only accept a recent request in this browser.
+ const pending=get(PENDING);
+ if(!pending?.tag||!(pending.expires>Date.now()))throw Error('Request a fresh link in this browser, then open it here.');
  const session=formSession({access_token:access,refresh_token:refresh,expires_in:params.get('expires_in')||3600});
- const user=await request('/auth/v1/user',{access});if(!user?.id||String(user.email).toLowerCase()!==expected.toLowerCase()||!user.email_confirmed_at)throw Error('The sign-in email did not match.');
- session.user=user;this.store(session);return true;
+ const user=await request('/auth/v1/user',{access});if(!user?.id||!user.email||(await emailTag(user.email))!==pending.tag||!user.email_confirmed_at)throw Error('The sign-in email did not match.');
+ session.user=user;this.store(session);forgetRequest();return true;
  }
  async token(force=false){
  if(!this.session)throw new HttpError(401,'Sign in to LANPASU first.');
@@ -68,7 +79,7 @@ class Auth {
  }
  async user(){const access=await this.token();const user=await request('/auth/v1/user',{access});if(!user?.id||!user.email_confirmed_at)throw new HttpError(401,'Verified email required.');this.session.user=user;this.store(this.session);return user;}
  async call(path,options={}){const access=await this.token();try{return await request(path,{...options,access});}catch(e){if(e.status!==401)throw e;return request(path,{...options,access:await this.token(true)});}}
- async signout(){try{if(this.session)await request('/auth/v1/logout',{method:'POST',access:await this.token()});}finally{this.store(null);}}
+ async signout(){try{if(this.session)await request('/auth/v1/logout',{method:'POST',access:await this.token()});}finally{forgetRequest();this.store(null);}}
 }
 async function readHead(auth){const rows=await auth.call('/rest/v1/lanpasu_save_heads?select=revision,payload,saved_at&limit=1');return Array.isArray(rows)?rows[0]||null:null;}
 async function writeHead(auth,rev,payload){return auth.call('/rest/v1/rpc/lanpasu_write_save',{method:'POST',data:{p_expected:rev,p_payload:payload}});}
